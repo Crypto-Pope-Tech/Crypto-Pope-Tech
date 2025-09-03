@@ -212,7 +212,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_user_role: {
+        Args: { user_id: string }
+        Returns: string
+      }
+      save_chat_message: {
+        Args: {
+          p_direction: string
+          p_message: string
+          p_metadata?: string
+          p_session_id: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
