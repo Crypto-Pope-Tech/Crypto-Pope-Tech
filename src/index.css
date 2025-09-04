@@ -8,16 +8,16 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Soundzy World Global Design System */
-    --primary: 213 100% 10%; /* Deep navy #08142A */
+    /* Soundzy World Global Modern Design System */
+    --primary: 280 100% 20%; /* Deep purple #330066 */
     --primary-foreground: 0 0% 100%;
-    --accent: 15 100% 61%; /* Electric orange #FF6A3D */
+    --accent: 320 100% 50%; /* Bright magenta #FF0080 */
     --accent-foreground: 0 0% 100%;
-    --secondary: 36 100% 65%; /* Warm gold #FFB84D */
-    --secondary-foreground: 213 100% 10%;
+    --secondary: 280 60% 60%; /* Light purple #9966CC */
+    --secondary-foreground: 0 0% 100%;
     
-    --background: 213 33% 97%; /* Soft bg #F7F9FB */
-    --foreground: 215 100% 11%; /* Text dark #0B1B2B */
+    --background: 0 0% 100%; /* Pure white */
+    --foreground: 220 15% 15%; /* Dark text #1A1D29 */
     
     --card: 0 0% 100%;
     --card-foreground: 215 100% 11%;
@@ -36,9 +36,9 @@ All colors MUST be HSL.
     --radius: 0.75rem;
     
     /* Brand gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(213 80% 20%));
-    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(25 100% 55%));
-    --gradient-hero: linear-gradient(180deg, hsl(var(--primary) / 0.4), hsl(var(--primary) / 0.7));
+    --gradient-primary: linear-gradient(135deg, hsl(280 100% 20%), hsl(320 100% 40%));
+    --gradient-accent: linear-gradient(135deg, hsl(320 100% 50%), hsl(280 100% 60%));
+    --gradient-hero: linear-gradient(135deg, hsl(280 100% 25% / 0.9), hsl(320 100% 45% / 0.8));
     
     /* Shadows */
     --shadow-soft: 0 4px 20px hsl(var(--primary) / 0.1);

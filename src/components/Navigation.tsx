@@ -9,10 +9,10 @@ export const Navigation = () => {
   const location = useLocation();
 
   const navItems = [
-    { label: "Home", href: "/" },
-    { label: "DJ & Entertainment", href: "/dj" },
+    { label: "Soundzy Global", href: "/" },
+    { label: "Soundzy Entertainment", href: "/dj" },
     { label: "Creative Services", href: "/creative" },
-    { label: "Shop", href: "/shop" },
+    { label: "Equipment Shop", href: "/shop" },
   ];
 
   const isActive = (href: string) => {
@@ -57,14 +57,14 @@ export const Navigation = () => {
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between px-4">
         {/* Logo */}
-        <Link to="/" className="flex items-center space-x-2">
+        <Link to="/" className="flex items-center space-x-3">
           <img 
             src="/lovable-uploads/522535fe-b8e2-4598-aaa4-fe680d012385.png" 
             alt="Soundzy World Global Logo" 
-            className="h-8 w-auto"
+            className="h-12 w-auto md:h-16"
           />
-          <span className="hidden font-bold sm:inline-block">
-            Soundzy World Global
+          <span className="font-bold text-lg md:text-xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            SWG
           </span>
         </Link>
 
