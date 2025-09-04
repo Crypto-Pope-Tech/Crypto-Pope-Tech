@@ -8,50 +8,45 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    /* Soundzy Brand Colors */
-    --primary: 120 100% 35%;  /* Vibrant Green */
+    /* Soundzy World Global Design System */
+    --primary: 213 100% 10%; /* Deep navy #08142A */
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 120 100% 45%;
-
-    --secondary: 200 90% 50%;  /* Cyan/Teal */
-    --secondary-foreground: 0 0% 100%;
-
-    --accent: 60 100% 50%;  /* Bright Yellow */
-    --accent-foreground: 222.2 84% 4.9%;
-
-    --danger: 0 100% 60%;  /* Red */
-    --danger-foreground: 0 0% 100%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 120 100% 35%;
-
-    /* Custom Design Tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(120 100% 35%), hsl(120 100% 45%));
-    --gradient-accent: linear-gradient(135deg, hsl(60 100% 50%), hsl(120 100% 45%));
-    --gradient-hero: linear-gradient(135deg, hsla(222.2 84% 4.9% / 0.8), hsla(120 100% 35% / 0.9));
+    --accent: 15 100% 61%; /* Electric orange #FF6A3D */
+    --accent-foreground: 0 0% 100%;
+    --secondary: 36 100% 65%; /* Warm gold #FFB84D */
+    --secondary-foreground: 213 100% 10%;
     
-    --shadow-brand: 0 10px 30px -10px hsl(120 100% 35% / 0.3);
-    --shadow-glow: 0 0 40px hsl(120 100% 45% / 0.4);
+    --background: 213 33% 97%; /* Soft bg #F7F9FB */
+    --foreground: 215 100% 11%; /* Text dark #0B1B2B */
     
+    --card: 0 0% 100%;
+    --card-foreground: 215 100% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 100% 11%;
+    
+    --muted: 213 20% 95%;
+    --muted-foreground: 215 20% 45%;
+    --border: 213 25% 88%;
+    --input: 213 25% 88%;
+    --ring: 15 100% 61%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --radius: 0.75rem;
+    
+    /* Brand gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(213 80% 20%));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(25 100% 55%));
+    --gradient-hero: linear-gradient(180deg, hsl(var(--primary) / 0.4), hsl(var(--primary) / 0.7));
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsl(var(--primary) / 0.1);
+    --shadow-accent: 0 8px 32px hsl(var(--accent) / 0.2);
+    --shadow-hero: 0 20px 60px hsl(var(--primary) / 0.3);
+    
+    /* Animation */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-
-    --radius: 0.5rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -71,39 +66,31 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 120 100% 45%;  /* Brighter green for dark mode */
-    --primary-foreground: 222.2 84% 4.9%;
-    --primary-glow: 120 100% 55%;
-
-    --secondary: 200 90% 60%;  /* Brighter cyan for dark mode */
-    --secondary-foreground: 222.2 84% 4.9%;
-
-    --accent: 60 100% 60%;  /* Brighter yellow for dark mode */
-    --accent-foreground: 222.2 84% 4.9%;
-
-    --danger: 0 100% 70%;
-    --danger-foreground: 222.2 84% 4.9%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 120 100% 45%;
-
-    --gradient-hero: linear-gradient(135deg, hsla(222.2 84% 4.9% / 0.9), hsla(120 100% 45% / 0.8));
+    --primary: 213 100% 10%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 15 100% 61%;
+    --accent-foreground: 0 0% 100%;
+    --secondary: 36 100% 65%;
+    --secondary-foreground: 213 100% 10%;
+    
+    --background: 213 100% 8%; /* Darker navy for dark mode */
+    --foreground: 0 0% 95%;
+    
+    --card: 213 80% 12%;
+    --card-foreground: 0 0% 95%;
+    --popover: 213 80% 12%;
+    --popover-foreground: 0 0% 95%;
+    
+    --muted: 213 50% 15%;
+    --muted-foreground: 213 20% 65%;
+    --border: 213 40% 20%;
+    --input: 213 40% 20%;
+    --ring: 15 100% 61%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --gradient-hero: linear-gradient(180deg, hsl(var(--primary) / 0.8), hsl(var(--primary) / 0.9));
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
