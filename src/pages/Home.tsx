@@ -1,198 +1,273 @@
-import { HeroSection } from "@/components/HeroSection";
-import { ServiceGrid } from "@/components/ServiceGrid";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import heroHomeImg from "@/assets/hero-home.jpg";
-import { Calendar, Award, Users, Phone } from "lucide-react";
+import { MessageCircle, ArrowRight, Play, Award, Users, Phone, Mail, Sparkles, Headphones, Palette, ShoppingBag } from "lucide-react";
 
 export default function Home() {
   return (
     <main className="min-h-screen">
-      {/* Hero Section */}
-      <HeroSection
-        backgroundImage={heroHomeImg}
-        headline="Soundzy World Global"
-        subheadline="Redefining entertainment and general services worldwide. Event production. Music production. Equipment deals. Media and branding solutions."
-      />
-
-      {/* About Section */}
-      <section className="py-16 px-4 bg-muted/30">
-        <div className="max-w-4xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">About SWG</h2>
-              <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-                Founded in 2017, Soundzy World Global has been at the forefront of entertainment 
-                and creative services. We specialize in delivering world-class experiences through 
-                our comprehensive range of services including DJ entertainment, sound engineering, 
-                event production, and creative media solutions.
-              </p>
-              <div className="flex items-center gap-4 mb-6">
-                <Badge variant="outline" className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4" />
-                  Founded 2017
-                </Badge>
-                <Badge variant="outline" className="flex items-center gap-2">
-                  <Award className="h-4 w-4" />
-                  CAC RC 7304047
-                </Badge>
-              </div>
-              <Button variant="hero" size="lg">
-                Learn More About Us
+      {/* Hero Section - Matching Reference Design */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        {/* Animated Background */}
+        <div className="absolute inset-0 bg-gradient-hero">
+          <div className="absolute inset-0 opacity-30">
+            <div className="absolute top-20 left-10 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-pulse"></div>
+            <div className="absolute bottom-20 right-10 w-80 h-80 bg-primary/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-secondary/20 rounded-full blur-2xl animate-pulse delay-500"></div>
+          </div>
+        </div>
+        
+        {/* Content */}
+        <div className="relative z-10 text-center text-white max-w-6xl mx-auto px-4">
+          <div className="space-y-8">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight">
+              Entertainment.
+              <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-secondary">
+                Engineering.
+              </span>
+              <br />
+              <span className="text-yellow-400">Everywhere.</span>
+            </h1>
+            
+            <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">
+              Premium Afro-global entertainment services that bring your events to life 
+              with professional sound, lighting, and creative excellence.
+            </p>
+            
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+              <Button 
+                variant="whatsapp" 
+                size="xl"
+                asChild
+                className="group"
+              >
+                <a 
+                  href="https://wa.me/2348166687167?text=Hi,%20I'm%20interested%20in%20Soundzy%20World%20Global%20services.%20Can%20you%20help%20me?" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3"
+                >
+                  <img 
+                    src="/lovable-uploads/129af1b2-fe79-4aaf-8b75-413d18cea6ab.png" 
+                    alt="WhatsApp" 
+                    className="w-5 h-5" 
+                  />
+                  Book on WhatsApp
+                </a>
+              </Button>
+              
+              <Button 
+                variant="premium" 
+                size="xl"
+                className="group"
+              >
+                <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                Explore Services
               </Button>
             </div>
-            <div className="space-y-6">
-              <Card>
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-4">
-                    <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <Users className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold">500+ Events</h3>
-                      <p className="text-sm text-muted-foreground">Successfully managed</p>
-                    </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="py-20 px-4 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-bold mb-6">Our Services</h2>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+              From DJ entertainment to creative design and professional installations, 
+              we deliver excellence across all entertainment verticals.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                icon: <Headphones className="h-8 w-8" />,
+                title: "DJ & Entertainment",
+                description: "Professional DJ services with premium sound systems and lighting for unforgettable events.",
+                image: "/lovable-uploads/8d3b8a3c-ce6d-4137-b050-595be5793bc9.png"
+              },
+              {
+                icon: <Palette className="h-8 w-8" />,
+                title: "Creative Services",
+                description: "Web design, graphics, printing, and digital marketing solutions for your brand.",
+                image: "/lovable-uploads/817e72d5-298f-4adf-81f9-9d7686660cd4.png"
+              },
+              {
+                icon: <ShoppingBag className="h-8 w-8" />,
+                title: "Equipment Shop",
+                description: "Premium musical equipment, stage lights, and professional sound gear.",
+                image: "/lovable-uploads/0f44f9e1-8ee4-4664-b5f8-51cf14909cbf.png"
+              }
+            ].map((service, index) => (
+              <Card key={index} className="group hover:shadow-2xl transition-all duration-500 border-0 shadow-card overflow-hidden">
+                <div className="aspect-video bg-gradient-to-br from-primary/5 via-accent/5 to-secondary/5 flex items-center justify-center relative overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 group-hover:from-primary/20 group-hover:to-accent/20 transition-all duration-500"></div>
+                  <div className="relative z-10 text-primary group-hover:text-accent transition-colors duration-300">
+                    {service.icon}
                   </div>
+                </div>
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-semibold mb-3 group-hover:text-primary transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="text-muted-foreground mb-4 leading-relaxed">
+                    {service.description}
+                  </p>
+                  <Button variant="link" className="p-0 h-auto text-accent hover:text-primary">
+                    Learn More <ArrowRight className="h-4 w-4 ml-1" />
+                  </Button>
                 </CardContent>
               </Card>
-              <Card>
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-4">
-                    <div className="h-12 w-12 rounded-lg bg-secondary/10 flex items-center justify-center">
-                      <Award className="h-6 w-6 text-secondary" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About SWG Section - Matching Reference */}
+      <section className="py-20 px-4 bg-muted/30">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <Badge variant="outline" className="mb-6 border-primary/20 text-primary">
+                <Sparkles className="h-4 w-4 mr-2" />
+                Fully Licensed & Certified
+              </Badge>
+              
+              <h2 className="text-3xl md:text-5xl font-bold mb-6">
+                About Soundzy World Global
+              </h2>
+              
+              <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
+                Soundzy World Global is officially registered with the Corporate Affairs Commission (CAC) 
+                and holds all necessary permits for professional entertainment services in Nigeria.
+              </p>
+              
+              <div className="space-y-4 mb-8">
+                <div className="flex items-center gap-3">
+                  <div className="w-2 h-2 bg-accent rounded-full"></div>
+                  <span className="text-muted-foreground">CAC Business Registration</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-2 h-2 bg-accent rounded-full"></div>
+                  <span className="text-muted-foreground">Entertainment License</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-2 h-2 bg-accent rounded-full"></div>
+                  <span className="text-muted-foreground">Professional Insurance</span>
+                </div>
+              </div>
+              
+              <Button variant="cta" size="lg" className="group">
+                <Award className="h-5 w-5 group-hover:rotate-12 transition-transform" />
+                Official Certificate
+              </Button>
+            </div>
+            
+            <div className="lg:order-last">
+              <div className="relative">
+                <div className="absolute -inset-4 bg-gradient-primary rounded-2xl blur-xl opacity-20"></div>
+                <Card className="relative bg-white shadow-2xl border-0">
+                  <CardContent className="p-8">
+                    <div className="text-center">
+                      <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <Award className="h-8 w-8 text-accent" />
+                      </div>
+                      <h3 className="text-xl font-semibold mb-4">Official Certificate</h3>
+                      <p className="text-muted-foreground mb-6">
+                        Certificate details available upon request for verification purposes.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-muted-foreground">CAC RC:</span>
+                          <span className="font-mono text-sm">7304047</span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-muted-foreground">Status:</span>
+                          <Badge variant="outline" className="text-green-600 border-green-200">Active</Badge>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-muted-foreground">Founded:</span>
+                          <span className="text-sm">2017</span>
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-semibold">Certified Professionals</h3>
-                      <p className="text-sm text-muted-foreground">Licensed and insured</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Services Preview */}
-      <ServiceGrid />
-
-      {/* Credentials Section */}
-      <section className="py-16 px-4 bg-muted/30">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Official Registration & Credentials</h2>
-          <p className="text-lg text-muted-foreground mb-8">
-            Soundzy World Global is officially registered with CAC RC 7304047 and certified 
-            by professional entertainment industry bodies.
-          </p>
-          
-          <div className="grid md:grid-cols-3 gap-6">
-            <Card className="group hover:shadow-brand transition-all duration-300">
-              <CardHeader>
-                <CardTitle className="flex items-center justify-center gap-2">
-                  <Award className="h-5 w-5" />
-                  CAC Registration
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="aspect-[4/5] bg-muted rounded-lg mb-4 flex items-center justify-center">
-                  <img 
-                    src="/lovable-uploads/cb37f73a-1e79-4c0c-b276-d70cc334020e.png" 
-                    alt="CAC Registration Certificate"
-                    className="max-w-full max-h-full object-contain"
-                  />
-                </div>
-                <p className="text-sm text-muted-foreground">RC 7304047</p>
-              </CardContent>
-            </Card>
-
-            <Card className="group hover:shadow-brand transition-all duration-300">
-              <CardHeader>
-                <CardTitle className="flex items-center justify-center gap-2">
-                  <Award className="h-5 w-5" />
-                  Nollywood Work Permit
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="aspect-[4/5] bg-muted rounded-lg mb-4 flex items-center justify-center">
-                  <img 
-                    src="/lovable-uploads/8145e5df-a0a6-4ad7-b79b-64dd23291a18.png" 
-                    alt="Nollywood Work Permit"
-                    className="max-w-full max-h-full object-contain"
-                  />
-                </div>
-                <p className="text-sm text-muted-foreground">Licensed to work</p>
-              </CardContent>
-            </Card>
-
-            <Card className="group hover:shadow-brand transition-all duration-300">
-              <CardHeader>
-                <CardTitle className="flex items-center justify-center gap-2">
-                  <Award className="h-5 w-5" />
-                  AMPSOMI Membership
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="aspect-[4/5] bg-muted rounded-lg mb-4 flex items-center justify-center">
-                  <img 
-                    src="/lovable-uploads/a93d22b2-9d29-4935-8eb8-8b99f328cbd5.png" 
-                    alt="AMPSOMI Certificate"
-                    className="max-w-full max-h-full object-contain"
-                  />
-                </div>
-                <p className="text-sm text-muted-foreground">Certified member</p>
-              </CardContent>
-            </Card>
+      {/* Stats Section */}
+      <section className="py-20 px-4 bg-gradient-primary text-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8 text-center">
+            <div className="space-y-4">
+              <div className="text-4xl md:text-5xl font-bold">500+</div>
+              <div className="text-white/80">Events Managed</div>
+            </div>
+            <div className="space-y-4">
+              <div className="text-4xl md:text-5xl font-bold">7+</div>
+              <div className="text-white/80">Years Experience</div>
+            </div>
+            <div className="space-y-4">
+              <div className="text-4xl md:text-5xl font-bold">100%</div>
+              <div className="text-white/80">Client Satisfaction</div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Soundzy World TV Section */}
-      <section className="py-16 px-4">
+      {/* Final CTA Section - Matching Reference */}
+      <section className="py-20 px-4 bg-accent text-white">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Soundzy World TV</h2>
-          <p className="text-lg text-muted-foreground mb-8">
-            Stay tuned for our upcoming digital channels featuring the latest in entertainment, 
-            music, and behind-the-scenes content.
-          </p>
-          
-          <div className="bg-gradient-primary rounded-lg p-8 text-primary-foreground">
-            <h3 className="text-2xl font-bold mb-4">Coming Soon</h3>
-            <p className="mb-6">
-              YouTube, Facebook, and TikTok channels launching soon. 
-              Follow us for exclusive content and updates.
-            </p>
-            <Button variant="outline" size="lg" className="bg-white/10 border-white/30 text-white hover:bg-white/20">
-              Get Notified
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA Section */}
-      <section className="py-16 px-4 bg-muted/30">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Book a Service?</h2>
-          <p className="text-lg text-muted-foreground mb-8">
-            Get in touch with us today for professional entertainment and creative services 
-            tailored to your needs.
+          <h2 className="text-3xl md:text-5xl font-bold mb-6">
+            Ready to Create Magic?
+          </h2>
+          <p className="text-lg md:text-xl text-white/90 mb-12 max-w-3xl mx-auto">
+            Let's bring your vision to life with our premium entertainment services. 
+            Contact us today for a personalized consultation.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="whatsapp" size="xl" asChild>
+            <Button 
+              variant="whatsapp" 
+              size="xl"
+              asChild
+              className="group"
+            >
               <a 
-                href="https://wa.me/2348166687167" 
+                href="https://wa.me/2348166687167?text=Hi,%20I'm%20interested%20in%20Soundzy%20World%20Global%20services.%20Can%20you%20help%20me?" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="flex items-center gap-3"
               >
-                <Phone className="h-5 w-5" />
-                WhatsApp: +234 816 668 7167
+                <img 
+                  src="/lovable-uploads/129af1b2-fe79-4aaf-8b75-413d18cea6ab.png" 
+                  alt="WhatsApp" 
+                  className="w-5 h-5" 
+                />
+                WhatsApp +234 816 668 7167
               </a>
             </Button>
-            <Button variant="outline" size="xl" asChild>
-              <a href="mailto:soundzybeatz@gmail.com">
-                Email: soundzybeatz@gmail.com
+            
+            <Button 
+              variant="premium" 
+              size="xl"
+              asChild
+              className="group"
+            >
+              <a 
+                href="mailto:soundzybeatz@gmail.com"
+                className="flex items-center gap-3"
+              >
+                <Mail className="h-5 w-5" />
+                soundzybeatz@gmail.com
               </a>
             </Button>
           </div>
