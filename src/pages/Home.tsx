@@ -2,10 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { MessageCircle, ArrowRight, Play, Award, Users, Phone, Mail, Sparkles, Headphones, Palette, ShoppingBag } from "lucide-react";
-
 export default function Home() {
-  return (
-    <main className="min-h-screen">
+  return <main className="min-h-screen">
       {/* Hero Section - Matching Reference Design */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Animated Background */}
@@ -23,11 +21,9 @@ export default function Home() {
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight">
               Entertainment.
               <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-secondary">
-                Engineering.
-              </span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-secondary">Global.</span>
               <br />
-              <span className="text-yellow-400">Everywhere.</span>
+              
             </h1>
             
             <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">
@@ -37,32 +33,14 @@ export default function Home() {
             
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-              <Button 
-                variant="whatsapp" 
-                size="xl"
-                asChild
-                className="group"
-              >
-                <a 
-                  href="https://wa.me/2348166687167?text=Hi,%20I'm%20interested%20in%20Soundzy%20World%20Global%20services.%20Can%20you%20help%20me?" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3"
-                >
-                  <img 
-                    src="/lovable-uploads/129af1b2-fe79-4aaf-8b75-413d18cea6ab.png" 
-                    alt="WhatsApp" 
-                    className="w-5 h-5" 
-                  />
+              <Button variant="whatsapp" size="xl" asChild className="group">
+                <a href="https://wa.me/2348166687167?text=Hi,%20I'm%20interested%20in%20Soundzy%20World%20Global%20services.%20Can%20you%20help%20me?" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
+                  <img src="/lovable-uploads/129af1b2-fe79-4aaf-8b75-413d18cea6ab.png" alt="WhatsApp" className="w-5 h-5" />
                   Book on WhatsApp
                 </a>
               </Button>
               
-              <Button 
-                variant="premium" 
-                size="xl"
-                className="group"
-              >
+              <Button variant="premium" size="xl" className="group">
                 <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 Explore Services
               </Button>
@@ -83,27 +61,22 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                icon: <Headphones className="h-8 w-8" />,
-                title: "DJ & Entertainment",
-                description: "Professional DJ services with premium sound systems and lighting for unforgettable events.",
-                image: "/lovable-uploads/8d3b8a3c-ce6d-4137-b050-595be5793bc9.png"
-              },
-              {
-                icon: <Palette className="h-8 w-8" />,
-                title: "Creative Services",
-                description: "Web design, graphics, printing, and digital marketing solutions for your brand.",
-                image: "/lovable-uploads/817e72d5-298f-4adf-81f9-9d7686660cd4.png"
-              },
-              {
-                icon: <ShoppingBag className="h-8 w-8" />,
-                title: "Equipment Shop",
-                description: "Premium musical equipment, stage lights, and professional sound gear.",
-                image: "/lovable-uploads/0f44f9e1-8ee4-4664-b5f8-51cf14909cbf.png"
-              }
-            ].map((service, index) => (
-              <Card key={index} className="group hover:shadow-2xl transition-all duration-500 border-0 shadow-card overflow-hidden">
+            {[{
+            icon: <Headphones className="h-8 w-8" />,
+            title: "DJ & Entertainment",
+            description: "Professional DJ services with premium sound systems and lighting for unforgettable events.",
+            image: "/lovable-uploads/8d3b8a3c-ce6d-4137-b050-595be5793bc9.png"
+          }, {
+            icon: <Palette className="h-8 w-8" />,
+            title: "Creative Services",
+            description: "Web design, graphics, printing, and digital marketing solutions for your brand.",
+            image: "/lovable-uploads/817e72d5-298f-4adf-81f9-9d7686660cd4.png"
+          }, {
+            icon: <ShoppingBag className="h-8 w-8" />,
+            title: "Equipment Shop",
+            description: "Premium musical equipment, stage lights, and professional sound gear.",
+            image: "/lovable-uploads/0f44f9e1-8ee4-4664-b5f8-51cf14909cbf.png"
+          }].map((service, index) => <Card key={index} className="group hover:shadow-2xl transition-all duration-500 border-0 shadow-card overflow-hidden">
                 <div className="aspect-video bg-gradient-to-br from-primary/5 via-accent/5 to-secondary/5 flex items-center justify-center relative overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 group-hover:from-primary/20 group-hover:to-accent/20 transition-all duration-500"></div>
                   <div className="relative z-10 text-primary group-hover:text-accent transition-colors duration-300">
@@ -121,8 +94,7 @@ export default function Home() {
                     Learn More <ArrowRight className="h-4 w-4 ml-1" />
                   </Button>
                 </CardContent>
-              </Card>
-            ))}
+              </Card>)}
           </div>
         </div>
       </section>
@@ -235,37 +207,15 @@ export default function Home() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              variant="whatsapp" 
-              size="xl"
-              asChild
-              className="group"
-            >
-              <a 
-                href="https://wa.me/2348166687167?text=Hi,%20I'm%20interested%20in%20Soundzy%20World%20Global%20services.%20Can%20you%20help%20me?" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex items-center gap-3"
-              >
-                <img 
-                  src="/lovable-uploads/129af1b2-fe79-4aaf-8b75-413d18cea6ab.png" 
-                  alt="WhatsApp" 
-                  className="w-5 h-5" 
-                />
+            <Button variant="whatsapp" size="xl" asChild className="group">
+              <a href="https://wa.me/2348166687167?text=Hi,%20I'm%20interested%20in%20Soundzy%20World%20Global%20services.%20Can%20you%20help%20me?" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
+                <img src="/lovable-uploads/129af1b2-fe79-4aaf-8b75-413d18cea6ab.png" alt="WhatsApp" className="w-5 h-5" />
                 WhatsApp +234 816 668 7167
               </a>
             </Button>
             
-            <Button 
-              variant="premium" 
-              size="xl"
-              asChild
-              className="group"
-            >
-              <a 
-                href="mailto:soundzybeatz@gmail.com"
-                className="flex items-center gap-3"
-              >
+            <Button variant="premium" size="xl" asChild className="group">
+              <a href="mailto:soundzybeatz@gmail.com" className="flex items-center gap-3">
                 <Mail className="h-5 w-5" />
                 soundzybeatz@gmail.com
               </a>
@@ -273,6 +223,5 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </main>
-  );
+    </main>;
 }
