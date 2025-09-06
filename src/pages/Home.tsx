@@ -62,32 +62,39 @@ export default function Home() {
             icon: <Headphones className="h-8 w-8" />,
             title: "DJ & Entertainment",
             description: "Professional DJ services with premium sound systems and lighting for unforgettable events.",
-            image: "/lovable-uploads/8d3b8a3c-ce6d-4137-b050-595be5793bc9.png"
+            image: "/src/assets/dj-equipment.jpg"
           }, {
             icon: <Palette className="h-8 w-8" />,
             title: "Creative Services",
             description: "Web design, graphics, printing, and digital marketing solutions for your brand.",
-            image: "/lovable-uploads/817e72d5-298f-4adf-81f9-9d7686660cd4.png"
+            image: "/src/assets/creative-workspace.jpg"
           }, {
             icon: <ShoppingBag className="h-8 w-8" />,
             title: "Equipment Shop",
             description: "Premium musical equipment, stage lights, and professional sound gear.",
-            image: "/lovable-uploads/0f44f9e1-8ee4-4664-b5f8-51cf14909cbf.png"
-          }].map((service, index) => <Card key={index} className="group hover:shadow-2xl transition-all duration-500 border-0 shadow-card overflow-hidden">
-                <div className="aspect-video bg-gradient-to-br from-primary/5 via-accent/5 to-secondary/5 flex items-center justify-center relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 group-hover:from-primary/20 group-hover:to-accent/20 transition-all duration-500"></div>
-                  <div className="relative z-10 text-primary group-hover:text-accent transition-colors duration-300">
-                    {service.icon}
+            image: "/src/assets/sound-equipment.jpg"
+          }].map((service, index) => <Card key={index} className="group hover:shadow-2xl hover:scale-105 transition-all duration-500 border-0 shadow-card overflow-hidden bg-gradient-card">
+                <div className="aspect-video relative overflow-hidden">
+                  <img 
+                    src={service.image} 
+                    alt={service.title}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent group-hover:from-black/60 transition-all duration-500"></div>
+                  <div className="absolute bottom-4 left-4 right-4 z-10">
+                    <div className="text-white group-hover:text-accent transition-colors duration-300 mb-2">
+                      {service.icon}
+                    </div>
                   </div>
                 </div>
-                <CardContent className="p-6">
+                <CardContent className="p-6 bg-white">
                   <h3 className="text-xl font-semibold mb-3 group-hover:text-primary transition-colors">
                     {service.title}
                   </h3>
                   <p className="text-muted-foreground mb-4 leading-relaxed">
                     {service.description}
                   </p>
-                  <Button variant="link" className="p-0 h-auto text-accent hover:text-primary">
+                  <Button variant="link" className="p-0 h-auto text-accent hover:text-primary group-hover:translate-x-2 transition-transform">
                     Learn More <ArrowRight className="h-4 w-4 ml-1" />
                   </Button>
                 </CardContent>
@@ -96,10 +103,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* About SWG Section - Matching Reference */}
+      {/* About SWG Section - With Professional Image */}
       <section className="py-20 px-4 bg-muted/30">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Image First */}
+            <div className="lg:order-first">
+              <div className="relative">
+                <div className="absolute -inset-4 bg-gradient-primary rounded-2xl blur-xl opacity-20"></div>
+                <div className="relative overflow-hidden rounded-2xl shadow-2xl">
+                  <img 
+                    src="/src/assets/studio-interior.jpg" 
+                    alt="Soundzy World Global Professional Studio"
+                    className="w-full h-80 object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                </div>
+              </div>
+            </div>
+            
             <div>
               <Badge variant="outline" className="mb-6 border-primary/20 text-primary">
                 <Sparkles className="h-4 w-4 mr-2" />
@@ -136,6 +158,7 @@ export default function Home() {
               </Button>
             </div>
             
+            {/* Trust Badge Card */}
             <div className="lg:order-last">
               <div className="relative">
                 <div className="absolute -inset-4 bg-gradient-primary rounded-2xl blur-xl opacity-20"></div>

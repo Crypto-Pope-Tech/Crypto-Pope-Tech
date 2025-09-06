@@ -106,7 +106,7 @@ export const Layout = ({ children }: LayoutProps) => {
                 <h4 className="font-semibold mb-4 text-sm">Follow Us</h4>
                 <div className="flex items-center gap-4">
                   <a 
-                    href="https://youtube.com/@soundzyofficial6917?si=pYlzXM16pSDNONWZ"
+                    href="https://www.youtube.com/@soundzyofficial6917?si=pYlzXM16pSDNONWZ"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-8 h-8 hover:scale-110 transition-transform"

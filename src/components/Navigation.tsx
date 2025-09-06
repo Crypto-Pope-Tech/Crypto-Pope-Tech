@@ -9,10 +9,11 @@ export const Navigation = () => {
   const location = useLocation();
 
   const navItems = [
-    { label: "Soundzy Global", href: "/" },
-    { label: "Soundzy Entertainment", href: "/dj" },
-    { label: "Creative Services", href: "/creative" },
-    { label: "Equipment Shop", href: "/shop" },
+    { label: "Soundzy World Global", href: "/" },
+    { label: "Soundzy Entertainment Services", href: "/dj" },
+    { label: "General Service", href: "/creative" },
+    { label: "Marketplace Shopping 🛒🛍️", href: "/shop" },
+    { label: "Register", href: "/auth" },
   ];
 
   const isActive = (href: string) => {
