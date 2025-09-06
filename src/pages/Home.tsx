@@ -18,17 +18,14 @@ export default function Home() {
         {/* Content */}
         <div className="relative z-10 text-center text-white max-w-6xl mx-auto px-4">
           <div className="space-y-8">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-green-400">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-white">
               Soundzy World Global
-              <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-secondary">Global.</span>
-              <br />
-              
             </h1>
             
-            <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">
-              Premium Afro-global entertainment services that bring your events to life 
-              with professional sound, lighting, and creative excellence.
+            <p className="text-lg md:text-xl text-white/90 max-w-4xl mx-auto leading-relaxed">
+              Redefining entertainment and general services worldwide.
+              <br />
+              Event production. Music production. Equipment deals. Media and branding solutions.
             </p>
             
             {/* CTA Buttons */}

@@ -8,12 +8,12 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Soundzy World Global Premium Design System */
-    --primary: 280 100% 25%; /* Deep purple */
+    /* Soundzy World Global Premium Design System - Green Theme */
+    --primary: 160 100% 20%; /* Deep teal green */
     --primary-foreground: 0 0% 100%;
-    --accent: 320 100% 50%; /* Bright magenta #FF0080 */
+    --accent: 140 100% 35%; /* Bright green */
     --accent-foreground: 0 0% 100%;
-    --secondary: 280 60% 60%; /* Light purple */
+    --secondary: 180 50% 30%; /* Darker teal */
     --secondary-foreground: 0 0% 100%;
     
     --background: 0 0% 100%; /* Pure white */
@@ -35,16 +35,16 @@ All colors MUST be HSL.
     
     --radius: 1rem;
     
-    /* Premium gradients matching reference */
-    --gradient-hero: linear-gradient(135deg, hsl(280 100% 10% / 0.95), hsl(320 100% 30% / 0.95));
-    --gradient-primary: linear-gradient(135deg, hsl(280 100% 25%), hsl(320 100% 45%));
-    --gradient-accent: linear-gradient(135deg, hsl(320 100% 50%), hsl(280 100% 60%));
+    /* Premium gradients matching green reference */
+    --gradient-hero: linear-gradient(135deg, hsl(160 100% 10% / 0.95), hsl(140 100% 25% / 0.95));
+    --gradient-primary: linear-gradient(135deg, hsl(160 100% 20%), hsl(140 100% 35%));
+    --gradient-accent: linear-gradient(135deg, hsl(140 100% 35%), hsl(160 80% 40%));
     --gradient-card: linear-gradient(135deg, hsl(0 0% 100% / 0.8), hsl(0 0% 98% / 0.9));
     
     /* Shadows */
-    --shadow-soft: 0 4px 20px hsl(280 100% 25% / 0.08);
-    --shadow-accent: 0 8px 32px hsl(320 100% 50% / 0.15);
-    --shadow-hero: 0 20px 60px hsl(280 100% 25% / 0.2);
+    --shadow-soft: 0 4px 20px hsl(160 100% 20% / 0.08);
+    --shadow-accent: 0 8px 32px hsl(140 100% 35% / 0.15);
+    --shadow-hero: 0 20px 60px hsl(160 100% 20% / 0.2);
     --shadow-card: 0 4px 16px hsl(220 15% 15% / 0.08);
     
     /* Animation */
