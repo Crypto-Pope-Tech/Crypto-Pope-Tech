@@ -18,8 +18,8 @@ export default function Home() {
         {/* Content */}
         <div className="relative z-10 text-center text-white max-w-6xl mx-auto px-4">
           <div className="space-y-8">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight">
-              Entertainment.
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-green-400">
+              Soundzy World Global
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-secondary">Global.</span>
               <br />
