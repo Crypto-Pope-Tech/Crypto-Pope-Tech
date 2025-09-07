@@ -16,13 +16,13 @@ import type { User as SupabaseUser } from "@supabase/supabase-js";
 interface Profile {
   id: string;
   user_id: string;
-  username: string | null;
   full_name: string | null;
-  avatar_url: string | null;
-  bio: string | null;
+  email: string | null;
   phone: string | null;
-  location: string | null;
+  avatar_url: string | null;
+  role: string | null;
   created_at: string;
+  updated_at: string;
 }
 
 export default function Profile() {
@@ -142,10 +142,10 @@ export default function Profile() {
                   {profile?.full_name || "User"}
                 </h1>
                 <p className="text-muted-foreground mb-2">
-                  @{profile?.username || "username"}
+                  {profile?.email || user?.email}
                 </p>
                 <p className="text-sm text-muted-foreground mb-4">
-                  {profile?.bio || "No bio added yet"}
+                  Role: {profile?.role || "Member"}
                 </p>
                 <div className="flex flex-wrap gap-2 justify-center md:justify-start">
                   <Badge variant="secondary">Member</Badge>
@@ -190,10 +190,8 @@ export default function Profile() {
                   const formData = new FormData(e.currentTarget);
                   updateProfile({
                     full_name: formData.get('full_name') as string,
-                    username: formData.get('username') as string,
-                    bio: formData.get('bio') as string,
+                    email: formData.get('email') as string,
                     phone: formData.get('phone') as string,
-                    location: formData.get('location') as string,
                   });
                 }}>
                   <div className="grid md:grid-cols-2 gap-4">
@@ -207,12 +205,13 @@ export default function Profile() {
                       />
                     </div>
                     <div>
-                      <Label htmlFor="username">Username</Label>
+                      <Label htmlFor="email">Email</Label>
                       <Input
-                        id="username"
-                        name="username"
-                        defaultValue={profile?.username || ""}
-                        placeholder="Enter your username"
+                        id="email"
+                        name="email"
+                        type="email"
+                        defaultValue={profile?.email || ""}
+                        placeholder="Enter your email"
                       />
                     </div>
                     <div>
@@ -224,25 +223,6 @@ export default function Profile() {
                         placeholder="Enter your phone number"
                       />
                     </div>
-                    <div>
-                      <Label htmlFor="location">Location</Label>
-                      <Input
-                        id="location"
-                        name="location"
-                        defaultValue={profile?.location || ""}
-                        placeholder="Enter your location"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <Label htmlFor="bio">Bio</Label>
-                    <Textarea
-                      id="bio"
-                      name="bio"
-                      defaultValue={profile?.bio || ""}
-                      placeholder="Tell us about yourself"
-                      rows={4}
-                    />
                   </div>
                   <Button type="submit" disabled={updating}>
                     {updating ? "Updating..." : "Update Profile"}

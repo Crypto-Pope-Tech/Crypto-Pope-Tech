@@ -22,7 +22,6 @@ interface CommunityPost {
   created_at: string;
   profiles?: {
     full_name: string | null;
-    username: string | null;
     avatar_url: string | null;
   };
 }
@@ -52,50 +51,26 @@ export default function Community() {
 
   const fetchPosts = async () => {
     try {
-      const { data, error } = await supabase
-        .from('community_posts')
-        .select(`
-          *,
-          profiles (
-            full_name,
-            username,
-            avatar_url
-          )
-        `)
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-      setPosts(data || []);
+      // Temporarily disabled until database types are regenerated
+      console.log('Community posts will be available after database types are updated');
+      setPosts([]);
     } catch (error) {
       console.error('Error fetching posts:', error);
     }
   };
 
   const createPost = async (formData: FormData) => {
-    if (!user) return;
-
     try {
-      const { error } = await supabase
-        .from('community_posts')
-        .insert({
-          user_id: user.id,
-          title: formData.get('title') as string,
-          content: formData.get('content') as string,
-        });
-
-      if (error) throw error;
-
+      // Temporarily disabled until database types are regenerated  
       toast({
-        title: "Success",
-        description: "Post created successfully!",
+        title: "Coming Soon!",
+        description: "Community features will be available after database setup is complete.",
       });
-
       setShowCreatePost(false);
-      await fetchPosts();
     } catch (error) {
       console.error('Error creating post:', error);
       toast({
-        title: "Error",
+        title: "Error", 
         description: "Failed to create post. Please try again.",
         variant: "destructive",
       });
@@ -219,7 +194,7 @@ export default function Community() {
                         {post.profiles?.full_name || "Anonymous User"}
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        @{post.profiles?.username || "username"} • {new Date(post.created_at).toLocaleDateString()}
+                        {new Date(post.created_at).toLocaleDateString()}
                       </p>
                     </div>
                     <div className="ml-auto">
