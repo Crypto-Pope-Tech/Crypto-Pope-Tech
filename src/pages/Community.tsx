@@ -51,26 +51,49 @@ export default function Community() {
 
   const fetchPosts = async () => {
     try {
-      // Temporarily disabled until database types are regenerated
-      console.log('Community posts will be available after database types are updated');
-      setPosts([]);
+      const { data, error } = await supabase
+        .from('community_posts' as any)
+        .select(`
+          *,
+          profiles (
+            full_name,
+            avatar_url
+          )
+        `)
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+      setPosts((data || []) as unknown as CommunityPost[]);
     } catch (error) {
       console.error('Error fetching posts:', error);
     }
   };
 
   const createPost = async (formData: FormData) => {
+    if (!user) return;
+
     try {
-      // Temporarily disabled until database types are regenerated  
+      const { error } = await supabase
+        .from('community_posts' as any)
+        .insert({
+          user_id: user.id,
+          title: formData.get('title') as string,
+          content: formData.get('content') as string,
+        });
+
+      if (error) throw error;
+
       toast({
-        title: "Coming Soon!",
-        description: "Community features will be available after database setup is complete.",
+        title: "Success",
+        description: "Post created successfully!",
       });
+
       setShowCreatePost(false);
+      await fetchPosts();
     } catch (error) {
       console.error('Error creating post:', error);
       toast({
-        title: "Error", 
+        title: "Error",
         description: "Failed to create post. Please try again.",
         variant: "destructive",
       });
