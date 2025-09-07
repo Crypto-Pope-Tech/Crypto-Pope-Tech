@@ -2,7 +2,6 @@ import { HeroSection } from "@/components/HeroSection";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import heroCreativeImg from "@/assets/hero-creative.jpg";
 import { Palette, Globe, Megaphone, Film, Printer, Camera } from "lucide-react";
 
 export default function Creative() {
@@ -76,7 +75,7 @@ export default function Creative() {
     <main className="min-h-screen">
       {/* Hero Section */}
       <HeroSection
-        backgroundImage={heroCreativeImg}
+        backgroundImage="/images/hero-creative.jpg"
         headline="Design, Promotion, Print and Web"
         subheadline="Full creative stack for brands and artists. From concept to execution, we bring your vision to life."
       />

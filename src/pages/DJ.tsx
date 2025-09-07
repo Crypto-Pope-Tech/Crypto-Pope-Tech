@@ -2,7 +2,6 @@ import { HeroSection } from "@/components/HeroSection";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import heroDjImg from "@/assets/hero-dj.jpg";
 import { Music, Mic, Calendar, Award, Users, Volume2 } from "lucide-react";
 
 export default function DJ() {
@@ -39,7 +38,7 @@ export default function DJ() {
       {/* Hero Section with DJ Branding */}
       <section 
         className="relative min-h-[70vh] flex items-center justify-center bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroDjImg})` }}
+        style={{ backgroundImage: 'url(/images/hero-dj.jpg)' }}
       >
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent" />
         

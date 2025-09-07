@@ -1,24 +1,52 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Phone, MessageCircle } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Menu, Phone, MessageCircle, User, LogOut, Settings } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import type { User as SupabaseUser } from "@supabase/supabase-js";
 
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [user, setUser] = useState<SupabaseUser | null>(null);
   const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // Get initial session
+    const getSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      setUser(session?.user || null);
+    };
+    getSession();
+
+    // Listen for auth changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        setUser(session?.user || null);
+      }
+    );
+
+    return () => subscription.unsubscribe();
+  }, []);
 
   const navItems = [
-    { label: "Soundzy World Global", href: "/" },
-    { label: "Soundzy Entertainment Services", href: "/dj" },
-    { label: "General Service", href: "/creative" },
-    { label: "Marketplace Shopping 🛒🛍️", href: "/shop" },
-    { label: "Register", href: "/auth" },
+    { label: "Home", href: "/" },
+    { label: "DJ Services", href: "/dj" },
+    { label: "Creative Services", href: "/creative" },
+    { label: "Shop", href: "/shop" },
   ];
 
   const isActive = (href: string) => {
     if (href === "/") return location.pathname === "/";
     return location.pathname.startsWith(href);
+  };
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    navigate('/');
   };
 
   const ContactButtons = () => (
@@ -91,9 +119,47 @@ export const Navigation = () => {
           ))}
         </div>
 
-        {/* Desktop Contact Buttons */}
-        <div className="hidden md:flex">
-          <ContactButtons />
+        {/* Desktop Auth & Contact */}
+        <div className="hidden md:flex items-center gap-4">
+          {user ? (
+            <div className="flex items-center gap-3">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src="" />
+                      <AvatarFallback>{user.email?.charAt(0)?.toUpperCase()}</AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56" align="end" forceMount>
+                  <DropdownMenuItem onClick={() => navigate('/profile')}>
+                    <User className="mr-2 h-4 w-4" />
+                    Profile
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => navigate('/admin-console-secret-admin-2024')}>
+                    <Settings className="mr-2 h-4 w-4" />
+                    Admin Dashboard
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={handleSignOut}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    Sign Out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <ContactButtons />
+            </div>
+          ) : (
+            <div className="flex items-center gap-3">
+              <Button variant="ghost" asChild>
+                <Link to="/auth">Sign In</Link>
+              </Button>
+              <Button variant="cta" asChild>
+                <Link to="/auth">Get Started</Link>
+              </Button>
+              <ContactButtons />
+            </div>
+          )}
         </div>
 
         {/* Mobile Menu */}
@@ -120,8 +186,51 @@ export const Navigation = () => {
                   {item.label}
                 </Link>
               ))}
-              <div className="pt-4 border-t">
-                <ContactButtons />
+              
+              <div className="pt-4 border-t space-y-3">
+                {user ? (
+                  <>
+                    <Button variant="ghost" asChild className="w-full justify-start">
+                      <Link to="/profile" onClick={() => setIsOpen(false)}>
+                        <User className="mr-2 h-4 w-4" />
+                        Profile
+                      </Link>
+                    </Button>
+                    <Button variant="ghost" asChild className="w-full justify-start">
+                      <Link to="/admin-console-secret-admin-2024" onClick={() => setIsOpen(false)}>
+                        <Settings className="mr-2 h-4 w-4" />
+                        Admin Dashboard
+                      </Link>
+                    </Button>
+                    <Button 
+                      variant="ghost" 
+                      className="w-full justify-start" 
+                      onClick={() => {
+                        handleSignOut();
+                        setIsOpen(false);
+                      }}
+                    >
+                      <LogOut className="mr-2 h-4 w-4" />
+                      Sign Out
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button variant="ghost" asChild className="w-full justify-start">
+                      <Link to="/auth" onClick={() => setIsOpen(false)}>
+                        Sign In
+                      </Link>
+                    </Button>
+                    <Button variant="cta" asChild className="w-full justify-start">
+                      <Link to="/auth" onClick={() => setIsOpen(false)}>
+                        Get Started
+                      </Link>
+                    </Button>
+                  </>
+                )}
+                <div className="pt-2">
+                  <ContactButtons />
+                </div>
               </div>
             </div>
           </SheetContent>

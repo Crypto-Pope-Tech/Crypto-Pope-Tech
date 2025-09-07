@@ -4,9 +4,12 @@ import { Badge } from "@/components/ui/badge";
 import { MessageCircle, ArrowRight, Play, Award, Users, Phone, Mail, Sparkles, Headphones, Palette, ShoppingBag } from "lucide-react";
 export default function Home() {
   return <main className="min-h-screen">
-      {/* Hero Section - Matching Reference Design */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Animated Background */}
+      {/* Hero Section - With Background Image */}
+      <section 
+        className="relative min-h-screen flex items-center justify-center overflow-hidden bg-cover bg-center"
+        style={{ backgroundImage: 'url(/images/hero-home.jpg)' }}
+      >
+        {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-hero">
           <div className="absolute inset-0 opacity-30">
             <div className="absolute top-20 left-10 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-pulse"></div>
@@ -62,17 +65,17 @@ export default function Home() {
             icon: <Headphones className="h-8 w-8" />,
             title: "DJ & Entertainment",
             description: "Professional DJ services with premium sound systems and lighting for unforgettable events.",
-            image: "/src/assets/dj-equipment.jpg"
+            image: "/images/dj-equipment.jpg"
           }, {
             icon: <Palette className="h-8 w-8" />,
             title: "Creative Services",
             description: "Web design, graphics, printing, and digital marketing solutions for your brand.",
-            image: "/src/assets/creative-workspace.jpg"
+            image: "/images/creative-workspace.jpg"
           }, {
             icon: <ShoppingBag className="h-8 w-8" />,
             title: "Equipment Shop",
             description: "Premium musical equipment, stage lights, and professional sound gear.",
-            image: "/src/assets/sound-equipment.jpg"
+            image: "/images/sound-equipment.jpg"
           }].map((service, index) => <Card key={index} className="group hover:shadow-2xl hover:scale-105 transition-all duration-500 border-0 shadow-card overflow-hidden bg-gradient-card">
                 <div className="aspect-video relative overflow-hidden">
                   <img 
@@ -113,7 +116,7 @@ export default function Home() {
                 <div className="absolute -inset-4 bg-gradient-primary rounded-2xl blur-xl opacity-20"></div>
                 <div className="relative overflow-hidden rounded-2xl shadow-2xl">
                   <img 
-                    src="/src/assets/studio-interior.jpg" 
+                    src="/images/studio-interior.jpg" 
                     alt="Soundzy World Global Professional Studio"
                     className="w-full h-80 object-cover"
                   />

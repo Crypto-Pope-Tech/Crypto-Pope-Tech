@@ -2,7 +2,6 @@ import { HeroSection } from "@/components/HeroSection";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import heroShopImg from "@/assets/hero-shop.jpg";
 import { ShoppingCart, Speaker, Mic, Lightbulb, Settings, Headphones, Monitor } from "lucide-react";
 
 export default function Shop() {
@@ -88,7 +87,7 @@ export default function Shop() {
     <main className="min-h-screen">
       {/* Hero Section */}
       <HeroSection
-        backgroundImage={heroShopImg}
+        backgroundImage="/images/hero-shop.jpg"
         headline="Buy Pro Audio and Stage Gear"
         subheadline="Speakers. Mixers. Lights. Full installs available. Premium equipment for professionals and enthusiasts."
       />
