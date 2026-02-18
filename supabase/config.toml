@@ -1,1 +1,70 @@
-project_id = "whcvyzbphmjsrvcvizxj"
+project_id = "wtpfzaahkimvohpvyhrh"
+
+[functions.admin-audit-logs]
+verify_jwt = false
+
+[functions.ai-assistant]
+verify_jwt = false
+
+[functions.approve-withdrawal]
+verify_jwt = false
+
+[functions.create-trade-order]
+verify_jwt = false
+
+[functions.execute-withdrawal]
+verify_jwt = false
+
+[functions.price-feed-scheduler]
+verify_jwt = false
+
+[functions.price-feed-updater]
+verify_jwt = false
+
+[functions.process-daily-yields]
+verify_jwt = false
+
+[functions.process-deposit-webhook]
+verify_jwt = false
+
+[functions.process-deposit]
+verify_jwt = false
+
+[functions.subscribe-earn]
+verify_jwt = false
+
+[functions.verify-transaction-pin]
+verify_jwt = false
+
+[functions.nowpayments-create-payment]
+verify_jwt = false
+
+[functions.nowpayments-webhook]
+verify_jwt = false
+
+[functions.nowpayments-payment-status]
+verify_jwt = false
+
+[functions.nowpayments-payout]
+verify_jwt = false
+
+[functions.nowpayments-estimate]
+verify_jwt = false
+
+[functions.nowpayments-currencies]
+verify_jwt = false
+
+[functions.biometric-register]
+verify_jwt = false
+
+[functions.biometric-verify]
+verify_jwt = false
+
+[functions.biometric-login]
+verify_jwt = false
+
+[functions.binance-trading-bot]
+verify_jwt = false
+
+[functions.binance-market-data]
+verify_jwt = false

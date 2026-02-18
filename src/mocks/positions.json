@@ -1,0 +1,66 @@
+[
+  {
+    "id": "pos-1",
+    "userId": "user-1",
+    "tokenId": "bitcoin",
+    "lots": [
+      {
+        "id": "lot-1a",
+        "amount": 0.5,
+        "acquiredAt": "2024-06-15T10:30:00Z",
+        "acquiredPrice": 38500
+      },
+      {
+        "id": "lot-1b",
+        "amount": 0.25,
+        "acquiredAt": "2024-11-20T14:00:00Z",
+        "acquiredPrice": 41200
+      }
+    ]
+  },
+  {
+    "id": "pos-2",
+    "userId": "user-1",
+    "tokenId": "ethereum",
+    "lots": [
+      {
+        "id": "lot-2a",
+        "amount": 3.2,
+        "acquiredAt": "2024-03-10T09:15:00Z",
+        "acquiredPrice": 2100
+      }
+    ]
+  },
+  {
+    "id": "pos-3",
+    "userId": "user-1",
+    "tokenId": "usdc",
+    "lots": [
+      {
+        "id": "lot-3a",
+        "amount": 5000,
+        "acquiredAt": "2024-12-01T16:45:00Z",
+        "acquiredPrice": 1.00
+      }
+    ]
+  },
+  {
+    "id": "pos-4",
+    "userId": "user-1",
+    "tokenId": "solana",
+    "lots": [
+      {
+        "id": "lot-4a",
+        "amount": 25,
+        "acquiredAt": "2024-09-05T11:20:00Z",
+        "acquiredPrice": 45.30
+      },
+      {
+        "id": "lot-4b",
+        "amount": 10,
+        "acquiredAt": "2024-12-28T08:00:00Z",
+        "acquiredPrice": 95.00
+      }
+    ]
+  }
+]

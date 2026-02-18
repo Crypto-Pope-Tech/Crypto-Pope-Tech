@@ -10,198 +10,1054 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "13.0.4"
+    PostgrestVersion: "14.1"
   }
   public: {
     Tables: {
-      cart_items: {
+      audit_logs: {
         Row: {
+          action: string
+          actor_id: string | null
           created_at: string
+          details: Json | null
           id: string
-          product_id: string
-          quantity: number
-          updated_at: string
-          user_id: string
+          target_id: string | null
+          target_type: string | null
         }
         Insert: {
+          action: string
+          actor_id?: string | null
           created_at?: string
+          details?: Json | null
           id?: string
-          product_id: string
-          quantity?: number
-          updated_at?: string
-          user_id: string
+          target_id?: string | null
+          target_type?: string | null
         }
         Update: {
+          action?: string
+          actor_id?: string | null
           created_at?: string
+          details?: Json | null
           id?: string
-          product_id?: string
-          quantity?: number
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "cart_items_product_id_fkey"
-            columns: ["product_id"]
-            isOneToOne: false
-            referencedRelation: "products"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      orders: {
-        Row: {
-          created_at: string
-          customer_email: string
-          customer_name: string
-          customer_phone: string
-          id: string
-          order_items: Json | null
-          status: string | null
-          total_amount: number
-          updated_at: string
-          user_id: string | null
-        }
-        Insert: {
-          created_at?: string
-          customer_email: string
-          customer_name: string
-          customer_phone: string
-          id?: string
-          order_items?: Json | null
-          status?: string | null
-          total_amount: number
-          updated_at?: string
-          user_id?: string | null
-        }
-        Update: {
-          created_at?: string
-          customer_email?: string
-          customer_name?: string
-          customer_phone?: string
-          id?: string
-          order_items?: Json | null
-          status?: string | null
-          total_amount?: number
-          updated_at?: string
-          user_id?: string | null
+          target_id?: string | null
+          target_type?: string | null
         }
         Relationships: []
       }
-      product_reviews: {
+      balances: {
         Row: {
-          comment: string | null
-          created_at: string
+          amount: number | null
           id: string
-          product_id: string
-          rating: number
-          updated_at: string
-          user_id: string
+          last_updated: string
+          token: string
+          usd_value: number | null
+          wallet_id: string
         }
         Insert: {
-          comment?: string | null
-          created_at?: string
+          amount?: number | null
           id?: string
-          product_id: string
-          rating: number
-          updated_at?: string
-          user_id: string
+          last_updated?: string
+          token: string
+          usd_value?: number | null
+          wallet_id: string
         }
         Update: {
-          comment?: string | null
-          created_at?: string
+          amount?: number | null
           id?: string
-          product_id?: string
-          rating?: number
-          updated_at?: string
-          user_id?: string
+          last_updated?: string
+          token?: string
+          usd_value?: number | null
+          wallet_id?: string
         }
         Relationships: [
           {
-            foreignKeyName: "product_reviews_product_id_fkey"
-            columns: ["product_id"]
+            foreignKeyName: "balances_wallet_id_fkey"
+            columns: ["wallet_id"]
             isOneToOne: false
-            referencedRelation: "products"
+            referencedRelation: "portfolio_summary"
+            referencedColumns: ["wallet_id"]
+          },
+          {
+            foreignKeyName: "balances_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallets"
             referencedColumns: ["id"]
           },
         ]
       }
-      products: {
+      biometric_credentials: {
         Row: {
-          category: string
+          counter: number
           created_at: string
-          description: string | null
+          credential_id: string
+          device_name: string | null
           id: string
-          image_url: string | null
+          last_used_at: string | null
+          public_key: string
+          user_id: string
+        }
+        Insert: {
+          counter?: number
+          created_at?: string
+          credential_id: string
+          device_name?: string | null
+          id?: string
+          last_used_at?: string | null
+          public_key: string
+          user_id: string
+        }
+        Update: {
+          counter?: number
+          created_at?: string
+          credential_id?: string
+          device_name?: string | null
+          id?: string
+          last_used_at?: string | null
+          public_key?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      bug_reports: {
+        Row: {
+          browser_info: Json | null
+          created_at: string
+          description: string
+          id: string
+          severity: Database["public"]["Enums"]["bug_severity"]
+          status: Database["public"]["Enums"]["bug_status"]
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          browser_info?: Json | null
+          created_at?: string
+          description: string
+          id?: string
+          severity?: Database["public"]["Enums"]["bug_severity"]
+          status?: Database["public"]["Enums"]["bug_status"]
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          browser_info?: Json | null
+          created_at?: string
+          description?: string
+          id?: string
+          severity?: Database["public"]["Enums"]["bug_severity"]
+          status?: Database["public"]["Enums"]["bug_status"]
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      comments: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          post_id: string
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          post_id: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comments_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      copy_subscriptions: {
+        Row: {
+          copy_amount: number
+          copy_ratio: number
+          created_at: string
+          follower_wallet_id: string
+          id: string
           is_active: boolean | null
-          name: string
-          original_price_cents: number | null
-          price_cents: number
-          rating: number | null
-          stock_quantity: number | null
+          total_copied_profit: number | null
+          trader_id: string
           updated_at: string
         }
         Insert: {
-          category: string
+          copy_amount?: number
+          copy_ratio?: number
           created_at?: string
-          description?: string | null
+          follower_wallet_id: string
           id?: string
-          image_url?: string | null
           is_active?: boolean | null
-          name: string
-          original_price_cents?: number | null
-          price_cents: number
-          rating?: number | null
-          stock_quantity?: number | null
+          total_copied_profit?: number | null
+          trader_id: string
           updated_at?: string
         }
         Update: {
-          category?: string
+          copy_amount?: number
+          copy_ratio?: number
           created_at?: string
-          description?: string | null
+          follower_wallet_id?: string
+          id?: string
+          is_active?: boolean | null
+          total_copied_profit?: number | null
+          trader_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "copy_subscriptions_trader_id_fkey"
+            columns: ["trader_id"]
+            isOneToOne: false
+            referencedRelation: "copy_traders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      copy_traders: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          followers_count: number | null
+          id: string
+          is_active: boolean | null
+          total_profit: number | null
+          total_trades: number | null
+          updated_at: string
+          user_id: string
+          win_rate: number | null
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          followers_count?: number | null
+          id?: string
+          is_active?: boolean | null
+          total_profit?: number | null
+          total_trades?: number | null
+          updated_at?: string
+          user_id: string
+          win_rate?: number | null
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          followers_count?: number | null
+          id?: string
+          is_active?: boolean | null
+          total_profit?: number | null
+          total_trades?: number | null
+          updated_at?: string
+          user_id?: string
+          win_rate?: number | null
+        }
+        Relationships: []
+      }
+      earn_subscriptions: {
+        Row: {
+          created_at: string
+          id: string
+          last_yield_at: string | null
+          platform_yield_rate: number
+          principal_qty: number
+          status: string
+          token: string
+          total_platform_earned: number
+          total_user_earned: number
+          updated_at: string
+          user_yield_rate: number
+          wallet_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          last_yield_at?: string | null
+          platform_yield_rate?: number
+          principal_qty?: number
+          status?: string
+          token: string
+          total_platform_earned?: number
+          total_user_earned?: number
+          updated_at?: string
+          user_yield_rate?: number
+          wallet_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_yield_at?: string | null
+          platform_yield_rate?: number
+          principal_qty?: number
+          status?: string
+          token?: string
+          total_platform_earned?: number
+          total_user_earned?: number
+          updated_at?: string
+          user_yield_rate?: number
+          wallet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "earn_subscriptions_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "portfolio_summary"
+            referencedColumns: ["wallet_id"]
+          },
+          {
+            foreignKeyName: "earn_subscriptions_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      earn_yields: {
+        Row: {
+          created_at: string
+          id: string
+          platform_yield_amount: number
+          principal_at_time: number
+          subscription_id: string
+          token: string
+          user_yield_amount: number
+          wallet_id: string
+          yield_date: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          platform_yield_amount: number
+          principal_at_time: number
+          subscription_id: string
+          token: string
+          user_yield_amount: number
+          wallet_id: string
+          yield_date?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          platform_yield_amount?: number
+          principal_at_time?: number
+          subscription_id?: string
+          token?: string
+          user_yield_amount?: number
+          wallet_id?: string
+          yield_date?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "earn_yields_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "earn_subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      followers: {
+        Row: {
+          created_at: string
+          follower_id: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          follower_id: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          follower_id?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      likes: {
+        Row: {
+          created_at: string
+          id: string
+          post_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          post_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "likes_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notification_history: {
+        Row: {
+          body: string
+          created_at: string | null
+          data: Json | null
+          id: string
+          read: boolean | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string | null
+          data?: Json | null
+          id?: string
+          read?: boolean | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string | null
+          data?: Json | null
+          id?: string
+          read?: boolean | null
+          title?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      payment_webhooks: {
+        Row: {
+          actually_paid: number | null
+          created_at: string
+          id: string
+          order_id: string | null
+          outcome_amount: number | null
+          outcome_currency: string | null
+          pay_address: string | null
+          pay_amount: number | null
+          pay_currency: string | null
+          payment_id: string
+          payment_status: string
+          processed_at: string | null
+          raw_payload: Json | null
+          signature_valid: boolean | null
+        }
+        Insert: {
+          actually_paid?: number | null
+          created_at?: string
+          id?: string
+          order_id?: string | null
+          outcome_amount?: number | null
+          outcome_currency?: string | null
+          pay_address?: string | null
+          pay_amount?: number | null
+          pay_currency?: string | null
+          payment_id: string
+          payment_status: string
+          processed_at?: string | null
+          raw_payload?: Json | null
+          signature_valid?: boolean | null
+        }
+        Update: {
+          actually_paid?: number | null
+          created_at?: string
+          id?: string
+          order_id?: string | null
+          outcome_amount?: number | null
+          outcome_currency?: string | null
+          pay_address?: string | null
+          pay_amount?: number | null
+          pay_currency?: string | null
+          payment_id?: string
+          payment_status?: string
+          processed_at?: string | null
+          raw_payload?: Json | null
+          signature_valid?: boolean | null
+        }
+        Relationships: []
+      }
+      positions: {
+        Row: {
+          acquired_at: string
+          created_at: string
+          fiat_value_at_purchase: number | null
+          id: string
+          lot_reference: string | null
+          qty: number
+          token: string
+          wallet_id: string
+        }
+        Insert: {
+          acquired_at?: string
+          created_at?: string
+          fiat_value_at_purchase?: number | null
+          id?: string
+          lot_reference?: string | null
+          qty?: number
+          token: string
+          wallet_id: string
+        }
+        Update: {
+          acquired_at?: string
+          created_at?: string
+          fiat_value_at_purchase?: number | null
+          id?: string
+          lot_reference?: string | null
+          qty?: number
+          token?: string
+          wallet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "positions_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "portfolio_summary"
+            referencedColumns: ["wallet_id"]
+          },
+          {
+            foreignKeyName: "positions_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      posts: {
+        Row: {
+          attachments: Json | null
+          comments_count: number | null
+          content: string
+          created_at: string
+          id: string
+          image_url: string | null
+          likes_count: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          attachments?: Json | null
+          comments_count?: number | null
+          content: string
+          created_at?: string
           id?: string
           image_url?: string | null
-          is_active?: boolean | null
-          name?: string
-          original_price_cents?: number | null
-          price_cents?: number
-          rating?: number | null
-          stock_quantity?: number | null
+          likes_count?: number | null
           updated_at?: string
+          user_id: string
+        }
+        Update: {
+          attachments?: Json | null
+          comments_count?: number | null
+          content?: string
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          likes_count?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      price_alerts: {
+        Row: {
+          condition: string
+          created_at: string | null
+          id: string
+          is_active: boolean | null
+          target_price: number
+          token: string
+          triggered_at: string | null
+          user_id: string
+        }
+        Insert: {
+          condition: string
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          target_price: number
+          token: string
+          triggered_at?: string | null
+          user_id: string
+        }
+        Update: {
+          condition?: string
+          created_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          target_price?: number
+          token?: string
+          triggered_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      price_cache: {
+        Row: {
+          change_24h: number | null
+          id: string
+          price_ts: string
+          price_usd: number
+          token: string
+        }
+        Insert: {
+          change_24h?: number | null
+          id?: string
+          price_ts?: string
+          price_usd: number
+          token: string
+        }
+        Update: {
+          change_24h?: number | null
+          id?: string
+          price_ts?: string
+          price_usd?: number
+          token?: string
         }
         Relationships: []
       }
       profiles: {
         Row: {
           avatar_url: string | null
+          bio: string | null
           created_at: string
+          display_name: string | null
           email: string | null
-          full_name: string | null
           id: string
-          phone: string | null
-          role: string | null
+          kyc_status: Database["public"]["Enums"]["kyc_status"] | null
+          last_seen: string | null
+          pin_attempts: number | null
+          pin_locked_until: string | null
+          transaction_pin_hash: string | null
+          updated_at: string
+          user_id: string
+          username: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          id?: string
+          kyc_status?: Database["public"]["Enums"]["kyc_status"] | null
+          last_seen?: string | null
+          pin_attempts?: number | null
+          pin_locked_until?: string | null
+          transaction_pin_hash?: string | null
+          updated_at?: string
+          user_id: string
+          username?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          id?: string
+          kyc_status?: Database["public"]["Enums"]["kyc_status"] | null
+          last_seen?: string | null
+          pin_attempts?: number | null
+          pin_locked_until?: string | null
+          transaction_pin_hash?: string | null
+          updated_at?: string
+          user_id?: string
+          username?: string | null
+        }
+        Relationships: []
+      }
+      push_subscriptions: {
+        Row: {
+          auth_key: string
+          created_at: string | null
+          endpoint: string
+          id: string
+          p256dh_key: string
+          user_id: string
+        }
+        Insert: {
+          auth_key: string
+          created_at?: string | null
+          endpoint: string
+          id?: string
+          p256dh_key: string
+          user_id: string
+        }
+        Update: {
+          auth_key?: string
+          created_at?: string | null
+          endpoint?: string
+          id?: string
+          p256dh_key?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      rate_limits: {
+        Row: {
+          endpoint: string
+          id: string
+          request_count: number | null
+          user_id: string
+          window_start: string | null
+        }
+        Insert: {
+          endpoint: string
+          id?: string
+          request_count?: number | null
+          user_id: string
+          window_start?: string | null
+        }
+        Update: {
+          endpoint?: string
+          id?: string
+          request_count?: number | null
+          user_id?: string
+          window_start?: string | null
+        }
+        Relationships: []
+      }
+      saved_addresses: {
+        Row: {
+          address: string
+          created_at: string | null
+          id: string
+          label: string
+          last_used: string | null
+          network: string | null
+          user_id: string
+        }
+        Insert: {
+          address: string
+          created_at?: string | null
+          id?: string
+          label: string
+          last_used?: string | null
+          network?: string | null
+          user_id: string
+        }
+        Update: {
+          address?: string
+          created_at?: string | null
+          id?: string
+          label?: string
+          last_used?: string | null
+          network?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      transactions: {
+        Row: {
+          amount: number
+          created_at: string
+          created_by: string | null
+          external_txid: string | null
+          fee: number | null
+          id: string
+          metadata: Json | null
+          nowpayments_id: string | null
+          payment_address: string | null
+          provider: string | null
+          status: Database["public"]["Enums"]["transaction_status"] | null
+          token: string
+          type: Database["public"]["Enums"]["transaction_type"]
+          updated_at: string
+          wallet_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          created_by?: string | null
+          external_txid?: string | null
+          fee?: number | null
+          id?: string
+          metadata?: Json | null
+          nowpayments_id?: string | null
+          payment_address?: string | null
+          provider?: string | null
+          status?: Database["public"]["Enums"]["transaction_status"] | null
+          token: string
+          type: Database["public"]["Enums"]["transaction_type"]
+          updated_at?: string
+          wallet_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          created_by?: string | null
+          external_txid?: string | null
+          fee?: number | null
+          id?: string
+          metadata?: Json | null
+          nowpayments_id?: string | null
+          payment_address?: string | null
+          provider?: string | null
+          status?: Database["public"]["Enums"]["transaction_status"] | null
+          token?: string
+          type?: Database["public"]["Enums"]["transaction_type"]
+          updated_at?: string
+          wallet_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transactions_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "portfolio_summary"
+            referencedColumns: ["wallet_id"]
+          },
+          {
+            foreignKeyName: "transactions_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_themes: {
+        Row: {
+          created_at: string
+          id: string
+          theme: string
           updated_at: string
           user_id: string
         }
         Insert: {
-          avatar_url?: string | null
           created_at?: string
-          email?: string | null
-          full_name?: string | null
           id?: string
-          phone?: string | null
-          role?: string | null
+          theme?: string
           updated_at?: string
           user_id: string
         }
         Update: {
-          avatar_url?: string | null
           created_at?: string
-          email?: string | null
-          full_name?: string | null
           id?: string
-          phone?: string | null
-          role?: string | null
+          theme?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_widget_layouts: {
+        Row: {
+          created_at: string | null
+          enabled_widgets: string[] | null
+          id: string
+          layout: Json | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          enabled_widgets?: string[] | null
+          id?: string
+          layout?: Json | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          enabled_widgets?: string[] | null
+          id?: string
+          layout?: Json | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wallets: {
+        Row: {
+          balance: number | null
+          created_at: string
+          currency: string | null
+          id: string
+          type: Database["public"]["Enums"]["wallet_type"] | null
+          updated_at: string
+          user_id: string
+          wallet_address: string | null
+        }
+        Insert: {
+          balance?: number | null
+          created_at?: string
+          currency?: string | null
+          id?: string
+          type?: Database["public"]["Enums"]["wallet_type"] | null
+          updated_at?: string
+          user_id: string
+          wallet_address?: string | null
+        }
+        Update: {
+          balance?: number | null
+          created_at?: string
+          currency?: string | null
+          id?: string
+          type?: Database["public"]["Enums"]["wallet_type"] | null
+          updated_at?: string
+          user_id?: string
+          wallet_address?: string | null
+        }
+        Relationships: []
+      }
+      watchlists: {
+        Row: {
+          created_at: string
+          id: string
+          token: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          token: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          token?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      withdrawal_approvals: {
+        Row: {
+          approved: boolean
+          approver_id: string
+          created_at: string
+          id: string
+          note: string | null
+          withdrawal_id: string
+        }
+        Insert: {
+          approved: boolean
+          approver_id: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          withdrawal_id: string
+        }
+        Update: {
+          approved?: boolean
+          approver_id?: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          withdrawal_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "withdrawal_approvals_withdrawal_id_fkey"
+            columns: ["withdrawal_id"]
+            isOneToOne: false
+            referencedRelation: "pending_withdrawals_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "withdrawal_approvals_withdrawal_id_fkey"
+            columns: ["withdrawal_id"]
+            isOneToOne: false
+            referencedRelation: "withdrawals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      withdrawals: {
+        Row: {
+          admin_note: string | null
+          amount: number
+          approvals_received: number | null
+          approvals_required: number | null
+          created_at: string
+          destination: string
+          external_wallet: string | null
+          id: string
+          status: Database["public"]["Enums"]["transaction_status"] | null
+          token: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_note?: string | null
+          amount: number
+          approvals_received?: number | null
+          approvals_required?: number | null
+          created_at?: string
+          destination: string
+          external_wallet?: string | null
+          id?: string
+          status?: Database["public"]["Enums"]["transaction_status"] | null
+          token?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          amount?: number
+          approvals_received?: number | null
+          approvals_required?: number | null
+          created_at?: string
+          destination?: string
+          external_wallet?: string | null
+          id?: string
+          status?: Database["public"]["Enums"]["transaction_status"] | null
+          token?: string | null
           updated_at?: string
           user_id?: string
         }
@@ -209,25 +1065,125 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      earn_summary: {
+        Row: {
+          created_at: string | null
+          current_price: number | null
+          last_yield_at: string | null
+          platform_yield_rate: number | null
+          principal_qty: number | null
+          principal_value_usd: number | null
+          status: string | null
+          token: string | null
+          total_earned_usd: number | null
+          total_platform_earned: number | null
+          total_user_earned: number | null
+          user_yield_rate: number | null
+          wallet_id: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "earn_subscriptions_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "portfolio_summary"
+            referencedColumns: ["wallet_id"]
+          },
+          {
+            foreignKeyName: "earn_subscriptions_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pending_withdrawals_view: {
+        Row: {
+          amount: number | null
+          approvals_received: number | null
+          approvals_required: number | null
+          created_at: string | null
+          destination: string | null
+          display_name: string | null
+          email: string | null
+          id: string | null
+          status: Database["public"]["Enums"]["transaction_status"] | null
+          token: string | null
+          user_id: string | null
+        }
+        Relationships: []
+      }
+      portfolio_summary: {
+        Row: {
+          token_count: number | null
+          top_token: string | null
+          total_usd: number | null
+          user_id: string | null
+          wallet_id: string | null
+        }
+        Relationships: []
+      }
+      wallet_token_holding: {
+        Row: {
+          days_held: number | null
+          earliest_acquired_at: string | null
+          token: string | null
+          total_qty: number | null
+          wallet_id: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "positions_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "portfolio_summary"
+            referencedColumns: ["wallet_id"]
+          },
+          {
+            foreignKeyName: "positions_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "wallets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
-      get_user_role: {
-        Args: { user_id: string }
-        Returns: string
+      compute_days_held: {
+        Args: { _token: string; _wallet_id: string }
+        Returns: number
       }
-      save_chat_message: {
+      get_user_wallet_id: { Args: { _user_id: string }; Returns: string }
+      has_role: {
         Args: {
-          p_direction: string
-          p_message: string
-          p_metadata?: string
-          p_session_id: string
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
         }
-        Returns: undefined
+        Returns: boolean
       }
+      is_admin: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "user" | "admin" | "auditor"
+      bug_severity: "low" | "medium" | "high"
+      bug_status: "open" | "in-progress" | "resolved"
+      kyc_status: "none" | "pending" | "approved" | "rejected"
+      transaction_status:
+        | "pending"
+        | "processing"
+        | "completed"
+        | "failed"
+        | "cancelled"
+      transaction_type:
+        | "deposit"
+        | "withdrawal"
+        | "trade"
+        | "transfer"
+        | "send"
+        | "receive"
+      wallet_type: "custodial" | "noncustodial"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -354,6 +1310,27 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["user", "admin", "auditor"],
+      bug_severity: ["low", "medium", "high"],
+      bug_status: ["open", "in-progress", "resolved"],
+      kyc_status: ["none", "pending", "approved", "rejected"],
+      transaction_status: [
+        "pending",
+        "processing",
+        "completed",
+        "failed",
+        "cancelled",
+      ],
+      transaction_type: [
+        "deposit",
+        "withdrawal",
+        "trade",
+        "transfer",
+        "send",
+        "receive",
+      ],
+      wallet_type: ["custodial", "noncustodial"],
+    },
   },
 } as const

@@ -1,0 +1,69 @@
+import { useState, useCallback } from 'react';
+import { BottomNav } from '@/components/ui/BottomNav';
+import { ToastContainer, type ToastType } from '@/components/Toast';
+import { HomePage } from '@/pages/HomePage';
+import { TradePage } from '@/pages/TradePage';
+import { WalletPage } from '@/pages/WalletPage';
+import { FeedPage } from '@/pages/FeedPage';
+import { ProfilePage } from '@/pages/ProfilePage';
+
+interface IndexProps {
+  onNavigateGlobal?: (page: string) => void;
+}
+
+const Index = ({ onNavigateGlobal }: IndexProps) => {
+  const [activeTab, setActiveTab] = useState('home');
+  const [walletTokenId, setWalletTokenId] = useState<string | undefined>();
+  const [toasts, setToasts] = useState<Array<{ id: string; message: string; type?: ToastType }>>([]);
+
+  const showToast = useCallback((message: string, type?: ToastType) => {
+    const id = Date.now().toString();
+    setToasts(prev => [...prev, { id, message, type }]);
+  }, []);
+
+  const dismissToast = useCallback((id: string) => {
+    setToasts(prev => prev.filter(t => t.id !== id));
+  }, []);
+
+  const handleNavigate = useCallback((tab: string, data?: any) => {
+    // Check for global navigation
+    if (['assistant', 'withdraw', 'transactions', 'support', 'earn'].includes(tab)) {
+      onNavigateGlobal?.(tab);
+      return;
+    }
+    
+    if (tab === 'wallet' && data?.tokenId) {
+      setWalletTokenId(data.tokenId);
+    }
+    setActiveTab(tab);
+  }, [onNavigateGlobal]);
+
+  const renderPage = () => {
+    switch (activeTab) {
+      case 'home':
+        return <HomePage onNavigate={handleNavigate} onToast={showToast} />;
+      case 'trade':
+        return <TradePage onToast={showToast} />;
+      case 'wallet':
+        return <WalletPage initialTokenId={walletTokenId} onToast={showToast} />;
+      case 'feed':
+        return <FeedPage onToast={showToast} />;
+      case 'profile':
+        return <ProfilePage onNavigate={handleNavigate} onToast={showToast} />;
+      default:
+        return <HomePage onNavigate={handleNavigate} onToast={showToast} />;
+    }
+  };
+
+  return (
+    <div className="min-h-dvh bg-background flex flex-col">
+      <main className="flex-1 mb-nav overflow-y-auto">
+        {renderPage()}
+      </main>
+      <BottomNav activeTab={activeTab} onTabChange={setActiveTab} />
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+    </div>
+  );
+};
+
+export default Index;

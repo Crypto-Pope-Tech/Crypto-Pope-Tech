@@ -1,0 +1,50 @@
+{
+  "currentUser": {
+    "id": "user-1",
+    "name": "Alex Chen",
+    "email": "alex@example.com",
+    "avatar": "AC",
+    "referralCode": "VAULT-AX7K92",
+    "createdAt": "2024-03-01T10:00:00Z",
+    "kycStatus": "verified",
+    "settings": {
+      "twoFactorEnabled": false,
+      "notifications": true,
+      "biometricLogin": true
+    }
+  },
+  "trendingTraders": [
+    {
+      "id": "user-2",
+      "name": "CryptoKing",
+      "avatar": "CK",
+      "followers": 12500,
+      "weeklyReturn": 15.4,
+      "isFollowing": true
+    },
+    {
+      "id": "user-3",
+      "name": "ETH_Maximalist",
+      "avatar": "EM",
+      "followers": 8900,
+      "weeklyReturn": 8.2,
+      "isFollowing": false
+    },
+    {
+      "id": "user-4",
+      "name": "DeFi_Sarah",
+      "avatar": "DS",
+      "followers": 6700,
+      "weeklyReturn": 22.1,
+      "isFollowing": true
+    },
+    {
+      "id": "user-5",
+      "name": "HODLer_Mike",
+      "avatar": "HM",
+      "followers": 15200,
+      "weeklyReturn": 5.6,
+      "isFollowing": false
+    }
+  ]
+}

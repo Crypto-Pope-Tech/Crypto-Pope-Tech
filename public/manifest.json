@@ -1,0 +1,31 @@
+{
+  "name": "Crypto Pope - Smart Crypto Trading",
+  "short_name": "Crypto Pope",
+  "description": "Your gateway to smart crypto investing. Trade, hold, and earn up to 50% daily rewards. Join 100K+ traders worldwide.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0E1A",
+  "theme_color": "#14B8A6",
+  "orientation": "portrait-primary",
+  "categories": ["finance", "cryptocurrency"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "scope": "/",
+  "lang": "en",
+  "dir": "ltr"
+}
