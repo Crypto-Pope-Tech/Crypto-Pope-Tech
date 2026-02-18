@@ -19,16 +19,14 @@ export function useChatService() {
     setIsLoading(true);
     
     try {
-      // Save user message to database using raw SQL query
-      const { error: saveError } = await supabase.rpc('save_chat_message', {
-        p_session_id: sessionId,
-        p_direction: 'inbound',
-        p_message: message,
-        p_metadata: JSON.stringify({
-          timestamp: new Date().toISOString(),
-          source: 'chat_widget'
-        })
-      });
+      // Save user message to database
+      const { error: saveError } = await supabase
+        .from('chat_messages' as any)
+        .insert({
+          user_id: (await supabase.auth.getUser()).data.user?.id,
+          message: message,
+          created_at: new Date().toISOString(),
+        });
 
       if (saveError) {
         console.error('Error saving message:', saveError);
@@ -38,17 +36,16 @@ export function useChatService() {
       const response = await mockGeminiResponse(message);
 
       // Save bot response to database
-      const { error: saveResponseError } = await supabase.rpc('save_chat_message', {
-        p_session_id: sessionId,
-        p_direction: 'outbound',
-        p_message: response.content,
-        p_metadata: JSON.stringify({
+      const { error: saveResponseError } = await supabase
+        .from('chat_messages' as any)
+        .insert({
+          user_id: (await supabase.auth.getUser()).data.user?.id,
+          message: message,
+          response: response.content,
           intent: response.intent,
           confidence: response.confidence,
-          quick_replies: response.quickReplies,
-          timestamp: new Date().toISOString()
-        })
-      });
+          created_at: new Date().toISOString(),
+        });
 
       if (saveResponseError) {
         console.error('Error saving response:', saveResponseError);

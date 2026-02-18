@@ -41,6 +41,7 @@ const NotificationsPage = lazy(() => import("./pages/NotificationsPage").then(m 
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 const PriceAlertsPage = lazy(() => import("./pages/PriceAlertsPage"));
 const TradingBotPage = lazy(() => import("./pages/TradingBotPage").then(m => ({ default: m.TradingBotPage })));
+const AuthPage = lazy(() => import("./pages/Auth"));
 
 const queryClient = new QueryClient();
 const LS_ONBOARDED = "cryptopope_onboarded";
@@ -202,6 +203,7 @@ const App = () => {
 
                   {/* === AUTH: Only accessible via direct link === */}
                   <Route path="/onboarding" element={<OnboardingRoute />} />
+                  <Route path="/auth" element={<RedirectIfAuthenticated><Suspense fallback={<PageLoader />}><AuthPage /></Suspense></RedirectIfAuthenticated>} />
                   <Route path="/auth/login" element={<LoginRoute onToast={showToast} />} />
                   <Route path="/auth/signup" element={<SignupRoute onToast={showToast} />} />
                   <Route path="/auth/forgot-password" element={<ForgotPasswordRoute />} />

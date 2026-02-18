@@ -40,17 +40,17 @@ export default function AdminDashboard() {
 
       setUser(session.user);
 
-      // Check user role using RPC call since types aren't updated yet
-      const { data: profile, error } = await supabase.rpc('get_user_role', {
-        user_id: session.user.id
+      // Check user role using is_admin function
+      const { data: isAdmin, error } = await supabase.rpc('is_admin', {
+        _user_id: session.user.id
       });
 
-      if (error || !profile || !['admin', 'super_admin', 'editor', 'dj_manager', 'product_manager', 'support_agent'].includes(profile)) {
+      if (error || !isAdmin) {
         navigate('/');
         return;
       }
 
-      setUserRole(profile as string);
+      setUserRole('admin');
     } catch (error) {
       console.error('Auth check failed:', error);
       navigate('/auth');

@@ -25,7 +25,7 @@ export default function Auth() {
     const checkAuth = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       if (session) {
-        navigate('/');
+        navigate('/app');
       }
     };
     checkAuth();
@@ -37,7 +37,7 @@ export default function Auth() {
     setError('');
 
     try {
-      const redirectUrl = `${window.location.origin}/`;
+      const redirectUrl = `${window.location.origin}/app`;
       
       const { error: signUpError } = await supabase.auth.signUp({
         email,
@@ -83,7 +83,7 @@ export default function Auth() {
         return;
       }
 
-      navigate('/');
+      navigate('/app');
     } catch (err) {
       setError('An unexpected error occurred');
     } finally {
@@ -99,7 +99,7 @@ export default function Auth() {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: `${window.location.origin}/`
+          redirectTo: `${window.location.origin}/app`
         }
       });
 
@@ -174,7 +174,7 @@ export default function Auth() {
                 <Button 
                   type="submit" 
                   className="w-full" 
-                  variant="cta"
+                  variant="default"
                   disabled={loading}
                 >
                   {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -252,7 +252,7 @@ export default function Auth() {
                 <Button 
                   type="submit" 
                   className="w-full" 
-                  variant="cta"
+                  variant="default"
                   disabled={loading}
                 >
                   {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
