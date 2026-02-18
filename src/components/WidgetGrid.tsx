@@ -140,7 +140,11 @@ export function WidgetGrid({ onToast }: WidgetGridProps) {
       <Reorder.Group
         axis="y"
         values={filteredWidgets}
-        onReorder={setWidgetOrder}
+        onReorder={(newFilteredOrder) => {
+          // Preserve disabled widgets in their positions, reorder only enabled ones
+          const disabledWidgets = widgetOrder.filter(id => !enabledWidgets.includes(id));
+          setWidgetOrder([...newFilteredOrder, ...disabledWidgets]);
+        }}
         className="space-y-4"
       >
         {filteredWidgets.map(widgetId => {

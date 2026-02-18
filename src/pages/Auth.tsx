@@ -83,7 +83,7 @@ export default function Auth() {
         return;
       }
 
-      navigate('/app');
+      navigate('/app', { replace: true });
     } catch (err) {
       setError('An unexpected error occurred');
     } finally {

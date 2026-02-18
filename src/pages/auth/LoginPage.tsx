@@ -49,7 +49,7 @@ export function LoginPage({ onNavigate, onToast }: LoginPageProps) {
   // Redirect to home when user becomes authenticated
   useEffect(() => {
     if (user) {
-      navigate('/', { replace: true });
+      navigate('/app', { replace: true });
     }
   }, [user, navigate]);
   
@@ -100,7 +100,7 @@ export function LoginPage({ onNavigate, onToast }: LoginPageProps) {
     
     localStorage.setItem('cryptopope_onboarded', 'true');
     onToast('Welcome back!', 'success');
-    navigate('/', { replace: true });
+    navigate('/app', { replace: true });
   };
   
   const handleBiometricLogin = async () => {
@@ -172,7 +172,7 @@ export function LoginPage({ onNavigate, onToast }: LoginPageProps) {
         if (verifyData?.session) {
           localStorage.setItem('cryptopope_onboarded', 'true');
           onToast('Welcome back!', 'success');
-          navigate('/', { replace: true });
+          navigate('/app', { replace: true });
         } else {
           throw new Error('Session creation failed. Please try password login.');
         }
