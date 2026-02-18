@@ -18,6 +18,10 @@ const buttonVariants = cva(
         accent: "btn-accent text-accent-foreground hover:-translate-y-0.5 active:translate-y-0",
         success: "btn-success text-success-foreground shadow-success hover:-translate-y-0.5 active:translate-y-0",
         glass: "glass text-foreground hover:shadow-elevated",
+        whatsapp: "bg-[hsl(142,70%,45%)] text-white hover:bg-[hsl(142,70%,40%)] shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0",
+        cta: "bg-accent text-accent-foreground shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0",
+        hero: "bg-primary text-primary-foreground shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0",
+        premium: "bg-gradient-to-r from-primary to-accent text-white shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0",
       },
       size: {
         default: "h-11 px-5 py-2.5",

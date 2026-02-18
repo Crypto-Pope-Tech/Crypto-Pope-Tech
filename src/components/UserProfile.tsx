@@ -17,15 +17,13 @@ interface Profile {
   id: string;
   user_id: string;
   username?: string | null;
-  full_name: string | null;
+  display_name?: string | null;
   email: string | null;
-  phone: string | null;
   bio?: string | null;
-  location?: string | null;
   avatar_url: string | null;
-  role: string | null;
   created_at: string;
   updated_at: string;
+  [key: string]: any;
 }
 
 interface UserProfileProps {
@@ -64,7 +62,7 @@ export function UserProfile({ user, onSignOut }: UserProfileProps) {
           .from('profiles')
           .insert({
             user_id: user.id,
-            full_name: user.user_metadata?.full_name || null,
+            display_name: user.user_metadata?.full_name || user.email?.split('@')[0] || null,
             email: user.email,
           })
           .select('*')
@@ -123,7 +121,7 @@ export function UserProfile({ user, onSignOut }: UserProfileProps) {
     );
   }
 
-  const displayName = profile?.full_name || user.user_metadata?.full_name || "User";
+  const displayName = profile?.display_name || user.user_metadata?.full_name || "User";
   const displayEmail = profile?.email || user.email;
 
   return (
@@ -231,12 +229,10 @@ export function UserProfile({ user, onSignOut }: UserProfileProps) {
                   e.preventDefault();
                   const formData = new FormData(e.currentTarget);
                   updateProfile({
-                    full_name: formData.get('full_name') as string,
+                    display_name: formData.get('display_name') as string,
                     email: formData.get('email') as string,
-                    phone: formData.get('phone') as string,
                     ...(profile?.username !== undefined && { username: formData.get('username') as string }),
                     ...(profile?.bio !== undefined && { bio: formData.get('bio') as string }),
-                    ...(profile?.location !== undefined && { location: formData.get('location') as string }),
                   });
                 }}>
                   <div className="grid md:grid-cols-2 gap-6">
@@ -253,12 +249,12 @@ export function UserProfile({ user, onSignOut }: UserProfileProps) {
                         </div>
                       )}
                       <div>
-                        <Label htmlFor="full_name">Full Name</Label>
+                        <Label htmlFor="display_name">Display Name</Label>
                         <Input
-                          id="full_name"
-                          name="full_name"
-                          defaultValue={profile?.full_name || ""}
-                          placeholder="Enter your full name"
+                          id="display_name"
+                          name="display_name"
+                          defaultValue={profile?.display_name || ""}
+                          placeholder="Enter your display name"
                         />
                       </div>
                       <div>
