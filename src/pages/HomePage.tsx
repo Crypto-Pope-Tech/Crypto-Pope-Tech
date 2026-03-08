@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { LiveActivityTicker } from '@/components/LiveActivityTicker';
 import { AnnouncementBanner } from '@/components/AnnouncementBanner';
 import { motion, AnimatePresence } from 'framer-motion';
-import { TrendingUp, TrendingDown, ArrowRight, ArrowDownToLine, ArrowUpFromLine, BarChart3, Eye, EyeOff, Gift, Users, RefreshCw, Bot, HelpCircle, Settings, Bell, Shield } from 'lucide-react';
+import { TrendingUp, TrendingDown, ArrowRight, ArrowDownToLine, ArrowUpFromLine, BarChart3, Eye, EyeOff, Gift, Users, RefreshCw, Bot, HelpCircle, Settings, Bell, Shield, ArrowDownUp, UserPlus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { TopBar } from '@/components/ui/TopBar';
 import { Sparkline } from '@/components/Sparkline';
