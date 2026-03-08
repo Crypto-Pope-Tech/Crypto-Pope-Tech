@@ -28,6 +28,7 @@ import {
 import { cn } from '@/lib/utils';
 import { SecondaryNav } from '@/components/ui/SecondaryNav';
 import { TokenIcon } from '@/components/ui/TokenIcon';
+import { StakingLeaderboard } from '@/components/StakingLeaderboard';
 
 interface EarnSubscription {
   id: string;
