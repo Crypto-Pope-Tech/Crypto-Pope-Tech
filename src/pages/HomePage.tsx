@@ -327,6 +327,9 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
           </div>
         </section>
 
+        {/* Live Activity */}
+        <LiveActivityTicker />
+
         {/* Dashboard Widgets Section */}
         <section className="space-y-3">
           <h3 className="font-semibold text-base">Market Insights</h3>
