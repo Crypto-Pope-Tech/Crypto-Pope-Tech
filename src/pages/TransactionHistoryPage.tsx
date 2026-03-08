@@ -12,6 +12,8 @@ import {
   XCircle,
   Receipt,
   Repeat,
+  Download,
+  FileText,
 } from 'lucide-react';
 import { TopBar } from '@/components/ui/TopBar';
 import { SecondaryNav } from '@/components/ui/SecondaryNav';
