@@ -21,6 +21,7 @@ import { TokenRowSkeleton } from '@/components/VaultSkeleton';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { TransactionReceipt } from '@/components/TransactionReceipt';
+import { exportToCSV, exportToPDF } from '@/lib/exportTransactions';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
