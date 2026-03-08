@@ -19,6 +19,7 @@ import { AuthProvider, useAuth } from "@/hooks/useAuth";
 import { BugReportButton } from "@/components/BugReportButton";
 import { ThemeProvider } from "@/hooks/useTheme";
 import { usePriceRefresh } from "@/hooks/usePriceRefresh";
+import { CurrencyProvider } from "@/hooks/useCurrency";
 
 // Lazy-load secondary pages for code splitting
 const OnboardingPage = lazy(() => import("./pages/OnboardingPage").then(m => ({ default: m.OnboardingPage })));
