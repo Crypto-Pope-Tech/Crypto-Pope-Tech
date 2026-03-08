@@ -36,6 +36,7 @@ export default function SettingsPage() {
   const navigate = useNavigate();
   const { user, session } = useAuth();
   const { toast } = useToast();
+  const { currency, setCurrency, symbol } = useCurrency();
   
   const [hasPin, setHasPin] = useState(false);
   const [showPinSetup, setShowPinSetup] = useState(false);
