@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { LiveActivityTicker } from '@/components/LiveActivityTicker';
+import { AnnouncementBanner } from '@/components/AnnouncementBanner';
 import { motion, AnimatePresence } from 'framer-motion';
-import { TrendingUp, TrendingDown, ArrowRight, ArrowDownToLine, ArrowUpFromLine, BarChart3, Eye, EyeOff, Gift, Users, RefreshCw, Bot, HelpCircle, Settings, Bell, Shield } from 'lucide-react';
+import { TrendingUp, TrendingDown, ArrowRight, ArrowDownToLine, ArrowUpFromLine, BarChart3, Eye, EyeOff, Gift, Users, RefreshCw, Bot, HelpCircle, Settings, Bell, Shield, ArrowDownUp, UserPlus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { TopBar } from '@/components/ui/TopBar';
 import { Sparkline } from '@/components/Sparkline';
@@ -109,7 +110,10 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
       
       {/* Real-time Price Ticker */}
       <PriceTicker />
-      
+
+      {/* Announcements */}
+      <AnnouncementBanner />
+
       <div className="px-4 py-4 space-y-5 max-w-lg mx-auto pb-24">
         {/* Portfolio Balance Card */}
         <AnimatePresence mode="wait">
@@ -322,6 +326,32 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
                   <Bell className="w-5 h-5 text-accent" />
                 </div>
                 <span className="text-xs font-medium">Inbox</span>
+              </motion.div>
+            </Link>
+          </div>
+
+          {/* Row 4: Swap + Referrals */}
+          <div className="grid grid-cols-4 gap-2">
+            <Link to="/app/swap">
+              <motion.div
+                whileTap={{ scale: 0.95 }}
+                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
+              >
+                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                  <ArrowDownUp className="w-5 h-5 text-primary" />
+                </div>
+                <span className="text-xs font-medium">Swap</span>
+              </motion.div>
+            </Link>
+            <Link to="/app/referrals">
+              <motion.div
+                whileTap={{ scale: 0.95 }}
+                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
+              >
+                <div className="w-10 h-10 rounded-xl bg-success/10 flex items-center justify-center">
+                  <UserPlus className="w-5 h-5 text-success" />
+                </div>
+                <span className="text-xs font-medium">Refer</span>
               </motion.div>
             </Link>
           </div>

@@ -19,6 +19,7 @@ import { AuthProvider, useAuth } from "@/hooks/useAuth";
 import { BugReportButton } from "@/components/BugReportButton";
 import { ThemeProvider } from "@/hooks/useTheme";
 import { usePriceRefresh } from "@/hooks/usePriceRefresh";
+import { CurrencyProvider } from "@/hooks/useCurrency";
 
 // Lazy-load secondary pages for code splitting
 const OnboardingPage = lazy(() => import("./pages/OnboardingPage").then(m => ({ default: m.OnboardingPage })));
@@ -42,6 +43,8 @@ const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 const PriceAlertsPage = lazy(() => import("./pages/PriceAlertsPage"));
 const TradingBotPage = lazy(() => import("./pages/TradingBotPage").then(m => ({ default: m.TradingBotPage })));
 const AuthPage = lazy(() => import("./pages/Auth"));
+const ReferralPage = lazy(() => import("./pages/ReferralPage").then(m => ({ default: m.ReferralPage })));
+const SwapPage = lazy(() => import("./pages/SwapPage").then(m => ({ default: m.SwapPage })));
 
 const queryClient = new QueryClient();
 const LS_ONBOARDED = "cryptopope_onboarded";
@@ -187,6 +190,7 @@ const App = () => {
       <TooltipProvider>
         <AuthProvider>
           <ThemeProvider>
+            <CurrencyProvider>
             <Toaster />
             <Sonner />
 
@@ -224,6 +228,8 @@ const App = () => {
                   <Route path="/app/settings" element={<RequireAuth><SettingsPage /></RequireAuth>} />
                   <Route path="/app/price-alerts" element={<RequireAuth><PriceAlertsPage /></RequireAuth>} />
                   <Route path="/app/trading-bot" element={<RequireAuth><TradingBotPage onToast={showToast} /></RequireAuth>} />
+                  <Route path="/app/referrals" element={<RequireAuth><ReferralPage /></RequireAuth>} />
+                  <Route path="/app/swap" element={<RequireAuth><SwapPage onToast={showToast} /></RequireAuth>} />
 
                   {/* Legacy redirects */}
                   <Route path="/admin" element={<Navigate to="/app/admin" replace />} />
@@ -248,6 +254,7 @@ const App = () => {
 
             <BugReportButton />
             <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+            </CurrencyProvider>
           </ThemeProvider>
         </AuthProvider>
       </TooltipProvider>

@@ -77,6 +77,9 @@ export function AdminDashboard() {
   const [pendingWithdrawals, setPendingWithdrawals] = useState<any[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [announcement, setAnnouncement] = useState('');
+  const [announcementTitle, setAnnouncementTitle] = useState('');
+  const [announcementType, setAnnouncementType] = useState<'info' | 'warning' | 'success' | 'urgent'>('info');
+  const [bannerAnnouncements, setBannerAnnouncements] = useState<any[]>([]);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [userGrowthData, setUserGrowthData] = useState<any[]>([]);
   const [txVolumeData, setTxVolumeData] = useState<any[]>([]);
@@ -219,6 +222,14 @@ export function AdminDashboard() {
       today.setHours(0, 0, 0, 0);
       const dailySignups = profilesData?.filter(p => new Date(p.created_at) >= today).length || 0;
       setStats(prev => ({ ...prev, dailySignups }));
+
+      // Load banner announcements
+      const { data: banners } = await supabase
+        .from('announcements' as any)
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(20) as any;
+      if (banners) setBannerAnnouncements(banners);
 
     } catch (error) {
       console.error('Failed to load dashboard data:', error);
@@ -694,19 +705,93 @@ export function AdminDashboard() {
           {/* Announcements Tab */}
           {activeTab === 'announcements' && (
             <div className="space-y-6">
+              {/* Create Banner Announcement */}
               <div className="bg-card rounded-2xl p-6 border border-border">
-                <h3 className="font-semibold mb-4">Send Announcement to All Users</h3>
-                <textarea
-                  value={announcement}
-                  onChange={(e) => setAnnouncement(e.target.value)}
-                  placeholder="Write your announcement message..."
-                  className="w-full h-32 bg-background rounded-xl p-4 border border-border resize-none text-sm"
-                />
-                <div className="flex justify-end mt-4">
-                  <Button className="btn-accent" onClick={sendAnnouncement} disabled={!announcement.trim()}>
-                    <Send className="w-4 h-4 mr-2" />
-                    Send to All Users ({users.length})
+                <h3 className="font-semibold mb-4">Create Banner Announcement</h3>
+                <div className="space-y-3">
+                  <Input
+                    value={announcementTitle}
+                    onChange={(e) => setAnnouncementTitle(e.target.value)}
+                    placeholder="Announcement title..."
+                    className="bg-background"
+                  />
+                  <textarea
+                    value={announcement}
+                    onChange={(e) => setAnnouncement(e.target.value)}
+                    placeholder="Announcement body..."
+                    className="w-full h-24 bg-background rounded-xl p-4 border border-border resize-none text-sm"
+                  />
+                  <div className="flex gap-2">
+                    {(['info', 'warning', 'success', 'urgent'] as const).map(t => (
+                      <button
+                        key={t}
+                        onClick={() => setAnnouncementType(t)}
+                        className={cn(
+                          "px-3 py-1.5 rounded-lg text-sm font-medium capitalize transition-colors",
+                          announcementType === t ? "bg-accent text-accent-foreground" : "bg-secondary text-muted-foreground"
+                        )}
+                      >
+                        {t}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex gap-2 mt-4">
+                  <Button className="btn-accent" onClick={async () => {
+                    if (!announcementTitle.trim() || !announcement.trim()) return;
+                    await supabase.from('announcements' as any).insert({
+                      title: announcementTitle,
+                      body: announcement,
+                      type: announcementType,
+                      created_by: user?.id,
+                    } as any);
+                    setAnnouncementTitle('');
+                    setAnnouncement('');
+                    alert('Banner published!');
+                    // Reload
+                    const { data } = await supabase.from('announcements' as any).select('*').order('created_at', { ascending: false }).limit(20) as any;
+                    if (data) setBannerAnnouncements(data);
+                  }} disabled={!announcementTitle.trim() || !announcement.trim()}>
+                    Publish Banner
                   </Button>
+                  <Button variant="outline" onClick={sendAnnouncement} disabled={!announcement.trim()}>
+                    <Send className="w-4 h-4 mr-2" />
+                    Send as Notification ({users.length})
+                  </Button>
+                </div>
+              </div>
+
+              {/* Active banners */}
+              <div className="bg-card rounded-2xl p-6 border border-border">
+                <h3 className="font-semibold mb-4">Active Banners</h3>
+                <div className="space-y-3">
+                  {bannerAnnouncements.length === 0 ? (
+                    <p className="text-muted-foreground text-sm">No banners yet. Create one above.</p>
+                  ) : (
+                    bannerAnnouncements.map((a: any) => (
+                      <div key={a.id} className="flex items-center justify-between p-3 bg-secondary/50 rounded-xl">
+                        <div>
+                          <p className="font-medium text-sm">{a.title}</p>
+                          <p className="text-xs text-muted-foreground">{a.body?.slice(0, 60)}...</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className={cn(
+                            "text-xs px-2 py-1 rounded-full capitalize",
+                            a.is_active ? "bg-success/10 text-success" : "bg-muted text-muted-foreground"
+                          )}>
+                            {a.is_active ? 'active' : 'inactive'}
+                          </span>
+                          <Button size="sm" variant="outline" onClick={async () => {
+                            await supabase.from('announcements' as any).update({ is_active: !a.is_active } as any).eq('id', a.id);
+                            const { data } = await supabase.from('announcements' as any).select('*').order('created_at', { ascending: false }).limit(20) as any;
+                            if (data) setBannerAnnouncements(data);
+                          }}>
+                            {a.is_active ? 'Deactivate' : 'Activate'}
+                          </Button>
+                        </div>
+                      </div>
+                    ))
+                  )}
                 </div>
               </div>
             </div>

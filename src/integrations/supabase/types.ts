@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      announcements: {
+        Row: {
+          body: string
+          created_at: string
+          created_by: string | null
+          expires_at: string | null
+          id: string
+          is_active: boolean
+          starts_at: string
+          title: string
+          type: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          starts_at?: string
+          title: string
+          type?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          starts_at?: string
+          title?: string
+          type?: string
+        }
+        Relationships: []
+      }
       audit_logs: {
         Row: {
           action: string
@@ -661,6 +697,7 @@ export type Database = {
           last_seen: string | null
           pin_attempts: number | null
           pin_locked_until: string | null
+          referral_code: string | null
           transaction_pin_hash: string | null
           updated_at: string
           user_id: string
@@ -677,6 +714,7 @@ export type Database = {
           last_seen?: string | null
           pin_attempts?: number | null
           pin_locked_until?: string | null
+          referral_code?: string | null
           transaction_pin_hash?: string | null
           updated_at?: string
           user_id: string
@@ -693,6 +731,7 @@ export type Database = {
           last_seen?: string | null
           pin_attempts?: number | null
           pin_locked_until?: string | null
+          referral_code?: string | null
           transaction_pin_hash?: string | null
           updated_at?: string
           user_id?: string
@@ -748,6 +787,39 @@ export type Database = {
           request_count?: number | null
           user_id?: string
           window_start?: string | null
+        }
+        Relationships: []
+      }
+      referrals: {
+        Row: {
+          bonus_earned: number
+          completed_at: string | null
+          created_at: string
+          id: string
+          referral_code: string
+          referred_id: string | null
+          referrer_id: string
+          status: string
+        }
+        Insert: {
+          bonus_earned?: number
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          referral_code: string
+          referred_id?: string | null
+          referrer_id: string
+          status?: string
+        }
+        Update: {
+          bonus_earned?: number
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          referral_code?: string
+          referred_id?: string | null
+          referrer_id?: string
+          status?: string
         }
         Relationships: []
       }

@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useCurrency, CURRENCY_OPTIONS } from '@/hooks/useCurrency';
 import {
   Shield,
   Bell,
@@ -35,6 +36,7 @@ export default function SettingsPage() {
   const navigate = useNavigate();
   const { user, session } = useAuth();
   const { toast } = useToast();
+  const { currency, setCurrency, symbol } = useCurrency();
   
   const [hasPin, setHasPin] = useState(false);
   const [showPinSetup, setShowPinSetup] = useState(false);
@@ -480,11 +482,20 @@ export default function SettingsPage() {
             <div className="flex items-center justify-between py-2">
               <div>
                 <span className="font-medium text-sm">Currency Display</span>
-                <p className="text-xs text-muted-foreground">USD ($)</p>
+                <p className="text-xs text-muted-foreground">{CURRENCY_OPTIONS.find(c => c.code === currency)?.label} ({symbol})</p>
               </div>
-              <Button variant="ghost" size="sm">
-                <ChevronRight className="w-4 h-4" />
-              </Button>
+              <select
+                value={currency}
+                onChange={(e) => {
+                  setCurrency(e.target.value as any);
+                  toast({ title: `Currency set to ${e.target.value}` });
+                }}
+                className="bg-secondary rounded-lg px-3 py-1.5 text-sm font-medium border-0 focus:ring-2 focus:ring-accent"
+              >
+                {CURRENCY_OPTIONS.map(c => (
+                  <option key={c.code} value={c.code}>{c.symbol} {c.code}</option>
+                ))}
+              </select>
             </div>
           </CardContent>
         </Card>
