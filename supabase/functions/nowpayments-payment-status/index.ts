@@ -37,8 +37,17 @@ serve(async (req) => {
       throw new Error('Unauthorized');
     }
 
+    // Support both GET query param and POST body
+    let paymentId: string | null = null;
     const url = new URL(req.url);
-    const paymentId = url.searchParams.get('payment_id');
+    paymentId = url.searchParams.get('payment_id');
+    
+    if (!paymentId && req.method === 'POST') {
+      try {
+        const body = await req.json();
+        paymentId = body.payment_id;
+      } catch {}
+    }
 
     if (!paymentId) {
       throw new Error('Payment ID is required');
