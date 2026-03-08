@@ -101,24 +101,20 @@ export function DepositPage({ onToast }: DepositPageProps) {
 
   const checkPaymentStatus = async (paymentId: string) => {
     try {
-      const response = await fetch(
-        `https://wtpfzaahkimvohpvyhrh.supabase.co/functions/v1/nowpayments-payment-status?payment_id=${paymentId}`,
-        {
-          headers: {
-            'Authorization': `Bearer ${session?.access_token}`,
-            'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind0cGZ6YWFoa2ltdm9ocHZ5aHJoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc3NTQzNDEsImV4cCI6MjA4MzMzMDM0MX0.aNBNIHMfX7NBtkn0u9TNhuninJnpwZPflLwRW1REayc',
-            'Content-Type': 'application/json',
-          },
-        }
-      );
+      const { data: result, error } = await supabase.functions.invoke('nowpayments-payment-status', {
+        body: { payment_id: paymentId },
+      });
 
-      const result = await response.json();
+      if (error) {
+        console.error('Status check error:', error);
+        return;
+      }
 
-      if (result.success && result.status === 'finished') {
+      if (result?.success && result?.status === 'finished') {
         if (pollInterval) clearInterval(pollInterval);
         setStep('success');
         onToast?.('Payment received! Your balance has been updated.', 'success');
-      } else if (result.status === 'failed' || result.status === 'expired') {
+      } else if (result?.status === 'failed' || result?.status === 'expired') {
         if (pollInterval) clearInterval(pollInterval);
         onToast?.('Payment failed or expired', 'error');
         setStep('crypto');

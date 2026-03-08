@@ -15,6 +15,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
 import { Area, AreaChart, ResponsiveContainer, XAxis, YAxis, Tooltip, Bar, BarChart, CartesianGrid, PieChart, Pie, Cell } from 'recharts';
+import { PlatformAnalytics } from '@/components/admin/PlatformAnalytics';
 
 interface AdminStats {
   totalUsers: number;
@@ -429,6 +430,9 @@ export function AdminDashboard() {
           {/* Overview Tab */}
           {activeTab === 'overview' && (
             <div className="space-y-6">
+              {/* Platform Analytics */}
+              <PlatformAnalytics />
+
               {/* Stats Grid */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 {[

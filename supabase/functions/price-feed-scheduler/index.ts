@@ -47,7 +47,7 @@ async function fetchPricesFromCoinGecko(tokens: string[]): Promise<Record<string
   
   const headers: Record<string, string> = { 'Accept': 'application/json' };
   if (apiKey) {
-    headers['x-cg-pro-api-key'] = apiKey;
+    headers['x-cg-demo-api-key'] = apiKey;
   }
 
   // Retry with exponential backoff

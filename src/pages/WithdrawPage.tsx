@@ -214,7 +214,7 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
           className="w-full max-w-sm"
         >
           <Button
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/app')}
             className="w-full h-14 rounded-xl text-lg font-semibold btn-accent"
           >
             Done

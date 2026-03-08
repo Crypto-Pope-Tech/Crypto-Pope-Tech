@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { LiveActivityTicker } from '@/components/LiveActivityTicker';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TrendingUp, TrendingDown, ArrowRight, ArrowDownToLine, ArrowUpFromLine, BarChart3, Eye, EyeOff, Gift, Users, RefreshCw, Bot, HelpCircle, Settings, Bell, Shield } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -325,6 +326,9 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
             </Link>
           </div>
         </section>
+
+        {/* Live Activity */}
+        <LiveActivityTicker />
 
         {/* Dashboard Widgets Section */}
         <section className="space-y-3">
