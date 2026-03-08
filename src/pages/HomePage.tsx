@@ -110,7 +110,10 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
       
       {/* Real-time Price Ticker */}
       <PriceTicker />
-      
+
+      {/* Announcements */}
+      <AnnouncementBanner />
+
       <div className="px-4 py-4 space-y-5 max-w-lg mx-auto pb-24">
         {/* Portfolio Balance Card */}
         <AnimatePresence mode="wait">
