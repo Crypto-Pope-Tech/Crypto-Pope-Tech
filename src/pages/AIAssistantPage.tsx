@@ -1,171 +1,98 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, Bot, Sparkles, RefreshCw } from 'lucide-react';
+import { Send, Bot, Sparkles, RefreshCw, Square, Trash2 } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
 import { TopBar } from '@/components/ui/TopBar';
 import { SecondaryNav } from '@/components/ui/SecondaryNav';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { supabase } from '@/integrations/supabase/client';
-
-interface Message {
-  id: string;
-  content: string;
-  role: 'user' | 'assistant';
-  timestamp: Date;
-}
+import { useAIChat } from '@/hooks/useAIChat';
 
 const quickActions = [
   "How do I buy Bitcoin?",
   "What are trading fees?",
   "How secure is my wallet?",
   "Explain DeFi to me",
+  "What's the Earn feature?",
+  "How does copy trading work?",
 ];
 
 export function AIAssistantPage() {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: '1',
-      content: "Hi! I'm your personal crypto assistant powered by AI.\n\nI can help you understand crypto concepts, guide you through trading, and answer questions about your portfolio. What would you like to know?",
-      role: 'assistant',
-      timestamp: new Date(),
-    },
-  ]);
+  const { messages, isStreaming, error, sendMessage, stopStreaming, clearChat } = useAIChat();
   const [input, setInput] = useState('');
-  const [isTyping, setIsTyping] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-  
+
   useEffect(() => {
-    scrollToBottom();
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
-  
-  const handleSend = async () => {
-    if (!input.trim() || isTyping) return;
-    
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      content: input,
-      role: 'user',
-      timestamp: new Date(),
-    };
-    
-    setMessages(prev => [...prev, userMessage]);
+
+  const handleSend = () => {
+    if (!input.trim() || isStreaming) return;
+    sendMessage(input);
     setInput('');
-    setIsTyping(true);
-    setError(null);
-    
-    try {
-      // Build conversation history for context
-      const conversationHistory = messages.map(m => ({
-        role: m.role,
-        content: m.content,
-      }));
-      conversationHistory.push({ role: 'user', content: input });
-
-      const { data, error: fnError } = await supabase.functions.invoke('ai-assistant', {
-        body: {
-          messages: conversationHistory,
-        },
-      });
-
-      if (fnError) throw fnError;
-      
-      const aiMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        content: data.message || "I couldn't process that request. Please try again.",
-        role: 'assistant',
-        timestamp: new Date(),
-      };
-      
-      setMessages(prev => [...prev, aiMessage]);
-    } catch (err) {
-      console.error('AI Assistant error:', err);
-      setError('Failed to get response. Please try again.');
-      
-      // Add error message to chat
-      const errorMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        content: "I'm having trouble connecting right now. Please try again in a moment.",
-        role: 'assistant',
-        timestamp: new Date(),
-      };
-      setMessages(prev => [...prev, errorMessage]);
-    } finally {
-      setIsTyping(false);
-    }
   };
-  
+
   const handleQuickAction = (action: string) => {
-    setInput(action);
-    setTimeout(() => {
-      handleSend();
-    }, 100);
+    if (isStreaming) return;
+    sendMessage(action);
   };
 
-  const handleRetry = () => {
-    setError(null);
-    if (messages.length > 1) {
-      const lastUserMessage = [...messages].reverse().find(m => m.role === 'user');
-      if (lastUserMessage) {
-        setInput(lastUserMessage.content);
-      }
-    }
-  };
-  
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <TopBar
         title="AI Assistant"
         showBack
         rightContent={
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent/10">
-            <Sparkles className="w-3.5 h-3.5 text-accent" />
-            <span className="text-xs text-accent font-medium">AI</span>
+          <div className="flex items-center gap-2">
+            <button onClick={clearChat} className="p-2 rounded-lg hover:bg-secondary transition-colors">
+              <Trash2 className="w-4 h-4 text-muted-foreground" />
+            </button>
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent/10">
+              <Sparkles className="w-3.5 h-3.5 text-accent" />
+              <span className="text-xs text-accent font-medium">AI</span>
+            </div>
           </div>
         }
       />
-      
-      {/* Messages - with proper bottom padding to stay above nav */}
+
+      {/* Messages */}
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 pb-40">
         <AnimatePresence>
           {messages.map((message) => (
             <motion.div
               key={message.id}
-              initial={{ opacity: 0, y: 16, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.97 }}
-              className={cn(
-                "flex",
-                message.role === 'user' ? "justify-end" : "justify-start"
-              )}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className={cn("flex", message.role === 'user' ? "justify-end" : "justify-start")}
             >
               <div className={cn(
                 "max-w-[85%] flex gap-2.5",
                 message.role === 'user' ? "flex-row-reverse" : "flex-row"
               )}>
                 {message.role === 'assistant' && (
-                  <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0 mt-1">
                     <Bot className="w-4 h-4 text-accent" />
                   </div>
                 )}
-                
+
                 <div className={cn(
                   "px-4 py-3",
-                  message.role === 'user'
-                    ? "chat-bubble-user"
-                    : "chat-bubble-ai"
+                  message.role === 'user' ? "chat-bubble-user" : "chat-bubble-ai"
                 )}>
-                  <p className="text-[15px] leading-relaxed whitespace-pre-line">
-                    {message.content}
-                  </p>
-                  <p className={cn(
-                    "text-xs mt-2 opacity-60"
-                  )}>
+                  {message.role === 'assistant' ? (
+                    <div className="prose prose-sm dark:prose-invert max-w-none text-[15px] leading-relaxed
+                      prose-p:my-1.5 prose-ul:my-1.5 prose-ol:my-1.5 prose-li:my-0.5
+                      prose-headings:mt-3 prose-headings:mb-1.5 prose-headings:text-foreground
+                      prose-strong:text-foreground prose-code:text-accent prose-code:bg-accent/10 
+                      prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:text-sm
+                      prose-a:text-accent prose-a:no-underline hover:prose-a:underline">
+                      <ReactMarkdown>{message.content}</ReactMarkdown>
+                    </div>
+                  ) : (
+                    <p className="text-[15px] leading-relaxed whitespace-pre-line">{message.content}</p>
+                  )}
+                  <p className="text-xs mt-2 opacity-50">
                     {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </p>
                 </div>
@@ -173,14 +100,10 @@ export function AIAssistantPage() {
             </motion.div>
           ))}
         </AnimatePresence>
-        
-        {/* Typing Indicator */}
-        {isTyping && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex items-center gap-2.5"
-          >
+
+        {/* Streaming indicator */}
+        {isStreaming && messages[messages.length - 1]?.role !== 'assistant' && (
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center">
               <Bot className="w-4 h-4 text-accent" />
             </div>
@@ -194,15 +117,13 @@ export function AIAssistantPage() {
           </motion.div>
         )}
 
-        {/* Error with retry */}
         {error && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="flex justify-center"
-          >
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-center">
             <button
-              onClick={handleRetry}
+              onClick={() => {
+                const lastUser = [...messages].reverse().find(m => m.role === 'user');
+                if (lastUser) sendMessage(lastUser.content);
+              }}
               className="flex items-center gap-2 px-4 py-2 rounded-lg bg-destructive/10 text-destructive text-sm"
             >
               <RefreshCw className="w-4 h-4" />
@@ -210,13 +131,12 @@ export function AIAssistantPage() {
             </button>
           </motion.div>
         )}
-        
+
         <div ref={messagesEndRef} />
       </div>
-      
-      {/* Input area with quick actions - fixed above bottom nav */}
+
+      {/* Input area */}
       <div className="fixed bottom-20 left-0 right-0 bg-background/95 backdrop-blur-sm border-t border-border/50 pb-safe z-30">
-        {/* Quick Actions - inside the fixed container */}
         {messages.length < 3 && (
           <div className="px-4 pt-3 pb-2">
             <p className="text-xs text-muted-foreground mb-2">Quick questions:</p>
@@ -233,8 +153,7 @@ export function AIAssistantPage() {
             </div>
           </div>
         )}
-        
-        {/* Input */}
+
         <div className="px-4 py-3">
           <div className="flex items-center gap-3 max-w-lg mx-auto">
             <input
@@ -242,17 +161,20 @@ export function AIAssistantPage() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+              onKeyDown={(e) => e.key === 'Enter' && handleSend()}
               placeholder="Ask me anything about crypto..."
               className="flex-1 h-12 px-4 rounded-xl bg-secondary border border-border/50 text-base focus:outline-none focus:ring-2 focus:ring-accent/50"
+              disabled={isStreaming}
             />
-            <Button
-              onClick={handleSend}
-              disabled={!input.trim() || isTyping}
-              className="w-12 h-12 rounded-xl btn-accent p-0"
-            >
-              <Send className="w-5 h-5" />
-            </Button>
+            {isStreaming ? (
+              <Button onClick={stopStreaming} variant="outline" className="w-12 h-12 rounded-xl p-0">
+                <Square className="w-4 h-4" />
+              </Button>
+            ) : (
+              <Button onClick={handleSend} disabled={!input.trim()} className="w-12 h-12 rounded-xl btn-accent p-0">
+                <Send className="w-5 h-5" />
+              </Button>
+            )}
           </div>
         </div>
       </div>

@@ -13,28 +13,35 @@ Your expertise includes:
 - Bitcoin, Ethereum, and major altcoins
 - Wallet security best practices
 - Market analysis and trends
-- DeFi concepts
-- NFTs and Web3
+- DeFi concepts (staking, yield farming, liquidity pools)
+- NFTs, Web3, and Layer 2 solutions
+- Technical analysis basics (support/resistance, RSI, MACD)
+- Risk management and portfolio diversification
 
 Guidelines:
-- Be concise and helpful
+- Be concise and helpful — use bullet points and headers when appropriate
 - Use clear, simple language
+- Format responses with **bold**, *italic*, and lists for readability
 - Provide actionable advice when asked
 - Always prioritize security recommendations
-- If asked about specific prices or predictions, remind users to do their own research
+- If asked about specific prices or predictions, remind users to do their own research (DYOR)
 - Never provide financial advice, only education
 - Be encouraging but realistic about risks
+- Use emojis sparingly for friendliness 🚀
 
 The Crypto Pope app features:
-- Buy/sell crypto with simulated funds
+- Buy/sell crypto with real funds via NowPayments
 - Portfolio tracking with days-held metrics
 - Earn 50% daily rewards (25% user, 25% platform)
 - Social feed for sharing trades
 - Copy trading feature
 - Admin-approved withdrawals for security
-- NowPayments crypto deposits
+- Real-time price feeds from CoinGecko
+- AI-powered trading bot
+- Price alerts and notifications
+- Transaction PIN security
 
-Keep responses focused and under 200 words unless more detail is needed.`;
+Keep responses focused and under 250 words unless more detail is needed.`;
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -52,7 +59,7 @@ serve(async (req) => {
       );
     }
 
-    const { messages, context } = await req.json();
+    const { messages, context, stream } = await req.json();
 
     if (!messages || !Array.isArray(messages)) {
       return new Response(
@@ -61,7 +68,6 @@ serve(async (req) => {
       );
     }
 
-    // Build context-aware system prompt
     let systemPrompt = SYSTEM_PROMPT;
     if (context?.portfolio) {
       systemPrompt += `\n\nUser's current portfolio: ${JSON.stringify(context.portfolio)}`;
@@ -75,7 +81,7 @@ serve(async (req) => {
       })),
     ];
 
-    console.log('Calling Lovable AI Gateway with', messages.length, 'messages');
+    console.log('Calling Lovable AI Gateway with', messages.length, 'messages, stream:', !!stream);
 
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
@@ -84,26 +90,47 @@ serve(async (req) => {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
+        model: 'google/gemini-3-flash-preview',
         messages: apiMessages,
-        max_tokens: 500,
+        max_tokens: 800,
         temperature: 0.7,
+        stream: !!stream,
       }),
     });
 
     if (!response.ok) {
       const errorText = await response.text();
       console.error('AI Gateway error:', response.status, errorText);
+      
+      if (response.status === 429) {
+        return new Response(
+          JSON.stringify({ error: 'Rate limit exceeded. Please wait a moment and try again.' }),
+          { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+      if (response.status === 402) {
+        return new Response(
+          JSON.stringify({ error: 'AI credits depleted. Please top up your workspace.' }),
+          { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+      
       return new Response(
         JSON.stringify({ error: 'AI service temporarily unavailable' }),
         { status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
+    // If streaming, pass through the SSE stream
+    if (stream) {
+      return new Response(response.body, {
+        headers: { ...corsHeaders, 'Content-Type': 'text/event-stream' },
+      });
+    }
+
+    // Non-streaming response
     const data = await response.json();
     const aiMessage = data.choices?.[0]?.message?.content || 'I apologize, but I couldn\'t generate a response. Please try again.';
-
-    console.log('AI response generated successfully');
 
     return new Response(
       JSON.stringify({ message: aiMessage }),
