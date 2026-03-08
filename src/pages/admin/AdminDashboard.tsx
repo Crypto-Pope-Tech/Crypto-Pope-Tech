@@ -223,6 +223,14 @@ export function AdminDashboard() {
       const dailySignups = profilesData?.filter(p => new Date(p.created_at) >= today).length || 0;
       setStats(prev => ({ ...prev, dailySignups }));
 
+      // Load banner announcements
+      const { data: banners } = await supabase
+        .from('announcements' as any)
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(20) as any;
+      if (banners) setBannerAnnouncements(banners);
+
     } catch (error) {
       console.error('Failed to load dashboard data:', error);
     } finally {
