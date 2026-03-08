@@ -227,6 +227,8 @@ const App = () => {
                   <Route path="/app/settings" element={<RequireAuth><SettingsPage /></RequireAuth>} />
                   <Route path="/app/price-alerts" element={<RequireAuth><PriceAlertsPage /></RequireAuth>} />
                   <Route path="/app/trading-bot" element={<RequireAuth><TradingBotPage onToast={showToast} /></RequireAuth>} />
+                  <Route path="/app/referrals" element={<RequireAuth><ReferralPage /></RequireAuth>} />
+                  <Route path="/app/swap" element={<RequireAuth><SwapPage onToast={showToast} /></RequireAuth>} />
 
                   {/* Legacy redirects */}
                   <Route path="/admin" element={<Navigate to="/app/admin" replace />} />
