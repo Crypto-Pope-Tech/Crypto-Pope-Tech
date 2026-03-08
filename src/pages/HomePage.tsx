@@ -329,6 +329,32 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
               </motion.div>
             </Link>
           </div>
+
+          {/* Row 4: Swap + Referrals */}
+          <div className="grid grid-cols-4 gap-2">
+            <Link to="/app/swap">
+              <motion.div
+                whileTap={{ scale: 0.95 }}
+                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
+              >
+                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                  <ArrowDownUp className="w-5 h-5 text-primary" />
+                </div>
+                <span className="text-xs font-medium">Swap</span>
+              </motion.div>
+            </Link>
+            <Link to="/app/referrals">
+              <motion.div
+                whileTap={{ scale: 0.95 }}
+                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
+              >
+                <div className="w-10 h-10 rounded-xl bg-success/10 flex items-center justify-center">
+                  <UserPlus className="w-5 h-5 text-success" />
+                </div>
+                <span className="text-xs font-medium">Refer</span>
+              </motion.div>
+            </Link>
+          </div>
         </section>
 
         {/* Live Activity */}

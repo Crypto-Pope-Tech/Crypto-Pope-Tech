@@ -159,6 +159,26 @@ export function TransactionHistoryPage() {
             </button>
           )}
         </div>
+
+        {/* Export Buttons */}
+        {filteredTransactions.length > 0 && (
+          <div className="flex gap-2">
+            <button
+              onClick={() => exportToCSV(filteredTransactions)}
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary text-sm font-medium hover:bg-muted transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              CSV
+            </button>
+            <button
+              onClick={() => exportToPDF(filteredTransactions)}
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary text-sm font-medium hover:bg-muted transition-colors"
+            >
+              <FileText className="w-4 h-4" />
+              PDF
+            </button>
+          </div>
+        )}
         
         {/* Filter Tabs */}
         <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1">

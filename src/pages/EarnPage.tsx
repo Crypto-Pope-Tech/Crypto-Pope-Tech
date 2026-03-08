@@ -359,6 +359,9 @@ export function EarnPage({ onToast }: EarnPageProps) {
             </div>
           </div>
         </section>
+
+        {/* Staking Leaderboard */}
+        <StakingLeaderboard />
       </div>
 
       {/* Subscribe Modal */}
