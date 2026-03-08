@@ -77,6 +77,9 @@ export function AdminDashboard() {
   const [pendingWithdrawals, setPendingWithdrawals] = useState<any[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [announcement, setAnnouncement] = useState('');
+  const [announcementTitle, setAnnouncementTitle] = useState('');
+  const [announcementType, setAnnouncementType] = useState<'info' | 'warning' | 'success' | 'urgent'>('info');
+  const [bannerAnnouncements, setBannerAnnouncements] = useState<any[]>([]);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [userGrowthData, setUserGrowthData] = useState<any[]>([]);
   const [txVolumeData, setTxVolumeData] = useState<any[]>([]);
