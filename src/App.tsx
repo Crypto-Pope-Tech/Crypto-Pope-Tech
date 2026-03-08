@@ -43,6 +43,8 @@ const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 const PriceAlertsPage = lazy(() => import("./pages/PriceAlertsPage"));
 const TradingBotPage = lazy(() => import("./pages/TradingBotPage").then(m => ({ default: m.TradingBotPage })));
 const AuthPage = lazy(() => import("./pages/Auth"));
+const ReferralPage = lazy(() => import("./pages/ReferralPage").then(m => ({ default: m.ReferralPage })));
+const SwapPage = lazy(() => import("./pages/SwapPage").then(m => ({ default: m.SwapPage })));
 
 const queryClient = new QueryClient();
 const LS_ONBOARDED = "cryptopope_onboarded";
