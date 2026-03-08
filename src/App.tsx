@@ -254,6 +254,7 @@ const App = () => {
 
             <BugReportButton />
             <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+            </CurrencyProvider>
           </ThemeProvider>
         </AuthProvider>
       </TooltipProvider>
