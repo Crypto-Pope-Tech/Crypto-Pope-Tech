@@ -51,7 +51,7 @@ export function DepositPage({ onToast }: DepositPageProps) {
   const [isProcessing, setIsProcessing] = useState(false);
   const [paymentDetails, setPaymentDetails] = useState<PaymentDetails | null>(null);
   const [copied, setCopied] = useState(false);
-  const [pollInterval, setPollInterval] = useState<NodeJS.Timeout | null>(null);
+  const [pollInterval, setPollInterval] = useState<ReturnType<typeof setInterval> | null>(null);
 
   const selectedAmount = customAmount ? parseFloat(customAmount) : amount;
 
