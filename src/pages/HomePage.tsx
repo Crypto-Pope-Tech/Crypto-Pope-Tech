@@ -2,16 +2,13 @@ import { useState, useEffect, useCallback } from 'react';
 import { LiveActivityTicker } from '@/components/LiveActivityTicker';
 import { AnnouncementBanner } from '@/components/AnnouncementBanner';
 import { motion, AnimatePresence } from 'framer-motion';
-import { TrendingUp, TrendingDown, ArrowRight, ArrowDownToLine, ArrowUpFromLine, BarChart3, Eye, EyeOff, Gift, Users, RefreshCw, Bot, HelpCircle, Settings, Bell, Shield, ArrowDownUp, UserPlus } from 'lucide-react';
+import { TrendingUp, TrendingDown, ArrowRight, ArrowDownToLine, ArrowUpFromLine, BarChart3, Eye, EyeOff, Gift, Users, RefreshCw, Bot, ArrowDownUp, UserPlus, Send, Repeat } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { TopBar } from '@/components/ui/TopBar';
 import { Sparkline } from '@/components/Sparkline';
 import { TokenIcon } from '@/components/ui/TokenIcon';
 import { UserAvatar } from '@/components/UserAvatar';
-import { PortfolioSkeleton, PostSkeleton } from '@/components/VaultSkeleton';
 import { PullToRefresh } from '@/components/PullToRefresh';
-import { PriceTicker } from '@/components/PriceTicker';
-import { FearGreedIndex, TrendingTokens, PortfolioPerformance, MarketOverview } from '@/components/widgets';
 import { useAuth } from '@/hooks/useAuth';
 import { useRealtimePrices } from '@/hooks/useRealtimePrices';
 import { 
@@ -19,11 +16,9 @@ import {
   fetchUserWallet,
   fetchWalletHoldings,
   fetchPortfolioValue, 
-  fetchPosts,
   fetchTrendingTraders,
   type Token, 
   type WalletHolding,
-  type Post,
   type Profile,
 } from '@/lib/supabaseApi';
 import { cn } from '@/lib/utils';
@@ -33,38 +28,39 @@ interface HomePageProps {
   onToast: (message: string, type?: 'success' | 'error') => void;
 }
 
+const fadeUp = {
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.3 },
+};
+
+const stagger = {
+  animate: { transition: { staggerChildren: 0.04 } },
+};
+
 export function HomePage({ onNavigate, onToast }: HomePageProps) {
   const { user } = useAuth();
   const [isLoading, setIsLoading] = useState(true);
   const [tokens, setTokens] = useState<Token[]>([]);
   const [holdings, setHoldings] = useState<WalletHolding[]>([]);
   const [portfolio, setPortfolio] = useState({ totalValue: 0, change24h: 0, changePercent: 0 });
-  const [posts, setPosts] = useState<Post[]>([]);
   const [traders, setTraders] = useState<Profile[]>([]);
   const [showBalance, setShowBalance] = useState(true);
   
   const loadData = useCallback(async () => {
     if (!user) return;
-    
     try {
       const wallet = await fetchUserWallet(user.id);
-      if (!wallet) {
-        setIsLoading(false);
-        return;
-      }
-      
-      const [tokensData, holdingsData, portfolioData, postsData, tradersData] = await Promise.all([
+      if (!wallet) { setIsLoading(false); return; }
+      const [tokensData, holdingsData, portfolioData, tradersData] = await Promise.all([
         fetchTokens(),
         fetchWalletHoldings(wallet.id),
         fetchPortfolioValue(wallet.id),
-        fetchPosts(),
         fetchTrendingTraders(),
       ]);
-      
       setTokens(tokensData);
       setHoldings(holdingsData);
       setPortfolio(portfolioData);
-      setPosts(postsData.slice(0, 2));
       setTraders(tradersData);
     } catch (error) {
       console.error('Failed to load data:', error);
@@ -73,27 +69,21 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
     }
   }, [user]);
 
-  useEffect(() => {
-    loadData();
-  }, [loadData]);
+  useEffect(() => { loadData(); }, [loadData]);
 
-  // Subscribe to real-time price updates
   useRealtimePrices(useCallback((token, price, change24h) => {
     setTokens(prev => prev.map(t => 
-      t.symbol.toLowerCase() === token.toLowerCase() 
-        ? { ...t, price, change24h } 
-        : t
+      t.symbol.toLowerCase() === token.toLowerCase() ? { ...t, price, change24h } : t
     ));
   }, []));
 
   const handleRefresh = useCallback(async () => {
     await loadData();
-    onToast('Portfolio updated!', 'success');
+    onToast('Updated', 'success');
   }, [loadData, onToast]);
   
   const isPositive = portfolio.changePercent >= 0;
   
-  // Calculate portfolio sparkline from tokens
   const portfolioSparkline = tokens.length > 0 
     ? tokens[0].sparkline.map((_, i) => 
         holdings.reduce((sum, holding) => {
@@ -103,312 +93,146 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
         }, 0)
       )
     : [];
+
+  const quickActions = [
+    { icon: ArrowUpFromLine, label: 'Deposit', to: '/app/deposit', color: 'text-primary' },
+    { icon: ArrowDownToLine, label: 'Withdraw', to: '/app/withdraw', color: 'text-success' },
+    { icon: Send, label: 'Send', to: '/app/transfer', color: 'text-foreground' },
+    { icon: Repeat, label: 'Swap', to: '/app/swap', color: 'text-foreground' },
+  ];
+
+  const services = [
+    { icon: BarChart3, label: 'Trade', action: () => onNavigate('trade') },
+    { icon: Gift, label: 'Earn 25%', to: '/app/earn' },
+    { icon: Users, label: 'Copy Trade', to: '/app/copy-trading' },
+    { icon: Bot, label: 'AI Chat', to: '/app/assistant' },
+    { icon: Bot, label: 'Trade Bot', to: '/app/trading-bot' },
+    { icon: UserPlus, label: 'Refer', to: '/app/referrals' },
+  ];
   
   return (
     <PullToRefresh onRefresh={handleRefresh} className="min-h-screen bg-background">
       <TopBar showLogo showNotifications />
-      
-      {/* Real-time Price Ticker */}
-      <PriceTicker />
-
-      {/* Announcements */}
       <AnnouncementBanner />
 
-      <div className="px-4 py-4 space-y-5 max-w-lg mx-auto pb-24">
-        {/* Portfolio Balance Card */}
+      <div className="px-4 pt-4 pb-20 space-y-6 max-w-lg mx-auto">
+        {/* Portfolio Hero */}
         <AnimatePresence mode="wait">
           {isLoading ? (
-            <PortfolioSkeleton key="skeleton" />
+            <div key="skeleton" className="space-y-3">
+              <div className="h-4 w-24 shimmer" />
+              <div className="h-10 w-48 shimmer" />
+              <div className="h-4 w-32 shimmer" />
+              <div className="h-16 w-full shimmer" />
+            </div>
           ) : (
-            <motion.div
-              key="content"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="bg-card rounded-2xl p-5 border border-border/50"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <p className="text-muted-foreground text-sm font-medium">Total Balance</p>
+            <motion.div key="content" {...fadeUp}>
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-xs text-muted-foreground uppercase tracking-widest font-medium">Total Balance</span>
                 <button
                   onClick={() => setShowBalance(!showBalance)}
-                  className="p-1.5 rounded-lg hover:bg-secondary transition-colors"
-                  aria-label={showBalance ? 'Hide balance' : 'Show balance'}
+                  className="p-1 rounded-md hover:bg-secondary/60 transition-colors"
                 >
-                  {showBalance ? (
-                    <Eye className="w-4 h-4 text-muted-foreground" />
-                  ) : (
-                    <EyeOff className="w-4 h-4 text-muted-foreground" />
-                  )}
+                  {showBalance ? <Eye className="w-3.5 h-3.5 text-muted-foreground" /> : <EyeOff className="w-3.5 h-3.5 text-muted-foreground" />}
                 </button>
               </div>
               
-              <motion.h2 
-                className="text-3xl font-bold tabular-nums mb-2"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-              >
+              <h2 className="text-4xl font-semibold tabular-nums tracking-tight mb-1">
                 {showBalance 
                   ? `$${portfolio.totalValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
                   : '••••••'
                 }
-              </motion.h2>
+              </h2>
               
-              <div className="flex items-center gap-3 mb-4">
-                <div className={cn(
-                  "flex items-center gap-1 px-2 py-1 rounded-lg text-sm font-medium",
-                  isPositive ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"
+              <div className="flex items-center gap-2 mb-4">
+                <span className={cn(
+                  "text-sm font-medium tabular-nums",
+                  isPositive ? "text-success" : "text-destructive"
                 )}>
-                  {isPositive ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
                   {isPositive ? '+' : ''}{portfolio.changePercent.toFixed(2)}%
-                </div>
-                <span className="text-muted-foreground text-sm">
+                </span>
+                <span className="text-xs text-muted-foreground">
                   {isPositive ? '+' : ''}${Math.abs(portfolio.change24h).toFixed(2)} today
                 </span>
               </div>
               
-              {/* Sparkline */}
               <div className="h-14 w-full">
                 <Sparkline 
                   data={portfolioSparkline} 
-                  width={300} 
+                  width={350} 
                   height={56} 
-                  color={isPositive ? 'hsl(142, 71%, 45%)' : 'hsl(0, 72%, 51%)'}
+                  color={isPositive ? 'hsl(158, 100%, 49%)' : 'hsl(340, 82%, 52%)'}
                 />
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-        
-        {/* Quick Actions - 2 rows */}
-        <section className="space-y-2">
-          <div className="grid grid-cols-4 gap-2">
-            <Link to="/app/deposit">
-              <motion.div
-                whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
-              >
-                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
-                  <ArrowUpFromLine className="w-5 h-5 text-accent" />
-                </div>
-                <span className="text-xs font-medium">Deposit</span>
-              </motion.div>
-            </Link>
-            
-            <Link to="/app/withdraw">
-              <motion.div
-                whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
-              >
-                <div className="w-10 h-10 rounded-xl bg-success/10 flex items-center justify-center">
-                  <ArrowDownToLine className="w-5 h-5 text-success" />
-                </div>
-                <span className="text-xs font-medium">Withdraw</span>
-              </motion.div>
-            </Link>
-            
-            <motion.button
-              whileTap={{ scale: 0.95 }}
-              onClick={() => onNavigate('trade')}
-              className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
-            >
-              <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center">
-                <BarChart3 className="w-5 h-5 text-foreground" />
-              </div>
-              <span className="text-xs font-medium">Trade</span>
-            </motion.button>
-            
-            <Link to="/app/transfer">
-              <motion.div
-                whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
-              >
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <RefreshCw className="w-5 h-5 text-primary" />
-                </div>
-                <span className="text-xs font-medium">Transfer</span>
-              </motion.div>
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-4 gap-2">
-            <Link to="/app/earn">
-              <motion.div
-                whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
-              >
-                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
-                  <Gift className="w-5 h-5 text-accent" />
-                </div>
-                <span className="text-xs font-medium">Earn 25%</span>
-              </motion.div>
-            </Link>
-            
-            <Link to="/app/copy-trading">
-              <motion.div
-                whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
-              >
-                <div className="w-10 h-10 rounded-xl bg-warning/10 flex items-center justify-center">
-                  <Users className="w-5 h-5 text-warning" />
-                </div>
-                <span className="text-xs font-medium">Copy Trade</span>
-              </motion.div>
-            </Link>
-            
-            <Link to="/app/assistant">
-              <motion.div
-                whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
-              >
-                <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center">
-                  <Bot className="w-5 h-5 text-foreground" />
-                </div>
-                <span className="text-xs font-medium">AI Chat</span>
-              </motion.div>
-            </Link>
-            
-            <Link to="/app/trading-bot">
-              <motion.div
-                whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
-              >
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <Bot className="w-5 h-5 text-primary" />
-                </div>
-                <span className="text-xs font-medium">Trade Bot</span>
-              </motion.div>
-            </Link>
-          </div>
 
-          <div className="grid grid-cols-4 gap-2">
-            <Link to="/app/support">
+        {/* Quick Actions */}
+        <motion.div className="grid grid-cols-4 gap-3" variants={stagger} initial="initial" animate="animate">
+          {quickActions.map((action) => (
+            <Link key={action.label} to={action.to}>
               <motion.div
+                variants={fadeUp}
                 whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
+                className="flex flex-col items-center gap-2 py-3"
               >
-                <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center">
-                  <HelpCircle className="w-5 h-5 text-muted-foreground" />
+                <div className="w-11 h-11 rounded-full bg-secondary/80 border border-border/50 flex items-center justify-center">
+                  <action.icon className={cn("w-[18px] h-[18px]", action.color)} strokeWidth={1.5} />
                 </div>
-                <span className="text-xs font-medium">Support</span>
+                <span className="text-[11px] text-muted-foreground font-medium">{action.label}</span>
               </motion.div>
             </Link>
+          ))}
+        </motion.div>
 
-            <Link to="/app/settings">
-              <motion.div
-                whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
-              >
-                <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center">
-                  <Settings className="w-5 h-5 text-foreground" />
-                </div>
-                <span className="text-xs font-medium">Settings</span>
-              </motion.div>
-            </Link>
-
-            <Link to="/app/transactions">
-              <motion.div
-                whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
-              >
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <BarChart3 className="w-5 h-5 text-primary" />
-                </div>
-                <span className="text-xs font-medium">History</span>
-              </motion.div>
-            </Link>
-
-            <Link to="/app/notifications">
-              <motion.div
-                whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
-              >
-                <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
-                  <Bell className="w-5 h-5 text-accent" />
-                </div>
-                <span className="text-xs font-medium">Inbox</span>
-              </motion.div>
-            </Link>
-          </div>
-
-          {/* Row 4: Swap + Referrals */}
-          <div className="grid grid-cols-4 gap-2">
-            <Link to="/app/swap">
-              <motion.div
-                whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
-              >
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <ArrowDownUp className="w-5 h-5 text-primary" />
-                </div>
-                <span className="text-xs font-medium">Swap</span>
-              </motion.div>
-            </Link>
-            <Link to="/app/referrals">
-              <motion.div
-                whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border/50"
-              >
-                <div className="w-10 h-10 rounded-xl bg-success/10 flex items-center justify-center">
-                  <UserPlus className="w-5 h-5 text-success" />
-                </div>
-                <span className="text-xs font-medium">Refer</span>
-              </motion.div>
-            </Link>
-          </div>
-        </section>
-
-        {/* Live Activity */}
-        <LiveActivityTicker />
-
-        {/* Dashboard Widgets Section */}
-        <section className="space-y-3">
-          <h3 className="font-semibold text-base">Market Insights</h3>
-          
-          <div className="grid grid-cols-1 gap-3">
-            {/* Fear & Greed + Market Overview in a row */}
-            <div className="grid grid-cols-2 gap-3">
-              <FearGreedIndex />
-              <MarketOverview />
-            </div>
-            
-            {/* Portfolio Performance Chart */}
-            <PortfolioPerformance 
-              sparklineData={portfolioSparkline}
-              totalValue={portfolio.totalValue}
-              changePercent={portfolio.changePercent}
-            />
-            
-            {/* Trending Tokens */}
-            <TrendingTokens 
-              tokens={tokens}
-              onTokenClick={(token) => onNavigate('wallet', { tokenId: token.id })}
-            />
-          </div>
-        </section>
-        
-        {/* Your Assets */}
+        {/* Services Grid */}
         <section>
           <div className="flex items-center justify-between mb-3">
-            <h3 className="font-semibold text-base">Your Assets</h3>
-            <button 
-              onClick={() => onNavigate('wallet')}
-              className="text-accent text-sm font-medium flex items-center gap-1"
-            >
-              View All <ArrowRight className="w-4 h-4" />
+            <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Services</h3>
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {services.map((svc) => {
+              const content = (
+                <motion.div
+                  whileTap={{ scale: 0.96 }}
+                  className="flex flex-col items-center gap-1.5 py-3 px-2 rounded-lg border border-border/50 bg-card/50 hover:bg-card transition-colors"
+                >
+                  <svc.icon className="w-5 h-5 text-muted-foreground" strokeWidth={1.5} />
+                  <span className="text-[11px] font-medium text-foreground">{svc.label}</span>
+                </motion.div>
+              );
+              if (svc.to) return <Link key={svc.label} to={svc.to}>{content}</Link>;
+              return <button key={svc.label} onClick={svc.action} className="text-left">{content}</button>;
+            })}
+          </div>
+        </section>
+
+        {/* Live Ticker */}
+        <LiveActivityTicker />
+        
+        {/* Assets */}
+        <section>
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-sm font-medium">Your Assets</h3>
+            <button onClick={() => onNavigate('wallet')} className="text-primary text-xs font-medium flex items-center gap-0.5">
+              View All <ArrowRight className="w-3 h-3" />
             </button>
           </div>
           
-          <div className="space-y-2">
+          <div className="space-y-1">
             {isLoading ? (
-              Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="h-16 shimmer rounded-xl" />
-              ))
+              Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-16 shimmer" />)
             ) : holdings.length === 0 ? (
-              <div className="text-center py-8 text-muted-foreground">
-                <p className="text-sm">No assets yet. Start trading!</p>
+              <div className="text-center py-10">
+                <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-secondary flex items-center justify-center">
+                  <ArrowDownUp className="w-5 h-5 text-muted-foreground" />
+                </div>
+                <p className="text-sm text-muted-foreground mb-1">No assets yet</p>
+                <Link to="/app/deposit" className="text-primary text-sm font-medium">Make a deposit</Link>
               </div>
             ) : (
-              holdings.slice(0, 3).map((holding, index) => {
+              holdings.slice(0, 5).map((holding, index) => {
                 const token = tokens.find(t => t.symbol.toLowerCase() === holding.token.toLowerCase());
                 if (!token) return null;
                 const value = holding.total_qty * token.price;
@@ -417,28 +241,29 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
                 return (
                   <motion.button
                     key={holding.token}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                    whileTap={{ scale: 0.98 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: index * 0.03 }}
+                    whileTap={{ scale: 0.99 }}
                     onClick={() => onNavigate('wallet', { tokenId: token.id })}
-                    className="w-full flex items-center gap-3 p-3 bg-card rounded-xl border border-border/50"
+                    className="w-full flex items-center gap-3 py-3 px-1 border-b border-border/30 last:border-0"
                   >
                     <TokenIcon symbol={token.symbol} icon={token.icon} color={token.color} size="md" />
                     
-                    <div className="flex-1 text-left">
-                      <p className="font-semibold">{token.name}</p>
-                      <p className="text-sm text-muted-foreground">{holding.total_qty.toFixed(4)} {token.symbol}</p>
+                    <div className="flex-1 text-left min-w-0">
+                      <p className="text-sm font-medium">{token.name}</p>
+                      <p className="text-xs text-muted-foreground tabular-nums">{holding.total_qty.toFixed(4)} {token.symbol}</p>
+                    </div>
+
+                    <div className="w-14 h-8 mr-2">
+                      <Sparkline data={token.sparkline} width={56} height={32} color={isTokenPositive ? 'hsl(158,100%,49%)' : 'hsl(340,82%,52%)'} />
                     </div>
                     
                     <div className="text-right">
-                      <p className="font-semibold tabular-nums">
+                      <p className="text-sm font-medium tabular-nums">
                         ${value.toLocaleString(undefined, { maximumFractionDigits: 2 })}
                       </p>
-                      <p className={cn(
-                        "text-sm tabular-nums",
-                        isTokenPositive ? "text-success" : "text-destructive"
-                      )}>
+                      <p className={cn("text-xs tabular-nums", isTokenPositive ? "text-success" : "text-destructive")}>
                         {isTokenPositive ? '+' : ''}{token.change24h.toFixed(2)}%
                       </p>
                     </div>
@@ -448,95 +273,36 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
             )}
           </div>
         </section>
-        
+
         {/* Top Traders */}
-        <section>
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="font-semibold text-base">Top Traders</h3>
-            <button 
-              onClick={() => onNavigate('feed')}
-              className="text-accent text-sm font-medium flex items-center gap-1"
-            >
-              See All <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-          
-          <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-2 -mx-4 px-4">
-            {isLoading ? (
-              Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="flex-shrink-0 w-24 h-28 shimmer rounded-xl" />
-              ))
-            ) : traders.length === 0 ? (
-              <div className="text-center py-4 text-muted-foreground text-sm w-full">
-                No traders yet
-              </div>
-            ) : (
-              traders.slice(0, 5).map((trader, index) => (
+        {traders.length > 0 && (
+          <section>
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-sm font-medium">Top Traders</h3>
+              <button onClick={() => onNavigate('feed')} className="text-primary text-xs font-medium flex items-center gap-0.5">
+                See All <ArrowRight className="w-3 h-3" />
+              </button>
+            </div>
+            <div className="flex gap-3 overflow-x-auto scrollbar-hide -mx-4 px-4 pb-1">
+              {traders.slice(0, 5).map((trader, i) => (
                 <motion.div
                   key={trader.id}
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: index * 0.05 }}
-                  className="flex-shrink-0 w-24 bg-card rounded-xl p-3 border border-border/50 text-center"
+                  transition={{ delay: i * 0.04 }}
+                  className="flex-shrink-0 w-20 text-center"
                 >
                   <UserAvatar 
-                    initials={trader.display_name?.substring(0, 2).toUpperCase() || trader.username?.substring(0, 2).toUpperCase() || 'U'} 
+                    initials={trader.display_name?.substring(0, 2).toUpperCase() || 'U'} 
                     size="md" 
                     className="mx-auto" 
                   />
-                  <p className="font-medium text-xs mt-2 truncate">{trader.display_name || trader.username || 'User'}</p>
-                  <p className="text-success text-xs font-semibold mt-0.5">
-                    Active
-                  </p>
+                  <p className="text-[11px] font-medium mt-1.5 truncate">{trader.display_name || 'User'}</p>
                 </motion.div>
-              ))
-            )}
-          </div>
-        </section>
-        
-        {/* Recent Activity */}
-        <section>
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="font-semibold text-base">Recent Activity</h3>
-            <Link to="/app/transactions" className="text-accent text-sm font-medium flex items-center gap-1">
-              View All <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-          
-          <div className="space-y-2">
-            {isLoading ? (
-              <PostSkeleton />
-            ) : posts.length === 0 ? (
-              <div className="text-center py-8 text-muted-foreground">
-                <p className="text-sm">No recent posts</p>
-              </div>
-            ) : (
-              posts.map((post, index) => (
-                <motion.div
-                  key={post.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                  className="bg-card rounded-xl p-4 border border-border/50"
-                >
-                  <div className="flex items-center gap-3 mb-2">
-                    <UserAvatar 
-                      initials={post.profile?.display_name?.substring(0, 2).toUpperCase() || 'U'} 
-                      size="sm" 
-                    />
-                    <div className="flex-1">
-                      <p className="font-medium text-sm">{post.profile?.display_name || post.profile?.username || 'User'}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {new Date(post.created_at).toLocaleDateString()}
-                      </p>
-                    </div>
-                  </div>
-                  <p className="text-sm text-muted-foreground line-clamp-2">{post.content}</p>
-                </motion.div>
-              ))
-            )}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </PullToRefresh>
   );
