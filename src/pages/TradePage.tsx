@@ -124,7 +124,7 @@ export function TradePage({ onToast }: TradePageProps) {
     <div className="min-h-screen bg-background">
       <TopBar title="Trade" />
       
-      <div className="px-4 py-4 space-y-4 max-w-lg mx-auto pb-28">
+      <div className="px-5 py-4 space-y-4 max-w-lg mx-auto pb-28">
         {/* Search */}
         <div className="relative">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
@@ -133,15 +133,15 @@ export function TradePage({ onToast }: TradePageProps) {
             placeholder="Search tokens..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="h-12 pl-12 rounded-xl bg-secondary border-border/50"
+            className="h-12 pl-12 rounded-xl bg-card border-border/40 focus:border-primary/30"
           />
         </div>
         
         {/* Market List */}
         <section>
-          <h3 className="font-semibold mb-3">Markets</h3>
+          <h3 className="font-semibold text-sm mb-3">Markets</h3>
           
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {isLoading ? (
               Array.from({ length: 5 }).map((_, i) => (
                 <TokenRowSkeleton key={i} />

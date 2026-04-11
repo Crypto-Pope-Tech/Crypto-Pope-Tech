@@ -131,27 +131,28 @@ export function WalletPage({ initialTokenId, onToast }: WalletPageProps) {
     <div className="min-h-screen bg-background">
       <TopBar title="Wallet" />
       
-      <div className="px-4 py-4 space-y-5 max-w-lg mx-auto pb-28">
+      <div className="px-5 py-4 space-y-5 max-w-lg mx-auto pb-28">
         {/* Portfolio Summary */}
         {!isLoading && holdings.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-card rounded-2xl p-5 border border-border/50"
+            className="gradient-portfolio rounded-2xl p-5 relative overflow-hidden"
           >
-            <p className="text-muted-foreground text-sm">Total Balance</p>
+            <div className="absolute -top-16 -right-16 w-32 h-32 rounded-full bg-primary/5 blur-3xl" />
+            <p className="text-muted-foreground text-xs uppercase tracking-wider font-medium">Total Balance</p>
             <p className="text-3xl font-bold tabular-nums mt-1">
               ${totalValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </p>
-            <p className="text-sm text-muted-foreground mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               {holdings.length} asset{holdings.length !== 1 ? 's' : ''}
             </p>
           </motion.div>
         )}
         
         {/* Token List */}
-        <div className="space-y-2">
-          <h3 className="font-semibold mb-3">Holdings</h3>
+        <div className="space-y-1.5">
+          <h3 className="font-semibold text-sm mb-3">Holdings</h3>
           {isLoading ? (
             Array.from({ length: 4 }).map((_, i) => (
               <TokenRowSkeleton key={i} />
