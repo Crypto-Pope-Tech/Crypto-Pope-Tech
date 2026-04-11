@@ -20,26 +20,19 @@ export function TokenRow({ token, balance = 0, daysHeld = 0, onClick, showDaysHe
   
   return (
     <motion.button
-      whileHover={{ scale: 1.01, y: -2 }}
-      whileTap={{ scale: 0.99 }}
+      whileTap={{ scale: 0.98 }}
       onClick={onClick}
       className={cn(
-        "w-full flex items-center gap-4 p-4 rounded-2xl transition-all duration-300",
-        "bg-card border border-border/50 shadow-card hover:shadow-elevated hover:border-accent/20",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
+        "w-full flex items-center gap-3.5 p-3.5 rounded-xl transition-all duration-200",
+        "bg-card border border-border/40 hover:border-primary/20",
         className
       )}
-      aria-label={`${token.name}: ${balance.toLocaleString()} ${token.symbol}, valued at $${usdValue.toLocaleString()}`}
     >
-      <TokenIcon 
-        symbol={token.symbol}
-        icon={token.icon}
-        color={token.color}
-      />
+      <TokenIcon symbol={token.symbol} icon={token.icon} color={token.color} />
       
       <div className="flex-1 text-left min-w-0">
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-foreground">{token.symbol}</span>
+          <span className="font-semibold text-sm">{token.symbol}</span>
           {showDaysHeld && daysHeld > 0 && (
             <VaultBadge variant="accent" size="sm" className="flex items-center gap-0.5">
               <Clock className="w-2.5 h-2.5" />
@@ -47,19 +40,19 @@ export function TokenRow({ token, balance = 0, daysHeld = 0, onClick, showDaysHe
             </VaultBadge>
           )}
         </div>
-        <span className="text-sm text-muted-foreground truncate block">{token.name}</span>
+        <span className="text-xs text-muted-foreground truncate block">{token.name}</span>
       </div>
       
       <div className="text-right flex-shrink-0">
-        <div className="font-semibold tabular-nums text-foreground">
+        <div className="font-semibold text-sm tabular-nums">
           ${usdValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
         </div>
-        <div className="flex items-center justify-end gap-1.5 text-sm">
+        <div className="flex items-center justify-end gap-1.5 text-xs">
           <span className="text-muted-foreground tabular-nums">
             {balance.toLocaleString(undefined, { maximumFractionDigits: 4 })}
           </span>
           <span className={cn(
-            "text-xs font-medium px-1.5 py-0.5 rounded-md",
+            "font-medium px-1.5 py-0.5 rounded-md text-[10px]",
             isPositive ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"
           )}>
             {isPositive ? '+' : ''}{token.change24h.toFixed(1)}%
@@ -67,12 +60,11 @@ export function TokenRow({ token, balance = 0, daysHeld = 0, onClick, showDaysHe
         </div>
       </div>
       
-      <ChevronRight className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+      <ChevronRight className="w-4 h-4 text-muted-foreground/50 flex-shrink-0" />
     </motion.button>
   );
 }
 
-// Simple variant for market list (without position)
 export function MarketTokenRow({ token, onClick, className }: { 
   token: Token; 
   onClick?: () => void;
@@ -82,41 +74,34 @@ export function MarketTokenRow({ token, onClick, className }: {
   
   return (
     <motion.button
-      whileHover={{ scale: 1.01, y: -2 }}
-      whileTap={{ scale: 0.99 }}
+      whileTap={{ scale: 0.98 }}
       onClick={onClick}
       className={cn(
-        "w-full flex items-center gap-4 p-4 rounded-2xl transition-all duration-300",
-        "bg-card border border-border/50 shadow-card hover:shadow-elevated hover:border-accent/20",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
+        "w-full flex items-center gap-3.5 p-3.5 rounded-xl transition-all duration-200",
+        "bg-card border border-border/40 hover:border-primary/20",
         className
       )}
-      aria-label={`${token.name}: $${token.price.toLocaleString()}, ${isPositive ? 'up' : 'down'} ${Math.abs(token.change24h)}%`}
     >
-      <TokenIcon 
-        symbol={token.symbol}
-        icon={token.icon}
-        color={token.color}
-      />
+      <TokenIcon symbol={token.symbol} icon={token.icon} color={token.color} />
       
       <div className="flex-1 text-left">
-        <span className="font-semibold text-foreground">{token.symbol}</span>
-        <div className="text-sm text-muted-foreground">{token.name}</div>
+        <span className="font-semibold text-sm">{token.symbol}</span>
+        <div className="text-xs text-muted-foreground">{token.name}</div>
       </div>
       
       <div className="text-right">
-        <div className="font-semibold tabular-nums text-foreground">
+        <div className="font-semibold text-sm tabular-nums">
           ${token.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
         </div>
         <div className={cn(
-          "text-sm font-medium tabular-nums inline-flex items-center px-2 py-0.5 rounded-lg",
+          "text-xs font-medium tabular-nums inline-flex items-center px-1.5 py-0.5 rounded-md",
           isPositive ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"
         )}>
           {isPositive ? '+' : ''}{token.change24h.toFixed(2)}%
         </div>
       </div>
       
-      <ChevronRight className="w-4 h-4 text-muted-foreground" />
+      <ChevronRight className="w-4 h-4 text-muted-foreground/50" />
     </motion.button>
   );
 }
