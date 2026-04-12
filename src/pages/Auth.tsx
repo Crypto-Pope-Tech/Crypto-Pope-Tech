@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
 import { Loader2, Mail, Lock, User, Phone, ArrowRight } from 'lucide-react';
+import { CPLogo } from '@/components/ui/TopBar';
 
 export default function Auth() {
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
@@ -68,35 +69,30 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col lg:flex-row bg-background">
+    <div className="min-h-dvh flex flex-col lg:flex-row bg-background relative">
+      {/* Atmospheric bg */}
+      <div className="bg-atmosphere" />
+
       {/* Left Panel — Desktop only */}
-      <div className="hidden lg:flex lg:w-[45%] relative bg-card items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `radial-gradient(circle at 30% 40%, hsl(var(--primary)) 0%, transparent 50%), 
-                              radial-gradient(circle at 70% 60%, hsl(270 70% 60%) 0%, transparent 50%)`
-          }}
-        />
+      <div className="hidden lg:flex lg:w-[45%] relative bg-card items-center justify-center overflow-hidden border-r border-border/30">
         <div className="relative z-10 px-12 max-w-md">
           <div className="flex items-center gap-2.5 mb-10">
-            <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-semibold text-sm">CP</span>
-            </div>
-            <span className="font-semibold text-lg tracking-tight">Crypto Pope</span>
+            <CPLogo size={36} />
+            <span className="font-display font-semibold text-lg tracking-tight">Crypto Pope</span>
           </div>
           
           {/* Animated chart SVG */}
           <svg viewBox="0 0 400 200" className="w-full mb-10" fill="none">
             <defs>
               <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="hsl(187, 100%, 50%)" stopOpacity="0.15"/>
-                <stop offset="100%" stopColor="hsl(187, 100%, 50%)" stopOpacity="0"/>
+                <stop offset="0%" stopColor="hsl(43, 90%, 55%)" stopOpacity="0.12"/>
+                <stop offset="100%" stopColor="hsl(43, 90%, 55%)" stopOpacity="0"/>
               </linearGradient>
             </defs>
             <motion.path
               d="M0 160 Q50 140 80 120 T160 80 T240 100 T320 60 T400 40"
-              stroke="hsl(187, 100%, 50%)"
-              strokeWidth="2"
+              stroke="hsl(43, 90%, 55%)"
+              strokeWidth="1.5"
               strokeLinecap="round"
               fill="none"
               initial={{ pathLength: 0 }}
@@ -107,13 +103,12 @@ export default function Auth() {
               d="M0 160 Q50 140 80 120 T160 80 T240 100 T320 60 T400 40 L400 200 L0 200 Z"
               fill="url(#chartGrad)"
             />
-            {/* Grid lines */}
             {[50, 100, 150].map(y => (
               <line key={y} x1="0" y1={y} x2="400" y2={y} stroke="hsl(var(--border))" strokeWidth="0.5" strokeDasharray="4 4" />
             ))}
           </svg>
           
-          <h2 className="text-2xl font-semibold mb-3 tracking-tight">Your Gateway to Crypto Wealth</h2>
+          <h2 className="font-display text-2xl font-semibold mb-3 tracking-tight">Your Gateway to Crypto Wealth</h2>
           <p className="text-muted-foreground text-sm leading-relaxed">
             Bank-level security. Real-time trading. Automated yield generation.
           </p>
@@ -127,22 +122,20 @@ export default function Auth() {
       </div>
 
       {/* Right Panel — Form */}
-      <div className="flex-1 flex items-center justify-center px-5 py-12">
+      <div className="flex-1 flex items-center justify-center px-5 py-12 relative z-10">
         <motion.div 
           className="w-full max-w-sm"
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         >
           {/* Mobile logo */}
           <div className="lg:hidden flex items-center gap-2 mb-8">
-            <div className="w-7 h-7 rounded-md bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-semibold text-xs">CP</span>
-            </div>
-            <span className="font-semibold text-base tracking-tight">Crypto Pope</span>
+            <CPLogo size={32} />
+            <span className="font-display font-semibold text-base tracking-tight">Crypto Pope</span>
           </div>
 
-          <h1 className="text-2xl font-semibold tracking-tight mb-1">
+          <h1 className="font-display text-2xl font-semibold tracking-tight mb-1">
             {mode === 'signin' ? 'Welcome back' : 'Create account'}
           </h1>
           <p className="text-muted-foreground text-sm mb-8">
@@ -155,7 +148,7 @@ export default function Auth() {
             </div>
           )}
 
-          <form onSubmit={mode === 'signin' ? handleSignIn : handleSignUp} className="space-y-4">
+          <form onSubmit={mode === 'signin' ? handleSignIn : handleSignUp} className="space-y-3.5">
             {mode === 'signup' && (
               <>
                 <InputField icon={<User className="w-4 h-4" />} type="text" placeholder="Full name" value={fullName} onChange={setFullName} required />
@@ -168,7 +161,7 @@ export default function Auth() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-11 rounded-lg bg-primary text-primary-foreground font-medium text-sm flex items-center justify-center gap-2 transition-opacity hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
+              className="w-full h-[52px] rounded-full bg-primary text-primary-foreground font-semibold text-[15px] flex items-center justify-center gap-2 transition-all hover:opacity-90 active:scale-[0.97] disabled:opacity-50 shadow-gold mt-2"
             >
               {loading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -186,14 +179,14 @@ export default function Auth() {
               <span className="w-full border-t border-border" />
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="bg-background px-3 text-muted-foreground uppercase tracking-wider">or</span>
+              <span className="bg-background px-3 text-muted-foreground uppercase tracking-widest text-[10px]">or</span>
             </div>
           </div>
 
           <button
             onClick={handleGoogleSignIn}
             disabled={loading}
-            className="w-full h-11 rounded-lg bg-secondary text-foreground font-medium text-sm flex items-center justify-center gap-2 border border-border transition-colors hover:bg-secondary/80 active:scale-[0.98]"
+            className="w-full h-[48px] rounded-full bg-transparent text-foreground font-medium text-sm flex items-center justify-center gap-2 border border-border transition-all hover:border-primary/25 active:scale-[0.97]"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -230,7 +223,7 @@ function InputField({ icon, type, placeholder, value, onChange, required, minLen
 }) {
   return (
     <div className="relative">
-      <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+      <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground">
         {icon}
       </div>
       <input
@@ -240,7 +233,7 @@ function InputField({ icon, type, placeholder, value, onChange, required, minLen
         onChange={(e) => onChange(e.target.value)}
         required={required}
         minLength={minLength}
-        className="w-full h-11 pl-10 pr-4 rounded-lg bg-secondary/50 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all"
+        className="w-full h-12 pl-10 pr-4 rounded-xl bg-transparent border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/40 focus:ring-1 focus:ring-primary/10 transition-all"
       />
     </div>
   );
