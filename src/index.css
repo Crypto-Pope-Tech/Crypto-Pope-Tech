@@ -2,111 +2,111 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Crypto Pope — Premium Dark Fintech 2026 */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Crypto Pope — Premium Gold Fintech 2026 */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
 
 @layer base {
   :root {
-    --background: 220 20% 97%;
+    --background: 220 30% 97%;
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 158 100% 44%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 43 90% 55%;
+    --primary-foreground: 220 30% 6%;
     --secondary: 220 14% 94%;
     --secondary-foreground: 222 47% 20%;
     --muted: 220 14% 93%;
     --muted-foreground: 220 9% 46%;
-    --accent: 158 100% 44%;
-    --accent-foreground: 0 0% 100%;
-    --success: 158 64% 52%;
+    --accent: 43 90% 55%;
+    --accent-foreground: 220 30% 6%;
+    --success: 152 60% 48%;
     --success-foreground: 0 0% 100%;
-    --warning: 43 96% 56%;
+    --warning: 36 100% 50%;
     --warning-foreground: 222 47% 5%;
-    --destructive: 0 72% 51%;
+    --destructive: 348 90% 50%;
     --destructive-foreground: 0 0% 100%;
     --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 158 100% 44%;
-    --radius: 0.75rem;
+    --ring: 43 90% 55%;
+    --radius: 0.875rem;
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 158 100% 44%;
-    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-primary: 43 90% 55%;
+    --sidebar-primary-foreground: 220 30% 6%;
     --sidebar-accent: 220 14% 96%;
     --sidebar-accent-foreground: 222 47% 20%;
     --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 158 100% 44%;
+    --sidebar-ring: 43 90% 55%;
   }
 
   .dark {
-    --background: 220 26% 6%;
-    --foreground: 210 40% 98%;
-    --card: 220 25% 9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 220 25% 9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 158 100% 44%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 220 20% 13%;
-    --secondary-foreground: 210 30% 85%;
-    --muted: 220 18% 16%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 158 100% 44%;
-    --accent-foreground: 0 0% 0%;
-    --success: 158 64% 52%;
-    --success-foreground: 0 0% 0%;
-    --warning: 43 96% 56%;
-    --warning-foreground: 220 26% 6%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 220 16% 14%;
-    --input: 220 20% 13%;
-    --ring: 158 100% 44%;
-    --sidebar-background: 220 26% 6%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 158 100% 44%;
-    --sidebar-primary-foreground: 0 0% 0%;
-    --sidebar-accent: 220 20% 13%;
-    --sidebar-accent-foreground: 210 30% 85%;
-    --sidebar-border: 220 16% 14%;
-    --sidebar-ring: 158 100% 44%;
+    --background: 216 40% 4%;
+    --foreground: 220 20% 96%;
+    --card: 216 35% 6%;
+    --card-foreground: 220 20% 96%;
+    --popover: 216 35% 6%;
+    --popover-foreground: 220 20% 96%;
+    --primary: 43 90% 55%;
+    --primary-foreground: 216 40% 4%;
+    --secondary: 216 25% 10%;
+    --secondary-foreground: 215 20% 75%;
+    --muted: 216 20% 13%;
+    --muted-foreground: 215 15% 42%;
+    --accent: 43 90% 55%;
+    --accent-foreground: 216 40% 4%;
+    --success: 152 60% 48%;
+    --success-foreground: 216 40% 4%;
+    --warning: 36 100% 50%;
+    --warning-foreground: 216 40% 4%;
+    --destructive: 348 90% 50%;
+    --destructive-foreground: 220 20% 96%;
+    --border: 216 20% 11%;
+    --input: 216 25% 10%;
+    --ring: 43 90% 55%;
+    --sidebar-background: 216 40% 4%;
+    --sidebar-foreground: 220 20% 96%;
+    --sidebar-primary: 43 90% 55%;
+    --sidebar-primary-foreground: 216 40% 4%;
+    --sidebar-accent: 216 25% 10%;
+    --sidebar-accent-foreground: 215 20% 75%;
+    --sidebar-border: 216 20% 11%;
+    --sidebar-ring: 43 90% 55%;
   }
 
   .midnight {
-    --background: 230 20% 4%;
-    --foreground: 0 0% 98%;
-    --card: 230 18% 7%;
-    --card-foreground: 0 0% 98%;
-    --popover: 230 18% 7%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 158 100% 44%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 230 14% 11%;
-    --secondary-foreground: 0 0% 90%;
-    --muted: 230 12% 14%;
-    --muted-foreground: 0 0% 45%;
-    --accent: 158 100% 44%;
-    --accent-foreground: 0 0% 0%;
-    --success: 158 64% 52%;
-    --success-foreground: 0 0% 0%;
-    --warning: 43 96% 56%;
-    --warning-foreground: 0 0% 0%;
-    --destructive: 0 72% 51%;
+    --background: 225 30% 3%;
+    --foreground: 0 0% 97%;
+    --card: 225 25% 5%;
+    --card-foreground: 0 0% 97%;
+    --popover: 225 25% 5%;
+    --popover-foreground: 0 0% 97%;
+    --primary: 43 90% 55%;
+    --primary-foreground: 225 30% 3%;
+    --secondary: 225 18% 9%;
+    --secondary-foreground: 0 0% 85%;
+    --muted: 225 15% 12%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 43 90% 55%;
+    --accent-foreground: 225 30% 3%;
+    --success: 152 60% 48%;
+    --success-foreground: 225 30% 3%;
+    --warning: 36 100% 50%;
+    --warning-foreground: 225 30% 3%;
+    --destructive: 348 90% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 230 10% 12%;
-    --input: 230 14% 11%;
-    --ring: 158 100% 44%;
-    --sidebar-background: 230 20% 4%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 158 100% 44%;
-    --sidebar-primary-foreground: 0 0% 0%;
-    --sidebar-accent: 230 14% 11%;
-    --sidebar-accent-foreground: 0 0% 90%;
-    --sidebar-border: 230 10% 12%;
-    --sidebar-ring: 158 100% 44%;
+    --border: 225 12% 10%;
+    --input: 225 18% 9%;
+    --ring: 43 90% 55%;
+    --sidebar-background: 225 30% 3%;
+    --sidebar-foreground: 0 0% 97%;
+    --sidebar-primary: 43 90% 55%;
+    --sidebar-primary-foreground: 225 30% 3%;
+    --sidebar-accent: 225 18% 9%;
+    --sidebar-accent-foreground: 0 0% 85%;
+    --sidebar-border: 225 12% 10%;
+    --sidebar-ring: 43 90% 55%;
   }
 }
 
@@ -116,7 +116,7 @@
   }
   
   html {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -124,49 +124,62 @@
   
   body {
     @apply bg-background text-foreground;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 400;
-    letter-spacing: -0.011em;
-    line-height: 1.5;
+    letter-spacing: -0.01em;
+    line-height: 1.45;
   }
 }
 
 @layer utilities {
+  /* ========== DISPLAY FONT ========== */
+  .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+  
+  .font-body {
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+
   /* ========== GRADIENTS ========== */
   .gradient-card {
-    background: linear-gradient(145deg, hsl(220 25% 12%), hsl(220 25% 8%));
-    border: 1px solid hsl(220 16% 18%);
+    background: linear-gradient(145deg, hsl(216 35% 8%), hsl(216 35% 5%));
+    border: 1px solid hsl(216 20% 13%);
   }
   
   .dark .gradient-card,
   .midnight .gradient-card {
-    background: linear-gradient(145deg, hsl(220 25% 12%), hsl(220 25% 8%));
-    border: 1px solid hsl(220 16% 18%);
+    background: linear-gradient(145deg, hsl(216 35% 8%), hsl(216 35% 5%));
+    border: 1px solid hsl(216 20% 13%);
   }
   
   .gradient-portfolio {
-    background: linear-gradient(160deg, hsl(220 30% 14%) 0%, hsl(225 25% 10%) 50%, hsl(220 20% 8%) 100%);
-    border: 1px solid hsl(220 20% 18% / 0.6);
+    background: linear-gradient(135deg, hsl(216 35% 8%) 0%, hsl(220 30% 6%) 100%);
+    border: 1px solid hsl(43 90% 55% / 0.14);
   }
   
   .gradient-green {
-    background: linear-gradient(135deg, hsl(158 80% 35%), hsl(158 60% 25%));
+    background: linear-gradient(135deg, hsl(152 50% 30%), hsl(152 45% 22%));
   }
   
   .gradient-blue {
-    background: linear-gradient(135deg, hsl(210 80% 45%), hsl(220 70% 35%));
+    background: linear-gradient(135deg, hsl(210 70% 45%), hsl(220 60% 35%));
   }
   
   .gradient-purple {
-    background: linear-gradient(135deg, hsl(270 60% 50%), hsl(280 50% 35%));
+    background: linear-gradient(135deg, hsl(270 50% 45%), hsl(280 45% 32%));
   }
   
   .gradient-orange {
-    background: linear-gradient(135deg, hsl(30 90% 50%), hsl(20 80% 40%));
+    background: linear-gradient(135deg, hsl(30 80% 50%), hsl(20 70% 40%));
   }
   
   .gradient-pink {
-    background: linear-gradient(135deg, hsl(340 70% 50%), hsl(320 60% 40%));
+    background: linear-gradient(135deg, hsl(340 60% 50%), hsl(320 50% 38%));
+  }
+  
+  .gradient-gold {
+    background: linear-gradient(135deg, hsl(43 90% 55%), hsl(36 85% 45%));
   }
 
   /* ========== CARDS ========== */
@@ -179,8 +192,7 @@
   }
   
   .card-interactive:hover {
-    border-color: hsl(var(--primary) / 0.3);
-    transform: translateY(-1px);
+    border-color: hsl(var(--primary) / 0.25);
   }
 
   /* ========== GLASS ========== */
@@ -191,7 +203,7 @@
 
   /* ========== GRADIENT TEXT ========== */
   .gradient-text {
-    background: linear-gradient(135deg, hsl(158 100% 44%), hsl(187 100% 50%));
+    background: linear-gradient(135deg, hsl(43 90% 55%), hsl(36 85% 45%));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -204,7 +216,16 @@
   
   .tabular-nums {
     font-variant-numeric: tabular-nums;
-    font-family: 'JetBrains Mono', 'Inter', ui-monospace, monospace;
+    font-family: 'Space Grotesk', 'Outfit', system-ui, sans-serif;
+  }
+  
+  /* ========== SECTION LABEL ========== */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
   }
   
   /* ========== SAFE AREAS ========== */
@@ -231,8 +252,8 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, transparent 0%, hsl(var(--background) / 0.4) 50%, transparent 100%);
-    animation: shimmer 1.8s ease-in-out infinite;
+    background: linear-gradient(90deg, transparent 0%, hsl(var(--background) / 0.3) 50%, transparent 100%);
+    animation: shimmer 1.5s ease-in-out infinite;
     transform: translateX(-100%);
   }
   
@@ -261,11 +282,56 @@
 
   .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
   @keyframes pulse-glow { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+  
+  /* ========== GOLD GLOW ========== */
+  .glow-gold {
+    box-shadow: 0 0 20px hsl(43 90% 55% / 0.15), 0 0 60px hsl(43 90% 55% / 0.05);
+  }
+  
+  .glow-green {
+    box-shadow: 0 0 20px hsl(152 60% 48% / 0.15), 0 0 60px hsl(152 60% 48% / 0.05);
+  }
+}
+
+/* ========== ATMOSPHERIC BACKGROUND ========== */
+.bg-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-atmosphere::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, hsl(43 90% 55% / 0.06) 0%, transparent 70%);
+  animation: orb-pulse 8s ease-in-out infinite;
+}
+
+.bg-atmosphere::after {
+  content: '';
+  position: absolute;
+  bottom: 80px;
+  left: -100px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, hsl(210 70% 50% / 0.04) 0%, transparent 70%);
+  animation: orb-pulse 10s ease-in-out infinite reverse;
+}
+
+@keyframes orb-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 1; }
 }
 
 /* Focus states */
 :focus-visible {
-  @apply outline-none ring-1 ring-primary/40 ring-offset-1 ring-offset-background;
+  @apply outline-none ring-1 ring-primary/30 ring-offset-1 ring-offset-background;
 }
 
 /* Ticker */
@@ -286,3 +352,18 @@
 }
 
 ::selection { background: hsl(var(--primary) / 0.2); color: hsl(var(--foreground)); }
+
+/* Card entrance stagger animation */
+.card-stagger-enter {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: card-enter 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.card-stagger-enter:nth-child(1) { animation-delay: 0.05s; }
+.card-stagger-enter:nth-child(2) { animation-delay: 0.10s; }
+.card-stagger-enter:nth-child(3) { animation-delay: 0.15s; }
+.card-stagger-enter:nth-child(4) { animation-delay: 0.20s; }
+
+@keyframes card-enter {
+  to { opacity: 1; transform: translateY(0); }
+}
