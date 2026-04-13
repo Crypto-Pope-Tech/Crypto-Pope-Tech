@@ -257,10 +257,10 @@ export function DepositPage({ onToast }: DepositPageProps) {
                       setCustomAmount('');
                     }}
                     className={cn(
-                      "py-3 px-4 rounded-xl border-2 font-medium transition-all",
+                      "py-3 px-4 rounded-full border font-medium transition-all text-sm",
                       amount === amt && !customAmount
-                        ? "border-accent bg-accent/10 text-accent"
-                        : "border-border bg-card hover:border-accent/50"
+                        ? "border-primary/40 bg-primary/10 text-primary"
+                        : "border-border/60 bg-card hover:border-primary/25"
                     )}
                   >
                     ${amt}
@@ -318,10 +318,10 @@ export function DepositPage({ onToast }: DepositPageProps) {
                       key={crypto.id}
                       onClick={() => setSelectedCrypto(crypto.id)}
                       className={cn(
-                        "w-full p-4 rounded-xl border-2 flex items-center gap-4 transition-all",
+                        "w-full p-4 rounded-xl border flex items-center gap-4 transition-all",
                         selectedCrypto === crypto.id
-                          ? "border-accent bg-accent/10"
-                          : "border-border bg-card hover:border-accent/50"
+                          ? "border-primary/40 bg-primary/8"
+                          : "border-border/60 bg-card hover:border-primary/25"
                       )}
                     >
                       <div className={cn("w-10 h-10 rounded-full bg-secondary flex items-center justify-center", crypto.color)}>

@@ -250,7 +250,7 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
               <label className="text-sm font-medium text-muted-foreground">From</label>
               <button
                 onClick={() => setShowTokenPicker(true)}
-                className="w-full flex items-center justify-between p-4 rounded-xl bg-card border border-border/50"
+                className="w-full flex items-center justify-between p-4 rounded-xl bg-card border border-border/60 hover:border-primary/20 transition-colors"
               >
                 {selectedToken && (
                   <div className="flex items-center gap-3">

@@ -171,7 +171,7 @@ export function EarnPage({ onToast }: EarnPageProps) {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent/20 via-accent/10 to-background border border-accent/20 p-6"
+          className="relative overflow-hidden rounded-2xl gradient-portfolio p-6 glow-gold"
         >
           <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-3xl" />
           
