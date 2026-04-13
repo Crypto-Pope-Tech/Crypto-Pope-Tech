@@ -162,16 +162,15 @@ export function EarnPage({ onToast }: EarnPageProps) {
   }, 0);
 
   return (
-    <PullToRefresh onRefresh={handleRefresh} className="min-h-screen bg-background relative">
-      <div className="bg-atmosphere" />
+    <PullToRefresh onRefresh={handleRefresh} className="min-h-screen bg-background">
       <TopBar title="Earn" showBack />
       
-      <div className="px-5 py-4 space-y-6 max-w-lg mx-auto pb-28 relative z-10">
+      <div className="px-4 py-4 space-y-6 max-w-lg mx-auto pb-28">
         {/* Hero Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-2xl gradient-portfolio p-6 glow-gold"
+          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent/20 via-accent/10 to-background border border-accent/20 p-6"
         >
           <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-3xl" />
           

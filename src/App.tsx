@@ -8,10 +8,8 @@ import {
   Route,
   Navigate,
   useNavigate,
-  useLocation,
 } from "react-router-dom";
 import { useCallback, useState, lazy, Suspense } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
@@ -54,13 +52,7 @@ const LS_ONBOARDED = "cryptopope_onboarded";
 function PageLoader() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center">
-      <div className="flex flex-col items-center gap-3">
-        <svg className="w-6 h-6 animate-spin text-primary" viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" strokeDasharray="60" strokeLinecap="round">
-            <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite"/>
-          </circle>
-        </svg>
-      </div>
+      <div className="w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin" />
     </div>
   );
 }
@@ -179,68 +171,6 @@ function ForgotPasswordRoute() {
   );
 }
 
-function AnimatedRoutes({ showToast }: { showToast: (m: string, t?: ToastType) => void }) {
-  const location = useLocation();
-  return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={location.pathname}
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -6 }}
-        transition={{ duration: 0.2, ease: "easeInOut" }}
-        className="min-h-screen"
-      >
-        <Suspense fallback={<PageLoader />}>
-          <Routes location={location}>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/welcome" element={<LandingPage />} />
-            <Route path="/terms" element={<TermsPage />} />
-            <Route path="/privacy" element={<PrivacyPage />} />
-            <Route path="/onboarding" element={<OnboardingRoute />} />
-            <Route path="/auth" element={<RedirectIfAuthenticated><Suspense fallback={<PageLoader />}><AuthPage /></Suspense></RedirectIfAuthenticated>} />
-            <Route path="/auth/login" element={<LoginRoute onToast={showToast} />} />
-            <Route path="/auth/signup" element={<SignupRoute onToast={showToast} />} />
-            <Route path="/auth/forgot-password" element={<ForgotPasswordRoute />} />
-            <Route path="/app" element={<AppIndexRoute showToast={showToast} />} />
-            <Route path="/app/admin" element={<RequireAuth><AdminDashboard /></RequireAuth>} />
-            <Route path="/app/account" element={<RequireAuth><AccountManagementPage /></RequireAuth>} />
-            <Route path="/app/assistant" element={<RequireAuth><AIAssistantPage /></RequireAuth>} />
-            <Route path="/app/withdraw" element={<RequireAuth><WithdrawPage onToast={showToast} /></RequireAuth>} />
-            <Route path="/app/deposit" element={<RequireAuth><DepositPage onToast={showToast} /></RequireAuth>} />
-            <Route path="/app/transactions" element={<RequireAuth><TransactionHistoryPage /></RequireAuth>} />
-            <Route path="/app/earn" element={<RequireAuth><EarnPage onToast={showToast} /></RequireAuth>} />
-            <Route path="/app/copy-trading" element={<RequireAuth><CopyTradingPage onToast={showToast} /></RequireAuth>} />
-            <Route path="/app/transfer" element={<RequireAuth><TransferPage onToast={showToast} /></RequireAuth>} />
-            <Route path="/app/support" element={<RequireAuth><SupportPage /></RequireAuth>} />
-            <Route path="/app/notifications" element={<RequireAuth><NotificationsPage /></RequireAuth>} />
-            <Route path="/app/settings" element={<RequireAuth><SettingsPage /></RequireAuth>} />
-            <Route path="/app/price-alerts" element={<RequireAuth><PriceAlertsPage /></RequireAuth>} />
-            <Route path="/app/trading-bot" element={<RequireAuth><TradingBotPage onToast={showToast} /></RequireAuth>} />
-            <Route path="/app/referrals" element={<RequireAuth><ReferralPage /></RequireAuth>} />
-            <Route path="/app/swap" element={<RequireAuth><SwapPage onToast={showToast} /></RequireAuth>} />
-            <Route path="/admin" element={<Navigate to="/app/admin" replace />} />
-            <Route path="/assistant" element={<Navigate to="/app/assistant" replace />} />
-            <Route path="/withdraw" element={<Navigate to="/app/withdraw" replace />} />
-            <Route path="/deposit" element={<Navigate to="/app/deposit" replace />} />
-            <Route path="/transactions" element={<Navigate to="/app/transactions" replace />} />
-            <Route path="/earn" element={<Navigate to="/app/earn" replace />} />
-            <Route path="/copy-trading" element={<Navigate to="/app/copy-trading" replace />} />
-            <Route path="/transfer" element={<Navigate to="/app/transfer" replace />} />
-            <Route path="/support" element={<Navigate to="/app/support" replace />} />
-            <Route path="/notifications" element={<Navigate to="/app/notifications" replace />} />
-            <Route path="/settings" element={<Navigate to="/app/settings" replace />} />
-            <Route path="/price-alerts" element={<Navigate to="/app/price-alerts" replace />} />
-            <Route path="/trading-bot" element={<Navigate to="/app/trading-bot" replace />} />
-            <Route path="/account" element={<Navigate to="/app/account" replace />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
-      </motion.div>
-    </AnimatePresence>
-  );
-}
-
 const App = () => {
   usePriceRefresh(300000);
 
@@ -265,7 +195,61 @@ const App = () => {
             <Sonner />
 
             <BrowserRouter>
-              <AnimatedRoutes showToast={showToast} />
+              <Suspense fallback={<PageLoader />}>
+                <Routes>
+                  {/* === PUBLIC: Landing page (completely isolated) === */}
+                  <Route path="/" element={<LandingPage />} />
+                  <Route path="/welcome" element={<LandingPage />} />
+
+                  {/* === PUBLIC: Legal pages === */}
+                  <Route path="/terms" element={<TermsPage />} />
+                  <Route path="/privacy" element={<PrivacyPage />} />
+
+                  {/* === AUTH: Only accessible via direct link === */}
+                  <Route path="/onboarding" element={<OnboardingRoute />} />
+                  <Route path="/auth" element={<RedirectIfAuthenticated><Suspense fallback={<PageLoader />}><AuthPage /></Suspense></RedirectIfAuthenticated>} />
+                  <Route path="/auth/login" element={<LoginRoute onToast={showToast} />} />
+                  <Route path="/auth/signup" element={<SignupRoute onToast={showToast} />} />
+                  <Route path="/auth/forgot-password" element={<ForgotPasswordRoute />} />
+
+                  {/* === APP: All behind /app, requires auth === */}
+                  <Route path="/app" element={<AppIndexRoute showToast={showToast} />} />
+                  <Route path="/app/admin" element={<RequireAuth><AdminDashboard /></RequireAuth>} />
+                  <Route path="/app/account" element={<RequireAuth><AccountManagementPage /></RequireAuth>} />
+                  <Route path="/app/assistant" element={<RequireAuth><AIAssistantPage /></RequireAuth>} />
+                  <Route path="/app/withdraw" element={<RequireAuth><WithdrawPage onToast={showToast} /></RequireAuth>} />
+                  <Route path="/app/deposit" element={<RequireAuth><DepositPage onToast={showToast} /></RequireAuth>} />
+                  <Route path="/app/transactions" element={<RequireAuth><TransactionHistoryPage /></RequireAuth>} />
+                  <Route path="/app/earn" element={<RequireAuth><EarnPage onToast={showToast} /></RequireAuth>} />
+                  <Route path="/app/copy-trading" element={<RequireAuth><CopyTradingPage onToast={showToast} /></RequireAuth>} />
+                  <Route path="/app/transfer" element={<RequireAuth><TransferPage onToast={showToast} /></RequireAuth>} />
+                  <Route path="/app/support" element={<RequireAuth><SupportPage /></RequireAuth>} />
+                  <Route path="/app/notifications" element={<RequireAuth><NotificationsPage /></RequireAuth>} />
+                  <Route path="/app/settings" element={<RequireAuth><SettingsPage /></RequireAuth>} />
+                  <Route path="/app/price-alerts" element={<RequireAuth><PriceAlertsPage /></RequireAuth>} />
+                  <Route path="/app/trading-bot" element={<RequireAuth><TradingBotPage onToast={showToast} /></RequireAuth>} />
+                  <Route path="/app/referrals" element={<RequireAuth><ReferralPage /></RequireAuth>} />
+                  <Route path="/app/swap" element={<RequireAuth><SwapPage onToast={showToast} /></RequireAuth>} />
+
+                  {/* Legacy redirects */}
+                  <Route path="/admin" element={<Navigate to="/app/admin" replace />} />
+                  <Route path="/assistant" element={<Navigate to="/app/assistant" replace />} />
+                  <Route path="/withdraw" element={<Navigate to="/app/withdraw" replace />} />
+                  <Route path="/deposit" element={<Navigate to="/app/deposit" replace />} />
+                  <Route path="/transactions" element={<Navigate to="/app/transactions" replace />} />
+                  <Route path="/earn" element={<Navigate to="/app/earn" replace />} />
+                  <Route path="/copy-trading" element={<Navigate to="/app/copy-trading" replace />} />
+                  <Route path="/transfer" element={<Navigate to="/app/transfer" replace />} />
+                  <Route path="/support" element={<Navigate to="/app/support" replace />} />
+                  <Route path="/notifications" element={<Navigate to="/app/notifications" replace />} />
+                  <Route path="/settings" element={<Navigate to="/app/settings" replace />} />
+                  <Route path="/price-alerts" element={<Navigate to="/app/price-alerts" replace />} />
+                  <Route path="/trading-bot" element={<Navigate to="/app/trading-bot" replace />} />
+                  <Route path="/account" element={<Navigate to="/app/account" replace />} />
+
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
             </BrowserRouter>
 
             <BugReportButton />

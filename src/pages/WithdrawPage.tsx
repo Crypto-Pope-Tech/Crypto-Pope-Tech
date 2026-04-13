@@ -225,11 +225,10 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
   }
   
   return (
-    <div className="min-h-screen bg-background pb-20 relative">
-      <div className="bg-atmosphere" />
+    <div className="min-h-screen bg-background pb-20">
       <TopBar title="Withdraw" showBack />
       
-      <div className="px-5 py-4 space-y-5 max-w-lg mx-auto relative z-10">
+      <div className="px-4 py-4 space-y-5 max-w-lg mx-auto">
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
             <Loader2 className="w-8 h-8 animate-spin text-accent" />
@@ -250,7 +249,7 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
               <label className="text-sm font-medium text-muted-foreground">From</label>
               <button
                 onClick={() => setShowTokenPicker(true)}
-                className="w-full flex items-center justify-between p-4 rounded-xl bg-card border border-border/60 hover:border-primary/20 transition-colors"
+                className="w-full flex items-center justify-between p-4 rounded-xl bg-card border border-border/50"
               >
                 {selectedToken && (
                   <div className="flex items-center gap-3">

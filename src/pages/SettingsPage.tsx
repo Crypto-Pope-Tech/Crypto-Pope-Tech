@@ -365,11 +365,10 @@ export default function SettingsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background pb-24 relative">
-      <div className="bg-atmosphere" />
+    <div className="min-h-screen bg-background pb-24">
       <TopBar title="Settings" showBack />
       
-      <div className="p-5 space-y-4 max-w-lg mx-auto relative z-10">
+      <div className="p-4 space-y-6">
         {/* Account Management */}
         <Card>
           <CardHeader className="pb-3">
@@ -425,15 +424,15 @@ export default function SettingsPage() {
                   {section.title}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-0">
+              <CardContent className="space-y-1">
                 {section.items.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between py-3 border-b last:border-0 border-border/30"
+                    className="flex items-center justify-between py-3 border-b last:border-0 border-border/50"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-lg bg-muted/50 flex items-center justify-center">
-                        <item.icon className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
+                      <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
+                        <item.icon className="w-5 h-5 text-muted-foreground" />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">

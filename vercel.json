@@ -28,7 +28,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: https://assets.coingecko.com; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.coingecko.com https://pro-api.coingecko.com https://api.nowpayments.io https://api.binance.com; frame-ancestors 'none';"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.coingecko.com; frame-ancestors 'none';"
         }
       ]
     }

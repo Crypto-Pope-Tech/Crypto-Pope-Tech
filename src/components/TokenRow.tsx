@@ -2,7 +2,6 @@ import { motion } from 'framer-motion';
 import { ChevronRight, Clock } from 'lucide-react';
 import { TokenIcon } from '@/components/ui/TokenIcon';
 import { VaultBadge } from '@/components/VaultBadge';
-import { Sparkline } from '@/components/Sparkline';
 import { cn } from '@/lib/utils';
 import type { Token } from '@/lib/supabaseApi';
 
@@ -21,18 +20,26 @@ export function TokenRow({ token, balance = 0, daysHeld = 0, onClick, showDaysHe
   
   return (
     <motion.button
-      whileTap={{ scale: 0.98 }}
+      whileHover={{ scale: 1.01, y: -2 }}
+      whileTap={{ scale: 0.99 }}
       onClick={onClick}
       className={cn(
-        "w-full flex items-center gap-3 py-3.5 px-1 transition-all duration-200 border-b border-border/40 last:border-0",
+        "w-full flex items-center gap-4 p-4 rounded-2xl transition-all duration-300",
+        "bg-card border border-border/50 shadow-card hover:shadow-elevated hover:border-accent/20",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
         className
       )}
+      aria-label={`${token.name}: ${balance.toLocaleString()} ${token.symbol}, valued at $${usdValue.toLocaleString()}`}
     >
-      <TokenIcon symbol={token.symbol} icon={token.icon} color={token.color} />
+      <TokenIcon 
+        symbol={token.symbol}
+        icon={token.icon}
+        color={token.color}
+      />
       
       <div className="flex-1 text-left min-w-0">
         <div className="flex items-center gap-2">
-          <span className="font-medium text-sm">{token.name}</span>
+          <span className="font-semibold text-foreground">{token.symbol}</span>
           {showDaysHeld && daysHeld > 0 && (
             <VaultBadge variant="accent" size="sm" className="flex items-center gap-0.5">
               <Clock className="w-2.5 h-2.5" />
@@ -40,28 +47,32 @@ export function TokenRow({ token, balance = 0, daysHeld = 0, onClick, showDaysHe
             </VaultBadge>
           )}
         </div>
-        <span className="text-xs text-muted-foreground font-mono">{token.symbol} · {balance.toLocaleString(undefined, { maximumFractionDigits: 4 })}</span>
-      </div>
-
-      <div className="w-14 h-7 mr-1">
-        <Sparkline data={token.sparkline} width={56} height={28} color={isPositive ? 'hsl(152,60%,48%)' : 'hsl(348,90%,50%)'} />
+        <span className="text-sm text-muted-foreground truncate block">{token.name}</span>
       </div>
       
       <div className="text-right flex-shrink-0">
-        <div className="font-display font-semibold text-sm tabular-nums">
+        <div className="font-semibold tabular-nums text-foreground">
           ${usdValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
         </div>
-        <div className={cn(
-          "text-xs font-medium tabular-nums",
-          isPositive ? "text-success" : "text-destructive"
-        )}>
-          {isPositive ? '+' : ''}{token.change24h.toFixed(1)}%
+        <div className="flex items-center justify-end gap-1.5 text-sm">
+          <span className="text-muted-foreground tabular-nums">
+            {balance.toLocaleString(undefined, { maximumFractionDigits: 4 })}
+          </span>
+          <span className={cn(
+            "text-xs font-medium px-1.5 py-0.5 rounded-md",
+            isPositive ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"
+          )}>
+            {isPositive ? '+' : ''}{token.change24h.toFixed(1)}%
+          </span>
         </div>
       </div>
+      
+      <ChevronRight className="w-4 h-4 text-muted-foreground flex-shrink-0" />
     </motion.button>
   );
 }
 
+// Simple variant for market list (without position)
 export function MarketTokenRow({ token, onClick, className }: { 
   token: Token; 
   onClick?: () => void;
@@ -71,35 +82,41 @@ export function MarketTokenRow({ token, onClick, className }: {
   
   return (
     <motion.button
-      whileTap={{ scale: 0.98 }}
+      whileHover={{ scale: 1.01, y: -2 }}
+      whileTap={{ scale: 0.99 }}
       onClick={onClick}
       className={cn(
-        "w-full flex items-center gap-3 py-3.5 px-1 transition-all duration-200 border-b border-border/40 last:border-0",
+        "w-full flex items-center gap-4 p-4 rounded-2xl transition-all duration-300",
+        "bg-card border border-border/50 shadow-card hover:shadow-elevated hover:border-accent/20",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
         className
       )}
+      aria-label={`${token.name}: $${token.price.toLocaleString()}, ${isPositive ? 'up' : 'down'} ${Math.abs(token.change24h)}%`}
     >
-      <TokenIcon symbol={token.symbol} icon={token.icon} color={token.color} />
+      <TokenIcon 
+        symbol={token.symbol}
+        icon={token.icon}
+        color={token.color}
+      />
       
       <div className="flex-1 text-left">
-        <span className="font-medium text-sm">{token.name}</span>
-        <div className="text-xs text-muted-foreground font-mono">{token.symbol}</div>
-      </div>
-
-      <div className="w-16 h-7 mr-1">
-        <Sparkline data={token.sparkline} width={64} height={28} color={isPositive ? 'hsl(152,60%,48%)' : 'hsl(348,90%,50%)'} />
+        <span className="font-semibold text-foreground">{token.symbol}</span>
+        <div className="text-sm text-muted-foreground">{token.name}</div>
       </div>
       
       <div className="text-right">
-        <div className="font-display font-medium text-sm tabular-nums">
+        <div className="font-semibold tabular-nums text-foreground">
           ${token.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
         </div>
         <div className={cn(
-          "text-xs font-medium tabular-nums",
-          isPositive ? "text-success" : "text-destructive"
+          "text-sm font-medium tabular-nums inline-flex items-center px-2 py-0.5 rounded-lg",
+          isPositive ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"
         )}>
           {isPositive ? '+' : ''}{token.change24h.toFixed(2)}%
         </div>
       </div>
+      
+      <ChevronRight className="w-4 h-4 text-muted-foreground" />
     </motion.button>
   );
 }
