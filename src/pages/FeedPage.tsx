@@ -1,25 +1,17 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, MessageCircle, Send, Image as ImageIcon, X, Loader2, Bot, HelpCircle } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Heart, MessageCircle, Send, Image as ImageIcon, X, Loader2, Plus } from 'lucide-react';
 import { TopBar } from '@/components/ui/TopBar';
 import { UserAvatar } from '@/components/UserAvatar';
-import { VaultBadge } from '@/components/VaultBadge';
+import { EmptyState } from '@/components/EmptyState';
 import { PostSkeleton } from '@/components/VaultSkeleton';
 import { Button } from '@/components/ui/button';
 import { PullToRefresh } from '@/components/PullToRefresh';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { 
-  fetchPosts, 
-  fetchTrendingTraders,
-  togglePostLike,
-  toggleFollow,
-  createPost,
-  isFollowing,
-  hasUserLikedPost,
-  type Post,
-  type Profile,
+  fetchPosts, fetchTrendingTraders, togglePostLike, toggleFollow, createPost,
+  isFollowing, hasUserLikedPost, type Post, type Profile,
 } from '@/lib/supabaseApi';
 import { cn } from '@/lib/utils';
 
@@ -38,219 +30,90 @@ export function FeedPage({ onToast }: FeedPageProps) {
   
   const loadData = useCallback(async () => {
     try {
-      const [postsData, tradersData] = await Promise.all([
-        fetchPosts(),
-        fetchTrendingTraders(),
-      ]);
-      
-      // Check which posts are liked by current user
+      const [postsData, tradersData] = await Promise.all([fetchPosts(), fetchTrendingTraders()]);
       if (user) {
-        const postsWithLikes = await Promise.all(
-          postsData.map(async (post) => ({
-            ...post,
-            isLiked: await hasUserLikedPost(post.id, user.id),
-          }))
-        );
+        const postsWithLikes = await Promise.all(postsData.map(async (post) => ({ ...post, isLiked: await hasUserLikedPost(post.id, user.id) })));
         setPosts(postsWithLikes);
-        
-        // Check which traders are followed
-        const tradersWithFollow = await Promise.all(
-          tradersData.map(async (trader) => ({
-            ...trader,
-            isFollowing: await isFollowing(user.id, trader.user_id),
-          }))
-        );
+        const tradersWithFollow = await Promise.all(tradersData.map(async (trader) => ({ ...trader, isFollowing: await isFollowing(user.id, trader.user_id) })));
         setTraders(tradersWithFollow.filter(t => t.user_id !== user.id));
       } else {
         setPosts(postsData.map(p => ({ ...p, isLiked: false })));
         setTraders(tradersData.map(t => ({ ...t, isFollowing: false })));
       }
-    } catch (error) {
-      console.error('Failed to load data:', error);
-    } finally {
-      setIsLoading(false);
-    }
+    } catch (error) { console.error('Failed to load data:', error); } finally { setIsLoading(false); }
   }, [user]);
 
   useEffect(() => {
     loadData();
-    
-    // Subscribe to real-time post updates
-    const channel = supabase
-      .channel('posts-realtime')
-      .on(
-        'postgres_changes',
-        {
-          event: 'INSERT',
-          schema: 'public',
-          table: 'posts',
-        },
-        async (payload) => {
-          // Fetch the profile for the new post
-          const { data: profile } = await supabase
-            .from('profiles')
-            .select('user_id, display_name, username, avatar_url')
-            .eq('user_id', payload.new.user_id)
-            .single();
-          
-          const newPost: Post & { isLiked: boolean } = {
-            ...payload.new as Post,
-            profile: profile || undefined,
-            isLiked: false,
-          };
-          
-          setPosts(prev => [newPost, ...prev]);
-        }
-      )
-      .subscribe();
-    
-    return () => {
-      supabase.removeChannel(channel);
-    };
+    const channel = supabase.channel('posts-realtime').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'posts' }, async (payload) => {
+      const { data: profile } = await supabase.from('profiles').select('user_id, display_name, username, avatar_url').eq('user_id', payload.new.user_id).single();
+      const newPost: Post & { isLiked: boolean } = { ...payload.new as Post, profile: profile || undefined, isLiked: false };
+      setPosts(prev => [newPost, ...prev]);
+    }).subscribe();
+    return () => { supabase.removeChannel(channel); };
   }, [loadData]);
 
-  const handleRefresh = useCallback(async () => {
-    await loadData();
-    onToast('Feed refreshed!', 'success');
-  }, [loadData, onToast]);
+  const handleRefresh = useCallback(async () => { await loadData(); onToast('Feed refreshed!', 'success'); }, [loadData, onToast]);
   
   const handleLike = useCallback(async (postId: string) => {
-    if (!user) {
-      onToast('Please log in to like posts', 'error');
-      return;
-    }
-    
+    if (!user) { onToast('Please log in to like posts', 'error'); return; }
     try {
       const newLikeState = await togglePostLike(postId, user.id);
-      setPosts(prev => prev.map(p => {
-        if (p.id === postId) {
-          return {
-            ...p,
-            isLiked: newLikeState,
-            likes_count: newLikeState ? p.likes_count + 1 : p.likes_count - 1,
-          };
-        }
-        return p;
-      }));
-    } catch (error) {
-      onToast('Failed to like post', 'error');
-    }
+      setPosts(prev => prev.map(p => p.id === postId ? { ...p, isLiked: newLikeState, likes_count: newLikeState ? p.likes_count + 1 : p.likes_count - 1 } : p));
+    } catch { onToast('Failed to like post', 'error'); }
   }, [user, onToast]);
   
   const handleFollow = useCallback(async (traderId: string) => {
-    if (!user) {
-      onToast('Please log in to follow users', 'error');
-      return;
-    }
-    
+    if (!user) { onToast('Please log in', 'error'); return; }
     try {
-      const newFollowState = await toggleFollow(user.id, traderId);
-      setTraders(prev => prev.map(t => 
-        t.user_id === traderId ? { ...t, isFollowing: newFollowState } : t
-      ));
-      onToast(newFollowState ? 'Following!' : 'Unfollowed', 'success');
-    } catch (error) {
-      onToast('Failed to update follow', 'error');
-    }
+      const newState = await toggleFollow(user.id, traderId);
+      setTraders(prev => prev.map(t => t.user_id === traderId ? { ...t, isFollowing: newState } : t));
+      onToast(newState ? 'Following!' : 'Unfollowed', 'success');
+    } catch { onToast('Failed to update follow', 'error'); }
   }, [user, onToast]);
   
   const handlePost = async () => {
     if (!composerContent.trim() || !user) return;
-    
     setIsPosting(true);
     try {
       const newPost = await createPost(user.id, composerContent);
-      if (newPost) {
-        setPosts(prev => [{ ...newPost, isLiked: false }, ...prev]);
-        setComposerContent('');
-        setShowComposer(false);
-        onToast('Posted!', 'success');
-      }
-    } catch (error) {
-      onToast('Failed to create post', 'error');
-    } finally {
-      setIsPosting(false);
-    }
+      if (newPost) { setPosts(prev => [{ ...newPost, isLiked: false }, ...prev]); setComposerContent(''); setShowComposer(false); onToast('Posted!', 'success'); }
+    } catch { onToast('Failed to create post', 'error'); } finally { setIsPosting(false); }
   };
   
   const formatTimeAgo = (dateString: string) => {
     const diff = Date.now() - new Date(dateString).getTime();
-    const minutes = Math.floor(diff / 60000);
-    const hours = Math.floor(diff / 3600000);
-    const days = Math.floor(diff / 86400000);
-    
-    if (minutes < 1) return 'Just now';
-    if (minutes < 60) return `${minutes}m ago`;
-    if (hours < 24) return `${hours}h ago`;
-    return `${days}d ago`;
+    const m = Math.floor(diff / 60000), h = Math.floor(diff / 3600000), d = Math.floor(diff / 86400000);
+    if (m < 1) return 'Just now';
+    if (m < 60) return `${m}m`;
+    if (h < 24) return `${h}h`;
+    return `${d}d`;
   };
   
   return (
     <PullToRefresh onRefresh={handleRefresh} className="min-h-screen bg-background">
-      <TopBar title="Feed" />
+      <TopBar title="Community" />
       
-      <div className="px-4 py-4 space-y-6 max-w-lg mx-auto pb-28">
-        {/* Quick Links */}
-        <section className="grid grid-cols-2 gap-3">
-          <Link
-            to="/app/assistant"
-            className="card-interactive p-4 flex items-center gap-3"
-          >
-            <div className="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center">
-              <Bot className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <p className="font-semibold text-sm leading-tight">AI Assistant</p>
-              <p className="text-xs text-muted-foreground">Trading help</p>
-            </div>
-          </Link>
-
-          <Link
-            to="/app/support"
-            className="card-interactive p-4 flex items-center gap-3"
-          >
-            <div className="w-10 h-10 rounded-xl bg-warning/10 text-warning flex items-center justify-center">
-              <HelpCircle className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <p className="font-semibold text-sm leading-tight">Support</p>
-              <p className="text-xs text-muted-foreground">FAQs & guides</p>
-            </div>
-          </Link>
-        </section>
-
+      <div className="px-4 py-4 space-y-5 max-w-lg mx-auto pb-28">
         {/* Trending Traders */}
         <section>
-          <h3 className="font-semibold mb-3">Trending Traders</h3>
-          <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-2">
+          <h3 className="font-semibold text-sm uppercase tracking-wider text-muted-foreground mb-3">Trending Traders</h3>
+          <div className="flex gap-2.5 overflow-x-auto scrollbar-hide pb-2 -mx-4 px-4">
             {isLoading ? (
-              Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="flex-shrink-0 w-36 h-40 shimmer rounded-2xl" />
-              ))
+              Array.from({ length: 4 }).map((_, i) => <div key={i} className="flex-shrink-0 w-[100px] h-[130px] shimmer rounded-2xl" />)
             ) : traders.length === 0 ? (
-              <div className="text-center py-4 text-muted-foreground text-sm w-full">
-                No traders to show
-              </div>
+              <div className="text-center py-4 text-muted-foreground text-sm w-full">No traders to show</div>
             ) : (
               traders.map((trader) => (
-                <motion.div
-                  key={trader.id}
-                  whileHover={{ scale: 1.02 }}
-                  className="flex-shrink-0 w-36 bg-card rounded-2xl p-4 shadow-card text-center"
+                <motion.div key={trader.id} whileHover={{ scale: 1.02 }}
+                  className="flex-shrink-0 w-[100px] bg-card rounded-2xl p-3 border border-border/30 text-center"
                 >
-                  <UserAvatar 
-                    initials={trader.display_name?.substring(0, 2).toUpperCase() || trader.username?.substring(0, 2).toUpperCase() || 'U'} 
-                    size="lg" 
-                    className="mx-auto" 
-                  />
-                  <p className="font-medium text-sm mt-2 truncate">{trader.display_name || trader.username || 'User'}</p>
-                  <VaultBadge variant="success" size="sm" className="mt-1">
-                    Active
-                  </VaultBadge>
+                  <UserAvatar initials={trader.display_name?.substring(0, 2).toUpperCase() || 'U'} size="lg" className="mx-auto" />
+                  <p className="font-medium text-xs mt-2 truncate">{trader.display_name || 'User'}</p>
                   <Button
                     variant={trader.isFollowing ? "outline" : "default"}
                     size="sm"
-                    className="w-full mt-2 rounded-xl text-xs h-8"
+                    className={cn("w-full mt-2 rounded-xl text-[10px] h-7", !trader.isFollowing && "bg-accent hover:bg-accent/90")}
                     onClick={() => handleFollow(trader.user_id)}
                   >
                     {trader.isFollowing ? 'Following' : 'Follow'}
@@ -261,81 +124,52 @@ export function FeedPage({ onToast }: FeedPageProps) {
           </div>
         </section>
         
-        {/* Create Post Button */}
-        {user && (
-          <Button
-            onClick={() => setShowComposer(true)}
-            className="w-full h-12 rounded-2xl btn-accent"
-          >
-            Share your thoughts
-          </Button>
-        )}
-        
-        {/* Posts Feed */}
+        {/* Posts */}
         <section>
-          <h3 className="font-semibold mb-3">Latest Posts</h3>
-          <div className="space-y-4">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-semibold text-sm uppercase tracking-wider text-muted-foreground">Latest Posts</h3>
+            {user && (
+              <Button size="sm" className="rounded-xl h-8 text-xs bg-accent hover:bg-accent/90" onClick={() => setShowComposer(true)}>
+                <Plus className="w-3.5 h-3.5 mr-1" />Post
+              </Button>
+            )}
+          </div>
+          
+          <div className="space-y-3">
             {isLoading ? (
-              Array.from({ length: 3 }).map((_, i) => (
-                <PostSkeleton key={i} />
-              ))
+              Array.from({ length: 3 }).map((_, i) => <PostSkeleton key={i} />)
             ) : posts.length === 0 ? (
-              <div className="text-center py-12 text-muted-foreground">
-                <MessageCircle className="w-12 h-12 mx-auto mb-3 opacity-50" />
-                <p>No posts yet. Be the first to share!</p>
-              </div>
+              <EmptyState type="feed" title="No Posts Yet" description="Be the first to share your thoughts with the community" />
             ) : (
               posts.map((post, index) => (
                 <motion.div
                   key={post.id}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                  className="bg-card rounded-2xl p-4 shadow-card"
+                  transition={{ delay: index * 0.04 }}
+                  className="bg-card rounded-2xl p-4 border border-border/30"
                 >
                   <div className="flex items-start gap-3">
-                    <UserAvatar 
-                      initials={post.profile?.display_name?.substring(0, 2).toUpperCase() || 'U'} 
-                    />
+                    <UserAvatar initials={post.profile?.display_name?.substring(0, 2).toUpperCase() || 'U'} />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold truncate">
-                          {post.profile?.display_name || post.profile?.username || 'User'}
-                        </span>
-                        <span 
-                          className="text-xs text-muted-foreground"
-                          title={new Date(post.created_at).toLocaleString()}
-                        >
-                          {formatTimeAgo(post.created_at)}
-                        </span>
+                        <span className="font-semibold text-sm truncate">{post.profile?.display_name || 'User'}</span>
+                        <span className="text-[10px] text-muted-foreground flex-shrink-0">{formatTimeAgo(post.created_at)}</span>
                       </div>
-                      <p className="text-sm mt-2 whitespace-pre-wrap">{post.content}</p>
+                      <p className="text-sm mt-1.5 whitespace-pre-wrap leading-relaxed">{post.content}</p>
                       
-                      {/* Actions */}
-                      <div className="flex items-center gap-4 mt-4">
-                        <button
-                          onClick={() => handleLike(post.id)}
-                          className={cn(
-                            "flex items-center gap-1.5 text-sm transition-colors",
-                            post.isLiked ? "text-destructive" : "text-muted-foreground hover:text-destructive"
-                          )}
-                          aria-label={post.isLiked ? 'Unlike' : 'Like'}
+                      <div className="flex items-center gap-5 mt-3 pt-2.5 border-t border-border/20">
+                        <button onClick={() => handleLike(post.id)}
+                          className={cn("flex items-center gap-1.5 text-xs transition-colors", post.isLiked ? "text-destructive" : "text-muted-foreground hover:text-destructive")}
                         >
-                          <Heart className={cn("w-5 h-5", post.isLiked && "fill-current")} />
+                          <Heart className={cn("w-4 h-4", post.isLiked && "fill-current")} />
                           <span className="tabular-nums">{post.likes_count}</span>
                         </button>
-                        <button
-                          className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                          aria-label="Comment"
-                        >
-                          <MessageCircle className="w-5 h-5" />
-                          <span className="tabular-nums">{post.comments_count}</span>
+                        <button className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                          <MessageCircle className="w-4 h-4" /><span className="tabular-nums">{post.comments_count}</span>
                         </button>
-                        <button
-                          className="text-muted-foreground hover:text-foreground transition-colors ml-auto"
-                          aria-label="Share"
-                        >
-                          <Send className="w-5 h-5" />
+                        <button className="text-muted-foreground hover:text-foreground transition-colors ml-auto">
+                          <Send className="w-4 h-4" />
                         </button>
                       </div>
                     </div>
@@ -347,69 +181,34 @@ export function FeedPage({ onToast }: FeedPageProps) {
         </section>
       </div>
       
-      {/* Post Composer Modal */}
+      {/* Post Composer */}
       <AnimatePresence>
         {showComposer && (
           <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50"
-              onClick={() => !isPosting && setShowComposer(false)}
-            />
-            
-            <motion.div
-              initial={{ opacity: 0, y: 100 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 100 }}
-              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-3xl p-4 pb-safe"
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50" onClick={() => !isPosting && setShowComposer(false)} />
+            <motion.div initial={{ opacity: 0, y: 100 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 100 }}
+              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-3xl p-4 pb-safe border-t border-border/30"
             >
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="font-semibold text-lg">Create Post</h3>
-                <button
-                  onClick={() => !isPosting && setShowComposer(false)}
-                  disabled={isPosting}
-                  className="p-2 rounded-full hover:bg-secondary"
-                >
+              <div className="flex justify-center mb-3"><div className="w-10 h-1 rounded-full bg-border" /></div>
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="font-semibold">Create Post</h3>
+                <button onClick={() => !isPosting && setShowComposer(false)} disabled={isPosting} className="p-2 rounded-full hover:bg-secondary">
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              
               <div className="flex gap-3">
                 <UserAvatar initials={user?.email?.substring(0, 2).toUpperCase() || 'U'} />
-                <textarea
-                  value={composerContent}
-                  onChange={(e) => setComposerContent(e.target.value)}
-                  placeholder="What's on your mind?"
-                  className="flex-1 bg-secondary rounded-xl p-3 min-h-[120px] resize-none focus:outline-none focus:ring-2 focus:ring-accent"
-                  maxLength={500}
-                  disabled={isPosting}
+                <textarea value={composerContent} onChange={(e) => setComposerContent(e.target.value)}
+                  placeholder="What's on your mind?" className="flex-1 bg-secondary/50 rounded-xl p-3 min-h-[100px] resize-none focus:outline-none focus:ring-1 focus:ring-accent text-sm"
+                  maxLength={500} disabled={isPosting}
                 />
               </div>
-              
-              <div className="flex items-center justify-between mt-4">
-                <button
-                  className="p-2 rounded-xl hover:bg-secondary text-muted-foreground"
-                  aria-label="Add image"
-                >
-                  <ImageIcon className="w-5 h-5" />
-                </button>
-                
+              <div className="flex items-center justify-between mt-3">
+                <button className="p-2 rounded-xl hover:bg-secondary text-muted-foreground"><ImageIcon className="w-5 h-5" /></button>
                 <div className="flex items-center gap-3">
-                  <span className="text-xs text-muted-foreground">
-                    {composerContent.length}/500
-                  </span>
-                  <Button
-                    onClick={handlePost}
-                    disabled={!composerContent.trim() || isPosting}
-                    className="rounded-xl"
-                  >
-                    {isPosting ? (
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                    ) : (
-                      'Post'
-                    )}
+                  <span className="text-[10px] text-muted-foreground">{composerContent.length}/500</span>
+                  <Button onClick={handlePost} disabled={!composerContent.trim() || isPosting} className="rounded-xl h-9 px-5 bg-accent hover:bg-accent/90">
+                    {isPosting ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Post'}
                   </Button>
                 </div>
               </div>

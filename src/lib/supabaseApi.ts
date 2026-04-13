@@ -72,6 +72,7 @@ export interface Profile {
   avatar_url: string | null;
   bio: string | null;
   kyc_status: 'none' | 'pending' | 'approved' | 'rejected' | null;
+  referral_code: string | null;
   created_at: string;
 }
 
