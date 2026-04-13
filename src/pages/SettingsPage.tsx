@@ -425,15 +425,15 @@ export default function SettingsPage() {
                   {section.title}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-1">
+              <CardContent className="space-y-0">
                 {section.items.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between py-3 border-b last:border-0 border-border/50"
+                    className="flex items-center justify-between py-3 border-b last:border-0 border-border/30"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
-                        <item.icon className="w-5 h-5 text-muted-foreground" />
+                      <div className="w-9 h-9 rounded-lg bg-muted/50 flex items-center justify-center">
+                        <item.icon className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">

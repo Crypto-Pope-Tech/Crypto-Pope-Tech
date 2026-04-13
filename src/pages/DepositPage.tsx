@@ -188,10 +188,10 @@ export function DepositPage({ onToast }: DepositPageProps) {
                     setMethod('crypto');
                     setStep('amount');
                   }}
-                  className="w-full p-4 rounded-xl border-2 border-border bg-card hover:border-accent/50 flex items-center gap-4 transition-all"
+                  className="w-full p-4 rounded-xl border border-border/60 bg-card hover:border-primary/30 flex items-center gap-4 transition-all"
                 >
-                  <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
-                    <Bitcoin className="w-6 h-6 text-accent" />
+                  <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <Bitcoin className="w-5 h-5 text-primary" strokeWidth={1.5} />
                   </div>
                   <div className="flex-1 text-left">
                     <p className="font-medium">Cryptocurrency</p>
@@ -204,7 +204,7 @@ export function DepositPage({ onToast }: DepositPageProps) {
                     setMethod('card');
                     setStep('amount');
                   }}
-                  className="w-full p-4 rounded-xl border-2 border-border bg-card hover:border-accent/50 flex items-center gap-4 transition-all"
+                  className="w-full p-4 rounded-xl border border-border/60 bg-card hover:border-primary/30 flex items-center gap-4 transition-all"
                 >
                   <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
                     <CreditCard className="w-6 h-6 text-foreground" />
@@ -220,7 +220,7 @@ export function DepositPage({ onToast }: DepositPageProps) {
                     setMethod('bank');
                     setStep('amount');
                   }}
-                  className="w-full p-4 rounded-xl border-2 border-border bg-card hover:border-accent/50 flex items-center gap-4 transition-all"
+                  className="w-full p-4 rounded-xl border border-border/60 bg-card hover:border-primary/30 flex items-center gap-4 transition-all"
                 >
                   <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
                     <Building2 className="w-6 h-6 text-foreground" />
