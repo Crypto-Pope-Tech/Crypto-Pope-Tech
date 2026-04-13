@@ -162,10 +162,11 @@ export function DepositPage({ onToast }: DepositPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-20">
+    <div className="min-h-screen bg-background pb-20 relative">
+      <div className="bg-atmosphere" />
       <TopBar title="Deposit Funds" showBack />
 
-      <div className="px-4 py-4 max-w-lg mx-auto">
+      <div className="px-5 py-4 max-w-lg mx-auto relative z-10">
         <AnimatePresence mode="wait">
           {/* Step 1: Choose Method */}
           {step === 'method' && (
@@ -187,10 +188,10 @@ export function DepositPage({ onToast }: DepositPageProps) {
                     setMethod('crypto');
                     setStep('amount');
                   }}
-                  className="w-full p-4 rounded-xl border-2 border-border bg-card hover:border-accent/50 flex items-center gap-4 transition-all"
+                  className="w-full p-4 rounded-xl border border-border/60 bg-card hover:border-primary/30 flex items-center gap-4 transition-all"
                 >
-                  <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
-                    <Bitcoin className="w-6 h-6 text-accent" />
+                  <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <Bitcoin className="w-5 h-5 text-primary" strokeWidth={1.5} />
                   </div>
                   <div className="flex-1 text-left">
                     <p className="font-medium">Cryptocurrency</p>
@@ -203,7 +204,7 @@ export function DepositPage({ onToast }: DepositPageProps) {
                     setMethod('card');
                     setStep('amount');
                   }}
-                  className="w-full p-4 rounded-xl border-2 border-border bg-card hover:border-accent/50 flex items-center gap-4 transition-all"
+                  className="w-full p-4 rounded-xl border border-border/60 bg-card hover:border-primary/30 flex items-center gap-4 transition-all"
                 >
                   <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
                     <CreditCard className="w-6 h-6 text-foreground" />
@@ -219,7 +220,7 @@ export function DepositPage({ onToast }: DepositPageProps) {
                     setMethod('bank');
                     setStep('amount');
                   }}
-                  className="w-full p-4 rounded-xl border-2 border-border bg-card hover:border-accent/50 flex items-center gap-4 transition-all"
+                  className="w-full p-4 rounded-xl border border-border/60 bg-card hover:border-primary/30 flex items-center gap-4 transition-all"
                 >
                   <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
                     <Building2 className="w-6 h-6 text-foreground" />
@@ -256,10 +257,10 @@ export function DepositPage({ onToast }: DepositPageProps) {
                       setCustomAmount('');
                     }}
                     className={cn(
-                      "py-3 px-4 rounded-xl border-2 font-medium transition-all",
+                      "py-3 px-4 rounded-full border font-medium transition-all text-sm",
                       amount === amt && !customAmount
-                        ? "border-accent bg-accent/10 text-accent"
-                        : "border-border bg-card hover:border-accent/50"
+                        ? "border-primary/40 bg-primary/10 text-primary"
+                        : "border-border/60 bg-card hover:border-primary/25"
                     )}
                   >
                     ${amt}
@@ -317,10 +318,10 @@ export function DepositPage({ onToast }: DepositPageProps) {
                       key={crypto.id}
                       onClick={() => setSelectedCrypto(crypto.id)}
                       className={cn(
-                        "w-full p-4 rounded-xl border-2 flex items-center gap-4 transition-all",
+                        "w-full p-4 rounded-xl border flex items-center gap-4 transition-all",
                         selectedCrypto === crypto.id
-                          ? "border-accent bg-accent/10"
-                          : "border-border bg-card hover:border-accent/50"
+                          ? "border-primary/40 bg-primary/8"
+                          : "border-border/60 bg-card hover:border-primary/25"
                       )}
                     >
                       <div className={cn("w-10 h-10 rounded-full bg-secondary flex items-center justify-center", crypto.color)}>

@@ -341,6 +341,23 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
         {/* Live Ticker */}
         <LiveActivityTicker />
 
+        {/* Market Pulse — unique visual section */}
+        <section>
+          <span className="section-label mb-3 block">Market Pulse</span>
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { label: 'BTC Dom', value: '52.4%', color: 'text-primary', bg: 'bg-primary/8' },
+              { label: 'Fear/Greed', value: '68', color: 'text-success', bg: 'bg-success/8' },
+              { label: '24h Vol', value: '$94B', color: 'text-blue-400', bg: 'bg-blue-400/8' },
+            ].map((stat) => (
+              <div key={stat.label} className={cn("rounded-xl p-3 border border-border/40 text-center", stat.bg)}>
+                <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">{stat.label}</p>
+                <p className={cn("font-display text-lg font-bold tabular-nums mt-0.5", stat.color)}>{stat.value}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* AI Insight Card */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
