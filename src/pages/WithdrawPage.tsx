@@ -225,10 +225,11 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
   }
   
   return (
-    <div className="min-h-screen bg-background pb-20">
+    <div className="min-h-screen bg-background pb-20 relative">
+      <div className="bg-atmosphere" />
       <TopBar title="Withdraw" showBack />
       
-      <div className="px-4 py-4 space-y-5 max-w-lg mx-auto">
+      <div className="px-5 py-4 space-y-5 max-w-lg mx-auto relative z-10">
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
             <Loader2 className="w-8 h-8 animate-spin text-accent" />

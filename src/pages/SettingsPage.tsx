@@ -365,10 +365,11 @@ export default function SettingsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background pb-24 relative">
+      <div className="bg-atmosphere" />
       <TopBar title="Settings" showBack />
       
-      <div className="p-5 space-y-4 max-w-lg mx-auto">
+      <div className="p-5 space-y-4 max-w-lg mx-auto relative z-10">
         {/* Account Management */}
         <Card>
           <CardHeader className="pb-3">

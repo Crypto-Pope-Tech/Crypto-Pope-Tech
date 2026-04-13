@@ -162,10 +162,11 @@ export function DepositPage({ onToast }: DepositPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-20">
+    <div className="min-h-screen bg-background pb-20 relative">
+      <div className="bg-atmosphere" />
       <TopBar title="Deposit Funds" showBack />
 
-      <div className="px-4 py-4 max-w-lg mx-auto">
+      <div className="px-5 py-4 max-w-lg mx-auto relative z-10">
         <AnimatePresence mode="wait">
           {/* Step 1: Choose Method */}
           {step === 'method' && (
