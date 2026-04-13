@@ -45,6 +45,7 @@ const TradingBotPage = lazy(() => import("./pages/TradingBotPage").then(m => ({ 
 const AuthPage = lazy(() => import("./pages/Auth"));
 const ReferralPage = lazy(() => import("./pages/ReferralPage").then(m => ({ default: m.ReferralPage })));
 const SwapPage = lazy(() => import("./pages/SwapPage").then(m => ({ default: m.SwapPage })));
+const KYCPage = lazy(() => import("./pages/KYCPage").then(m => ({ default: m.KYCPage })));
 
 const queryClient = new QueryClient();
 const LS_ONBOARDED = "cryptopope_onboarded";
@@ -230,6 +231,7 @@ const App = () => {
                   <Route path="/app/trading-bot" element={<RequireAuth><TradingBotPage onToast={showToast} /></RequireAuth>} />
                   <Route path="/app/referrals" element={<RequireAuth><ReferralPage /></RequireAuth>} />
                   <Route path="/app/swap" element={<RequireAuth><SwapPage onToast={showToast} /></RequireAuth>} />
+                  <Route path="/app/kyc" element={<RequireAuth><KYCPage /></RequireAuth>} />
 
                   {/* Legacy redirects */}
                   <Route path="/admin" element={<Navigate to="/app/admin" replace />} />
