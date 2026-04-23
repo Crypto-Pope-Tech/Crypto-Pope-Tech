@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { cn } from '@/lib/utils';
 
 interface CryptoIconProps {
@@ -6,79 +7,70 @@ interface CryptoIconProps {
   className?: string;
 }
 
-const cryptoColors: Record<string, { bg: string; fg: string }> = {
-  btc: { bg: '#F7931A', fg: '#FFFFFF' },
-  eth: { bg: '#627EEA', fg: '#FFFFFF' },
-  usdt: { bg: '#26A17B', fg: '#FFFFFF' },
-  usdc: { bg: '#2775CA', fg: '#FFFFFF' },
-  bnb: { bg: '#F3BA2F', fg: '#1E2026' },
-  sol: { bg: '#9945FF', fg: '#FFFFFF' },
-  xrp: { bg: '#23292F', fg: '#FFFFFF' },
-  ada: { bg: '#0033AD', fg: '#FFFFFF' },
-  doge: { bg: '#C2A633', fg: '#FFFFFF' },
-  dot: { bg: '#E6007A', fg: '#FFFFFF' },
-  avax: { bg: '#E84142', fg: '#FFFFFF' },
-  matic: { bg: '#8247E5', fg: '#FFFFFF' },
-  link: { bg: '#2A5ADA', fg: '#FFFFFF' },
-  uni: { bg: '#FF007A', fg: '#FFFFFF' },
-  ltc: { bg: '#BFBBBB', fg: '#345D9D' },
-  atom: { bg: '#2E3148', fg: '#FFFFFF' },
-  near: { bg: '#00C08B', fg: '#FFFFFF' },
-  apt: { bg: '#000000', fg: '#FFFFFF' },
-  arb: { bg: '#28A0F0', fg: '#FFFFFF' },
-  op: { bg: '#FF0420', fg: '#FFFFFF' },
+// Brand-correct hex colors per Simple Icons brand guidelines
+const brandColors: Record<string, string> = {
+  btc: 'F7931A', eth: '627EEA', usdt: '26A17B', usdc: '2775CA',
+  bnb: 'F0B90B', sol: '9945FF', xrp: '23292F', ada: '0033AD',
+  doge: 'C2A633', dot: 'E6007A', avax: 'E84142', matic: '8247E5',
+  link: '2A5ADA', uni: 'FF007A', ltc: '345D9D', atom: '2E3148',
+  near: '00C08B', apt: '000000', arb: '28A0F0', op: 'FF0420',
+  shib: 'FFA409', trx: 'EF0027', etc: '328332', xlm: '7D00FF',
+  fil: '0090FF', algo: '000000', xtz: 'A6E000', vet: '15BDFF',
 };
 
-const cryptoSymbols: Record<string, string> = {
-  btc: '₿',
-  eth: 'Ξ',
-  usdt: '₮',
-  usdc: '$',
-  bnb: 'B',
-  sol: '◎',
-  xrp: '✕',
-  ada: '₳',
-  doge: 'Ð',
-  dot: '●',
-  avax: 'A',
-  matic: 'M',
-  link: '⬡',
-  uni: '🦄',
-  ltc: 'Ł',
-  atom: '⚛',
-  near: 'Ⓝ',
-  apt: 'A',
-  arb: 'A',
-  op: 'O',
+// Simple Icons slug overrides where the symbol differs from the slug
+const slugOverrides: Record<string, string> = {
+  btc: 'bitcoin', eth: 'ethereum', usdt: 'tether', usdc: 'usdc',
+  bnb: 'binance', sol: 'solana', xrp: 'xrp', ada: 'cardano',
+  doge: 'dogecoin', dot: 'polkadot', avax: 'avalanche',
+  matic: 'polygon', link: 'chainlink', uni: 'uniswap', ltc: 'litecoin',
+  atom: 'cosmos', near: 'near', shib: 'shibainu', trx: 'tron',
+  xlm: 'stellar', fil: 'filecoin', algo: 'algorand',
 };
 
-const sizeClasses = {
-  sm: 'w-8 h-8 text-xs',
-  md: 'w-10 h-10 text-sm',
-  lg: 'w-14 h-14 text-lg',
+const sizeMap = {
+  sm: { box: 'w-8 h-8', img: 18 },
+  md: { box: 'w-10 h-10', img: 22 },
+  lg: { box: 'w-14 h-14', img: 30 },
 };
 
 export function CryptoIcon({ symbol, size = 'md', className }: CryptoIconProps) {
   const key = symbol.toLowerCase();
-  const colors = cryptoColors[key] || { bg: 'hsl(var(--accent))', fg: '#FFFFFF' };
-  const displaySymbol = cryptoSymbols[key] || symbol.substring(0, 2).toUpperCase();
+  const slug = slugOverrides[key] || key;
+  const color = brandColors[key] || 'FFFFFF';
+  const dims = sizeMap[size];
+  const [errored, setErrored] = useState(false);
+
+  const url = `https://cdn.simpleicons.org/${slug}/${color}`;
 
   return (
     <div
       className={cn(
-        "rounded-full flex items-center justify-center font-bold shadow-sm select-none flex-shrink-0",
-        sizeClasses[size],
+        'rounded-full flex items-center justify-center bg-elevated-token border-hairline flex-shrink-0',
+        dims.box,
         className
       )}
-      style={{
-        background: `linear-gradient(135deg, ${colors.bg}, ${colors.bg}dd)`,
-        color: colors.fg,
-        boxShadow: `0 2px 8px ${colors.bg}40`,
-      }}
       role="img"
       aria-label={`${symbol} icon`}
     >
-      {displaySymbol}
+      {!errored ? (
+        <img
+          src={url}
+          alt={symbol}
+          width={dims.img}
+          height={dims.img}
+          loading="lazy"
+          onError={() => setErrored(true)}
+          className="object-contain"
+        />
+      ) : (
+        <span
+          className="font-display font-bold text-white text-[10px] tracking-wide"
+          style={{ color: `#${color}` }}
+        >
+          {symbol.slice(0, 3).toUpperCase()}
+        </span>
+      )}
     </div>
   );
 }
