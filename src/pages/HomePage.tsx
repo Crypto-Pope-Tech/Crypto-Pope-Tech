@@ -13,6 +13,7 @@ import { PortfolioSkeleton, PostSkeleton } from '@/components/VaultSkeleton';
 import { PullToRefresh } from '@/components/PullToRefresh';
 import { PriceTicker } from '@/components/PriceTicker';
 import { FearGreedIndex, TrendingTokens, PortfolioPerformance, MarketOverview } from '@/components/widgets';
+import { PriceChart } from '@/components/PriceChart';
 import { useAuth } from '@/hooks/useAuth';
 import { useRealtimePrices } from '@/hooks/useRealtimePrices';
 import { 
@@ -179,6 +180,25 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
         </section>
 
         <LiveActivityTicker />
+
+        {/* ── Featured Chart ── */}
+        {!isLoading && tokens.length > 0 && (
+          <section className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="section-label">Featured Market</h3>
+              <button onClick={() => onNavigate('trade')} className="text-foreground text-xs font-semibold flex items-center gap-1 hover:opacity-70 transition-opacity">
+                View All <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </button>
+            </div>
+            <PriceChart
+              symbol={tokens[0].symbol}
+              name={tokens[0].name}
+              price={tokens[0].price}
+              change24h={tokens[0].change24h}
+              data={tokens[0].sparkline}
+            />
+          </section>
+        )}
 
         {/* ── Market Insights ── */}
         <section className="space-y-3">

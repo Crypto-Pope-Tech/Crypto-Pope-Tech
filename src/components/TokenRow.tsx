@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ChevronRight, Clock } from 'lucide-react';
-import { TokenIcon } from '@/components/ui/TokenIcon';
+import { CryptoIcon } from '@/components/CryptoIcon';
 import { VaultBadge } from '@/components/VaultBadge';
 import { cn } from '@/lib/utils';
 import type { Token } from '@/lib/supabaseApi';
@@ -31,11 +31,7 @@ export function TokenRow({ token, balance = 0, daysHeld = 0, onClick, showDaysHe
       )}
       aria-label={`${token.name}: ${balance.toLocaleString()} ${token.symbol}, valued at $${usdValue.toLocaleString()}`}
     >
-      <TokenIcon 
-        symbol={token.symbol}
-        icon={token.icon}
-        color={token.color}
-      />
+      <CryptoIcon symbol={token.symbol} size="md" />
       
       <div className="flex-1 text-left min-w-0">
         <div className="flex items-center gap-2">
@@ -93,11 +89,7 @@ export function MarketTokenRow({ token, onClick, className }: {
       )}
       aria-label={`${token.name}: $${token.price.toLocaleString()}, ${isPositive ? 'up' : 'down'} ${Math.abs(token.change24h)}%`}
     >
-      <TokenIcon 
-        symbol={token.symbol}
-        icon={token.icon}
-        color={token.color}
-      />
+      <CryptoIcon symbol={token.symbol} size="md" />
       
       <div className="flex-1 text-left">
         <span className="font-semibold text-foreground">{token.symbol}</span>
