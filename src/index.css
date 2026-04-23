@@ -178,7 +178,7 @@
   }
   
   html {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -186,11 +186,76 @@
   
   body {
     @apply bg-background text-foreground;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 400;
-    letter-spacing: -0.011em;
-    line-height: 1.6;
+    letter-spacing: -0.005em;
+    line-height: 1.55;
   }
+  
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', 'Outfit', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+  
+  .section-label {
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+  }
+}
+
+@layer utilities {
+  .bg-atmosphere { position: relative; isolation: isolate; }
+  .bg-atmosphere::before, .bg-atmosphere::after {
+    content: ''; position: fixed; pointer-events: none; z-index: -1;
+    border-radius: 9999px; filter: blur(80px);
+  }
+  .bg-atmosphere::before {
+    top: -10%; right: -15%; width: 60vw; height: 60vw; max-width: 600px; max-height: 600px;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.06), transparent 60%);
+    animation: orb-pulse-a 10s ease-in-out infinite;
+  }
+  .bg-atmosphere::after {
+    bottom: -15%; left: -20%; width: 70vw; height: 70vw; max-width: 700px; max-height: 700px;
+    background: radial-gradient(circle at center, rgba(120,140,180,0.08), transparent 60%);
+    animation: orb-pulse-b 14s ease-in-out infinite;
+  }
+  @keyframes orb-pulse-a { 0%,100%{opacity:.7;transform:scale(1)} 50%{opacity:1;transform:scale(1.1)} }
+  @keyframes orb-pulse-b { 0%,100%{opacity:.6;transform:scale(1.05)} 50%{opacity:.9;transform:scale(1)} }
+  .bg-grid::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .border-hairline { border: 1px solid rgba(255,255,255,0.06); }
+  .border-hairline-strong { border: 1px solid rgba(255,255,255,0.1); }
+  .bg-surface-token { background-color: hsl(215 28% 10%); }
+  .bg-elevated-token { background-color: hsl(214 26% 13%); }
+  .bg-void-token { background-color: hsl(214 33% 5%); }
+  
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    height: 22px; padding: 0 9px; border-radius: 9999px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; line-height: 1;
+  }
+  .chip-neutral { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: hsl(var(--foreground)); }
+  .chip-success { background: hsl(var(--success) / 0.1); border: 1px solid hsl(var(--success) / 0.25); color: hsl(var(--success)); }
+  .chip-loss { background: hsl(var(--destructive) / 0.1); border: 1px solid hsl(var(--destructive) / 0.25); color: hsl(var(--destructive)); }
+  .chip-pending { background: hsl(var(--warning) / 0.1); border: 1px solid hsl(var(--warning) / 0.25); color: hsl(var(--warning)); }
+  
+  /* Rate flash animation */
+  @keyframes rate-flash {
+    0% { color: hsl(var(--foreground)); }
+    20% { color: hsl(0 0% 100%); text-shadow: 0 0 8px rgba(255,255,255,0.5); }
+    100% { color: hsl(var(--foreground)); text-shadow: none; }
+  }
+  .rate-flash { animation: rate-flash 0.8s ease-out; }
 }
 
 @layer utilities {
