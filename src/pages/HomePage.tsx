@@ -4,12 +4,11 @@ import { AnnouncementBanner } from '@/components/AnnouncementBanner';
 import { EmptyState } from '@/components/EmptyState';
 import { CryptoIcon } from '@/components/CryptoIcon';
 import { motion, AnimatePresence } from 'framer-motion';
-import { TrendingUp, TrendingDown, ArrowRight, ArrowDownToLine, ArrowUpFromLine, BarChart3, Eye, EyeOff, Gift, Users, RefreshCw, Bot, HelpCircle, Settings, Bell, Shield, ArrowDownUp, UserPlus } from 'lucide-react';
+import { TrendingUp, TrendingDown, ArrowRight, ArrowDownToLine, ArrowUpFromLine, Eye, EyeOff, Gift, Users, RefreshCw, Bot, ArrowDownUp, UserPlus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { TopBar } from '@/components/ui/TopBar';
-import { Sparkline } from '@/components/Sparkline';
 import { UserAvatar } from '@/components/UserAvatar';
-import { PortfolioSkeleton, PostSkeleton } from '@/components/VaultSkeleton';
+import { PortfolioSkeleton } from '@/components/VaultSkeleton';
 import { PullToRefresh } from '@/components/PullToRefresh';
 import { PriceTicker } from '@/components/PriceTicker';
 import { FearGreedIndex, TrendingTokens, PortfolioPerformance, MarketOverview } from '@/components/widgets';
@@ -95,7 +94,7 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
       <PriceTicker />
       <AnnouncementBanner />
 
-      <div className="px-4 py-4 space-y-6 max-w-lg mx-auto pb-24">
+      <div className="px-4 py-4 space-y-7 max-w-lg mx-auto pb-8">
         {/* ── Portfolio Card — monochrome hero ── */}
         <AnimatePresence mode="wait">
           {isLoading ? (
@@ -111,7 +110,7 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
               <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,hsl(var(--foreground)/0.08),transparent_38%,hsl(var(--background)/0.28))]" />
               <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-foreground/10 blur-3xl" />
 
-              <div className="relative p-5">
+              <div className="relative p-6">
                 <div className="flex items-center justify-between mb-3">
                   <p className="section-label">Total Portfolio</p>
                   <button
@@ -124,8 +123,7 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
                 </div>
 
                 <motion.h2
-                  className="font-display font-semibold tabular-nums tracking-tight text-foreground"
-                  style={{ fontSize: '42px', lineHeight: 1.02 }}
+                  className="font-display text-[44px] font-semibold leading-none tabular-nums text-foreground sm:text-5xl"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.1 }}
@@ -148,13 +146,15 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
                   </span>
                 </div>
 
-                <div className="h-16 w-full mt-4 -mb-1 opacity-90">
-                  <Sparkline
-                    data={portfolioSparkline}
-                    width={340}
-                    height={64}
-                    color={portfolio.changePercent === 0 ? 'rgba(255,255,255,0.4)' : isPositive ? 'hsl(152, 72%, 48%)' : 'hsl(0, 85%, 60%)'}
-                  />
+                <div className="mt-5 grid grid-cols-2 gap-3">
+                  <div className="rounded-2xl border border-border/45 bg-background/35 p-3">
+                    <p className="text-[10px] font-semibold uppercase text-muted-foreground">Assets</p>
+                    <p className="mt-1 font-display text-xl font-semibold tabular-nums text-foreground">{holdings.length}</p>
+                  </div>
+                  <div className="rounded-2xl border border-border/45 bg-background/35 p-3">
+                    <p className="text-[10px] font-semibold uppercase text-muted-foreground">Watchlist</p>
+                    <p className="mt-1 font-display text-xl font-semibold tabular-nums text-foreground">{watchlist.length}</p>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -171,12 +171,12 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.03 }}
                   whileTap={{ scale: 0.94 }}
-                  className="premium-panel flex flex-col items-center gap-2 rounded-2xl px-1 py-3 transition-all hover:-translate-y-0.5 hover:shadow-elevated"
+                  className="premium-panel flex min-h-[88px] flex-col items-center justify-center gap-2 rounded-2xl px-1.5 py-4 transition-all hover:-translate-y-0.5 hover:shadow-elevated"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-border/50 bg-background/35 shadow-inner">
-                    <action.icon className="w-[18px] h-[18px] text-foreground/85" strokeWidth={1.5} />
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border/50 bg-background/35 shadow-inner">
+                    <action.icon className="h-5 w-5 text-foreground/85" strokeWidth={1.7} />
                   </div>
-                  <span className="text-[10.5px] font-medium text-muted-foreground leading-tight text-center">{action.label}</span>
+                  <span className="text-[11px] font-semibold text-muted-foreground leading-tight text-center">{action.label}</span>
                 </motion.div>
               </Link>
             ))}

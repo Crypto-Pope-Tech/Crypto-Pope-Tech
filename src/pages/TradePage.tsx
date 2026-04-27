@@ -180,7 +180,7 @@ export function TradePage({ onToast }: TradePageProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 100 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="fixed bottom-0 left-0 right-0 z-50 premium-panel rounded-t-[28px] p-6 pb-safe"
+              className="fixed bottom-0 left-0 right-0 z-50 max-h-[92vh] overflow-y-auto premium-panel rounded-t-[28px] p-6 pb-nav"
             >
               {/* Header */}
               <div className="flex items-center justify-between mb-6">

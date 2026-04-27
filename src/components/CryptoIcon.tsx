@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { cn } from '@/lib/utils';
-import { TOKEN_IDS, getCachedTokenLogo, cacheTokenLogo } from '@/lib/marketData';
+import { getCachedTokenLogo, cacheTokenLogo } from '@/lib/marketData';
 
 interface CryptoIconProps {
   symbol: string;
@@ -16,6 +16,13 @@ const brandColors: Record<string, string> = {
   ARB: '28A0F0', OP: 'FF0420', SHIB: 'FFA409', TRX: 'EF0027', XLM: '7D00FF', FIL: '0090FF',
 };
 
+const simpleIconSlugs: Record<string, string> = {
+  BTC: 'bitcoin', ETH: 'ethereum', USDT: 'tether', USDC: 'circle', BNB: 'binance', SOL: 'solana',
+  XRP: 'ripple', ADA: 'cardano', DOGE: 'dogecoin', DOT: 'polkadot', AVAX: 'avalanche', MATIC: 'polygon',
+  LINK: 'chainlink', UNI: 'uniswap', LTC: 'litecoin', ATOM: 'cosmos', NEAR: 'near', APT: 'aptos',
+  ARB: 'arbitrum', OP: 'optimism', SHIB: 'shibainu', TRX: 'tron', XLM: 'stellar', FIL: 'filecoin',
+};
+
 const sizeMap = {
   xs: { box: 'w-6 h-6', img: 'w-5 h-5', text: 'text-[9px]' },
   sm: { box: 'w-8 h-8', img: 'w-7 h-7', text: 'text-[10px]' },
@@ -27,18 +34,19 @@ const sizeMap = {
 export function CryptoIcon({ symbol, imageUrl, size = 'md', className }: CryptoIconProps) {
   const key = symbol.toUpperCase();
   const dims = sizeMap[size];
-  const [stage, setStage] = useState<0 | 1 | 2>(0);
+  const [stage, setStage] = useState(0);
 
   const urls = useMemo(() => {
     const cached = getCachedTokenLogo(key);
-    const id = TOKEN_IDS[key];
-    const png = id ? `https://assets.coingecko.com/coins/images/${id}/large/${id}.png` : '';
-    const simple = `https://cdn.simpleicons.org/${key.toLowerCase()}/${brandColors[key] || 'A1A1AA'}`;
-    return [imageUrl || cached || png, simple].filter(Boolean);
+    const cryptoIcons = `https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/color/${key.toLowerCase()}.png`;
+    const simple = `https://cdn.simpleicons.org/${simpleIconSlugs[key] || key.toLowerCase()}/${brandColors[key] || 'A1A1AA'}`;
+    return [imageUrl, cached, cryptoIcons, simple].filter(Boolean);
   }, [imageUrl, key]);
 
   const currentUrl = urls[stage];
   const color = brandColors[key] || 'A1A1AA';
+
+  useEffect(() => { setStage(0); }, [key, imageUrl]);
 
   return (
     <div
@@ -50,7 +58,7 @@ export function CryptoIcon({ symbol, imageUrl, size = 'md', className }: CryptoI
       role="img"
       aria-label={`${symbol} icon`}
     >
-      {currentUrl && stage < 2 ? (
+      {currentUrl ? (
         <img
           src={currentUrl}
           alt={symbol}
@@ -58,7 +66,7 @@ export function CryptoIcon({ symbol, imageUrl, size = 'md', className }: CryptoI
           decoding="async"
           referrerPolicy="no-referrer"
           onLoad={() => currentUrl && cacheTokenLogo(key, currentUrl)}
-          onError={() => setStage((s) => (s === 0 ? 1 : 2))}
+          onError={() => setStage((s) => s + 1)}
           className={cn('object-contain rounded-full', dims.img)}
         />
       ) : (

@@ -336,7 +336,7 @@ export function CopyTradingPage({ onToast }: CopyTradingPageProps) {
               initial={{ opacity: 0, y: 100 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 100 }}
-              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-2xl p-6 pb-8"
+              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-2xl p-6 pb-nav"
             >
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-lg font-semibold">Copy {selectedTrader.display_name}</h3>
@@ -407,7 +407,7 @@ export function CopyTradingPage({ onToast }: CopyTradingPageProps) {
               initial={{ opacity: 0, y: 100 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 100 }}
-              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-2xl p-6 pb-8"
+              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-2xl p-6 pb-nav"
             >
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-lg font-semibold">Become a Copy Trader</h3>
@@ -443,7 +443,7 @@ export function CopyTradingPage({ onToast }: CopyTradingPageProps) {
                 <Button
                   onClick={handleBecomeTrader}
                   disabled={isRegistering || !traderName.trim()}
-                  className="w-full h-12 btn-accent"
+                  className="w-full btn-accent"
                 >
                   {isRegistering ? (
                     <>

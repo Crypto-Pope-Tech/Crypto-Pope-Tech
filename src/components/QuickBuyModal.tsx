@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Check, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { TokenIcon } from '@/components/ui/TokenIcon';
+import { CryptoIcon } from '@/components/CryptoIcon';
 import type { Token } from '@/lib/supabaseApi';
 
 interface QuickBuyModalProps {
@@ -69,7 +69,7 @@ export function QuickBuyModal({ isOpen, onClose, tokens, onConfirm }: QuickBuyMo
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 100, scale: 0.95 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-3xl p-6 pb-safe max-h-[85vh] overflow-y-auto"
+            className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-3xl p-6 pb-nav max-h-[85vh] overflow-y-auto"
           >
             {/* Header */}
             <div className="flex items-center justify-between mb-6">
@@ -114,7 +114,7 @@ export function QuickBuyModal({ isOpen, onClose, tokens, onConfirm }: QuickBuyMo
                             : 'border-border hover:border-accent/50'
                         }`}
                       >
-                        <TokenIcon symbol={token.symbol} icon={token.icon} color={token.color} size="sm" />
+                        <CryptoIcon symbol={token.symbol} size="sm" />
                         <span className="font-medium">{token.symbol}</span>
                       </button>
                     ))}

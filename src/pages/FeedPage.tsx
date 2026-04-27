@@ -187,7 +187,7 @@ export function FeedPage({ onToast }: FeedPageProps) {
           <>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50" onClick={() => !isPosting && setShowComposer(false)} />
             <motion.div initial={{ opacity: 0, y: 100 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 100 }}
-              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-3xl p-4 pb-safe border-t border-border/30"
+              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-3xl p-4 pb-nav border-t border-border/30"
             >
               <div className="flex justify-center mb-3"><div className="w-10 h-1 rounded-full bg-border" /></div>
               <div className="flex items-center justify-between mb-3">
@@ -207,7 +207,7 @@ export function FeedPage({ onToast }: FeedPageProps) {
                 <button className="p-2 rounded-xl hover:bg-secondary text-muted-foreground"><ImageIcon className="w-5 h-5" /></button>
                 <div className="flex items-center gap-3">
                   <span className="text-[10px] text-muted-foreground">{composerContent.length}/500</span>
-                  <Button onClick={handlePost} disabled={!composerContent.trim() || isPosting} className="rounded-xl h-9 px-5 bg-accent hover:bg-accent/90">
+                  <Button onClick={handlePost} disabled={!composerContent.trim() || isPosting} className="rounded-xl px-6 bg-accent hover:bg-accent/90">
                     {isPosting ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Post'}
                   </Button>
                 </div>
