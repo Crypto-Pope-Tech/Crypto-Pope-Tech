@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { TrendingUp, TrendingDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
+import { fetchMarketAssets } from '@/lib/marketData';
 
 interface TickerPrice {
   symbol: string;
@@ -13,28 +14,18 @@ interface TickerPrice {
 const TICKER_TOKENS = ['BTC', 'ETH', 'SOL', 'USDC'];
 
 export function PriceTicker() {
-  const [prices, setPrices] = useState<TickerPrice[]>([
-    { symbol: 'BTC', price: 43250, change24h: 2.34 },
-    { symbol: 'ETH', price: 2280, change24h: -1.12 },
-    { symbol: 'SOL', price: 98.75, change24h: 5.67 },
-    { symbol: 'USDC', price: 1.00, change24h: 0.01 },
-  ]);
+  const [prices, setPrices] = useState<TickerPrice[]>([]);
 
   useEffect(() => {
     // Fetch initial prices from cache
     const fetchPrices = async () => {
-      const { data } = await supabase
-        .from('price_cache')
-        .select('token, price_usd, change_24h')
-        .in('token', TICKER_TOKENS.map(t => t.toLowerCase()));
-      
-      if (data && data.length > 0) {
-        setPrices(data.map(d => ({
-          symbol: d.token.toUpperCase(),
-          price: Number(d.price_usd),
-          change24h: Number(d.change_24h) || 0,
-        })));
+      const live = await fetchMarketAssets(TICKER_TOKENS);
+      if (live.length > 0) {
+        setPrices(live.slice(0, 6).map(d => ({ symbol: d.symbol, price: d.price, change24h: d.change24h })));
+        return;
       }
+      const { data } = await supabase.from('price_cache').select('token, price_usd, change_24h').in('token', TICKER_TOKENS.map(t => t.toLowerCase()));
+      if (data && data.length > 0) setPrices(data.map(d => ({ symbol: d.token.toUpperCase(), price: Number(d.price_usd), change24h: Number(d.change_24h) || 0 })));
     };
 
     fetchPrices();
@@ -74,7 +65,7 @@ export function PriceTicker() {
   };
 
   return (
-    <div className="bg-card/50 backdrop-blur-sm border-b border-border/30">
+    <div className="border-b border-border/40 bg-card/55 backdrop-blur-xl">
       <div className="flex items-center overflow-x-auto scrollbar-hide">
         <div className="flex animate-ticker">
           {[...prices, ...prices].map((item, index) => {
