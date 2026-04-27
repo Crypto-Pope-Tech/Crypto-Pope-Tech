@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Outfit', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Space Grotesk', 'Outfit', 'system-ui', 'sans-serif'],
+        sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Space Grotesk', 'Manrope', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       colors: {
@@ -87,6 +87,7 @@ export default {
         'accent': '0 4px 20px -4px hsla(40, 70%, 58%, 0.3)',
         'accent-lg': '0 8px 30px -4px hsla(40, 70%, 58%, 0.4)',
         'success': '0 4px 20px -4px hsla(150, 50%, 45%, 0.3)',
+        'button': 'var(--shadow-button)',
         'inset': 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.02)',
         'inner-glow': 'inset 0 1px 0 0 rgba(255,255,255,0.05)',
       },

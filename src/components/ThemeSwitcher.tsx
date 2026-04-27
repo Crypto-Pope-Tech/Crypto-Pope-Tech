@@ -4,7 +4,7 @@ import { useTheme } from '@/hooks/useTheme';
 import { cn } from '@/lib/utils';
 
 const themes = [
-  { id: 'light' as const, label: 'Light', icon: Sun },
+  { id: 'light' as const, label: 'Light', icon: Sun, beta: true },
   { id: 'dark' as const, label: 'Dark', icon: Moon },
   { id: 'midnight' as const, label: 'Midnight', icon: Stars },
 ];
@@ -36,7 +36,7 @@ export function ThemeSwitcher() {
               />
             )}
             <Icon className="w-4 h-4 relative z-10" />
-            <span className="relative z-10 hidden sm:inline">{t.label}</span>
+            <span className="relative z-10 hidden sm:inline">{t.label}</span>{t.beta && <span className="beta-badge relative z-10">Beta</span>}
           </motion.button>
         );
       })}

@@ -9,6 +9,8 @@ import { EmptyState } from '@/components/EmptyState';
 import { TokenRowSkeleton } from '@/components/VaultSkeleton';
 import { Sparkline } from '@/components/Sparkline';
 import { Button } from '@/components/ui/button';
+import { TokenDetailsModal } from '@/components/TokenDetailsModal';
+import { useWatchlist } from '@/hooks/useWatchlist';
 import { useAuth } from '@/hooks/useAuth';
 import { useRealtimePrices } from '@/hooks/useRealtimePrices';
 import { 
@@ -34,6 +36,7 @@ export function WalletPage({ initialTokenId, onToast }: WalletPageProps) {
   const [showLotsBreakdown, setShowLotsBreakdown] = useState(false);
   const [showQRModal, setShowQRModal] = useState(false);
   const [walletAddress, setWalletAddress] = useState('');
+  const { isFavorite, toggleFavorite } = useWatchlist();
   
   useEffect(() => {
     const loadData = async () => {
@@ -77,8 +80,7 @@ export function WalletPage({ initialTokenId, onToast }: WalletPageProps) {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="relative overflow-hidden rounded-2xl border border-border/30"
-            style={{ background: 'linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--secondary)) 50%, hsl(var(--card)) 100%)' }}
+            className="premium-panel balance-gradient relative overflow-hidden rounded-[28px]"
           >
             <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-accent/8 blur-3xl" />
             <div className="relative p-5">
@@ -142,11 +144,12 @@ export function WalletPage({ initialTokenId, onToast }: WalletPageProps) {
         </div>
       </div>
       
-      {/* Token Detail Sheet */}
+      {/* Legacy token detail sheet replaced by premium token detail modal */}
+      <div className="hidden">
       <AnimatePresence>
-        {selectedToken && (
+        {false && selectedToken && (
           <>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50" onClick={handleClose} />
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-background/70 backdrop-blur-xl z-50" onClick={handleClose} />
             <motion.div
               initial={{ opacity: 0, y: '100%' }}
               animate={{ opacity: 1, y: 0 }}
@@ -185,7 +188,7 @@ export function WalletPage({ initialTokenId, onToast }: WalletPageProps) {
                 )}
                 
                 {/* Price Chart */}
-                <div className="bg-card rounded-2xl p-4 border border-border/30">
+                <div className="premium-panel rounded-2xl p-4">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-2xl font-bold tabular-nums">${selectedToken.price.toLocaleString()}</span>
                     <div className={cn(
@@ -313,6 +316,8 @@ export function WalletPage({ initialTokenId, onToast }: WalletPageProps) {
           </>
         )}
       </AnimatePresence>
+      </div>
+      <TokenDetailsModal token={selectedToken} transactions={transactions} isFavorite={selectedToken ? isFavorite(selectedToken.symbol) : false} onToggleFavorite={toggleFavorite} onClose={handleClose} />
     </div>
   );
 }

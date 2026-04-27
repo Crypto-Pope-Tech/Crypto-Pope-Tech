@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { TrendingUp, TrendingDown, Flame } from 'lucide-react';
-import { TokenIcon } from '@/components/ui/TokenIcon';
+import { CryptoIcon } from '@/components/CryptoIcon';
 import { cn } from '@/lib/utils';
 import type { Token } from '@/lib/supabaseApi';
 
@@ -20,7 +20,7 @@ export function TrendingTokens({ tokens, onTokenClick, className }: TrendingToke
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className={cn("bg-card rounded-xl p-4 border border-border/50", className)}
+      className={cn("premium-panel rounded-2xl p-4", className)}
     >
       <div className="flex items-center gap-2 mb-3">
         <Flame className="w-4 h-4 text-warning" />
@@ -44,7 +44,7 @@ export function TrendingTokens({ tokens, onTokenClick, className }: TrendingToke
                 {index + 1}
               </span>
               
-              <TokenIcon symbol={token.symbol} icon={token.icon} color={token.color} size="sm" />
+              <CryptoIcon symbol={token.symbol} size="sm" />
               
               <div className="flex-1 text-left">
                 <p className="font-medium text-sm">{token.symbol}</p>

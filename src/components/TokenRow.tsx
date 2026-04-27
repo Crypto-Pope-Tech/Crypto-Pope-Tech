@@ -25,8 +25,8 @@ export function TokenRow({ token, balance = 0, daysHeld = 0, onClick, showDaysHe
       onClick={onClick}
       className={cn(
         "w-full flex items-center gap-4 p-4 rounded-2xl transition-all duration-300",
-        "bg-card border border-border/50 shadow-card hover:shadow-elevated hover:border-accent/20",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
+        "premium-panel hover:shadow-elevated",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className
       )}
       aria-label={`${token.name}: ${balance.toLocaleString()} ${token.symbol}, valued at $${usdValue.toLocaleString()}`}
@@ -83,8 +83,8 @@ export function MarketTokenRow({ token, onClick, className }: {
       onClick={onClick}
       className={cn(
         "w-full flex items-center gap-4 p-4 rounded-2xl transition-all duration-300",
-        "bg-card border border-border/50 shadow-card hover:shadow-elevated hover:border-accent/20",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
+        "premium-panel hover:shadow-elevated",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className
       )}
       aria-label={`${token.name}: $${token.price.toLocaleString()}, ${isPositive ? 'up' : 'down'} ${Math.abs(token.change24h)}%`}

@@ -14,6 +14,8 @@ import { PullToRefresh } from '@/components/PullToRefresh';
 import { PriceTicker } from '@/components/PriceTicker';
 import { FearGreedIndex, TrendingTokens, PortfolioPerformance, MarketOverview } from '@/components/widgets';
 import { PriceChart } from '@/components/PriceChart';
+import { TokenDetailsModal } from '@/components/TokenDetailsModal';
+import { useWatchlist } from '@/hooks/useWatchlist';
 import { useAuth } from '@/hooks/useAuth';
 import { useRealtimePrices } from '@/hooks/useRealtimePrices';
 import { 
@@ -55,6 +57,8 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
   const [posts, setPosts] = useState<Post[]>([]);
   const [traders, setTraders] = useState<Profile[]>([]);
   const [showBalance, setShowBalance] = useState(true);
+  const [selectedToken, setSelectedToken] = useState<Token | null>(null);
+  const { watchlist, isFavorite, toggleFavorite } = useWatchlist();
   
   const loadData = useCallback(async () => {
     if (!user) return;
@@ -101,11 +105,11 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
               key="portfolio"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="relative overflow-hidden rounded-[20px] border-hairline-strong bg-surface-token"
+              className="premium-panel balance-gradient relative overflow-hidden rounded-[28px]"
             >
               {/* Subtle inner gradient sheen */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] via-transparent to-white/[0.02] pointer-events-none" />
-              <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-white/[0.04] blur-3xl pointer-events-none" />
+              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,hsl(var(--foreground)/0.08),transparent_38%,hsl(var(--background)/0.28))]" />
+              <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-foreground/10 blur-3xl" />
 
               <div className="relative p-5">
                 <div className="flex items-center justify-between mb-3">
@@ -121,7 +125,7 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
 
                 <motion.h2
                   className="font-display font-semibold tabular-nums tracking-tight text-foreground"
-                  style={{ fontSize: '44px', lineHeight: 1.05 }}
+                  style={{ fontSize: '42px', lineHeight: 1.02 }}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.1 }}
@@ -167,9 +171,9 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.03 }}
                   whileTap={{ scale: 0.94 }}
-                  className="flex flex-col items-center gap-2 py-3 px-1 rounded-2xl border-hairline bg-elevated-token/60 hover:bg-elevated-token transition-colors"
+                  className="premium-panel flex flex-col items-center gap-2 rounded-2xl px-1 py-3 transition-all hover:-translate-y-0.5 hover:shadow-elevated"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-white/[0.04] border-hairline flex items-center justify-center">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-border/50 bg-background/35 shadow-inner">
                     <action.icon className="w-[18px] h-[18px] text-foreground/85" strokeWidth={1.5} />
                   </div>
                   <span className="text-[10.5px] font-medium text-muted-foreground leading-tight text-center">{action.label}</span>
@@ -180,6 +184,25 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
         </section>
 
         <LiveActivityTicker />
+
+        {/* ── Watchlist ── */}
+        {!isLoading && tokens.length > 0 && (
+          <section className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="section-label">Watchlist</h3>
+              <span className="beta-badge">Live</span>
+            </div>
+            <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-1 -mx-4 px-4">
+              {tokens.filter((t) => watchlist.includes(t.symbol.toUpperCase())).slice(0, 6).map((token) => (
+                <button key={token.id} onClick={() => setSelectedToken(token)} className="premium-panel min-w-[150px] rounded-2xl p-3 text-left">
+                  <div className="flex items-center justify-between"><CryptoIcon symbol={token.symbol} size="sm" /><span className={cn("font-mono text-xs", token.change24h >= 0 ? "text-success" : "text-destructive")}>{token.change24h >= 0 ? '+' : ''}{token.change24h.toFixed(1)}%</span></div>
+                  <p className="mt-3 font-display font-semibold">{token.symbol}</p>
+                  <p className="font-mono text-xs text-muted-foreground">${token.price.toLocaleString(undefined, { maximumFractionDigits: token.price < 1 ? 6 : 2 })}</p>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* ── Featured Chart ── */}
         {!isLoading && tokens.length > 0 && (
@@ -244,8 +267,8 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.04 }}
                     whileTap={{ scale: 0.98 }}
-                    onClick={() => onNavigate('wallet', { tokenId: token.id })}
-                    className="w-full flex items-center gap-3 p-3 bg-surface-token rounded-2xl border-hairline hover:border-hairline-strong transition-colors"
+                    onClick={() => setSelectedToken(token)}
+                    className="premium-panel w-full flex items-center gap-3 rounded-2xl p-3 transition-all hover:-translate-y-0.5"
                   >
                     <CryptoIcon symbol={token.symbol} size="md" />
                     <div className="flex-1 text-left min-w-0">
@@ -292,6 +315,7 @@ export function HomePage({ onNavigate, onToast }: HomePageProps) {
           </div>
         </section>
       </div>
+      <TokenDetailsModal token={selectedToken} isFavorite={selectedToken ? isFavorite(selectedToken.symbol) : false} onToggleFavorite={toggleFavorite} onClose={() => setSelectedToken(null)} />
     </PullToRefresh>
   );
 }
