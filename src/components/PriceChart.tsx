@@ -46,7 +46,7 @@ export function PriceChart({ symbol, name, price, change24h, data, imageUrl, cla
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className={cn('premium-panel relative overflow-hidden rounded-[24px] p-4', className)}
+      className={cn('premium-panel relative overflow-hidden rounded-[26px] p-5', className)}
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,hsl(var(--foreground)/0.11),transparent_36%),linear-gradient(135deg,hsl(var(--card)),hsl(var(--secondary)/0.58))]" />
       <div className="relative mb-3 flex items-center justify-between">
@@ -65,7 +65,7 @@ export function PriceChart({ symbol, name, price, change24h, data, imageUrl, cla
         </div>
       </div>
 
-      <div className="relative -mx-2 h-40">
+      <div className="relative -mx-2 h-48">
         {chartData.length ? (
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={chartData} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
@@ -81,7 +81,7 @@ export function PriceChart({ symbol, name, price, change24h, data, imageUrl, cla
 
       <div className="relative mt-2 flex justify-between px-1 font-mono text-[10px] text-muted-foreground"><span>L: ${min.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span><span>H: ${max.toLocaleString(undefined, { maximumFractionDigits: 2 })}</span></div>
       <div className="relative mt-3 flex gap-1 rounded-2xl border border-border/50 bg-background/35 p-1">
-        {timeframes.map((t) => <button key={t.label} onClick={() => setTf(t.label)} className={cn('h-8 flex-1 rounded-xl text-[11px] font-semibold transition-all', tf === t.label ? 'bg-foreground text-background shadow-button' : 'text-muted-foreground hover:text-foreground')}>{t.label}</button>)}
+        {timeframes.map((t) => <button key={t.label} onClick={() => setTf(t.label)} className={cn('h-10 flex-1 rounded-xl text-xs font-semibold transition-all', tf === t.label ? 'bg-foreground text-background shadow-button' : 'text-muted-foreground hover:text-foreground')}>{t.label}</button>)}
       </div>
     </motion.div>
   );
