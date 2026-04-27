@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 /* Crypto Pope — Monochrome Premium Design System (white/grey on blue-tinted dark) */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @layer base {
   :root {
     /* Light Mode — Soft off-white with charcoal accents */
-    --background: 220 20% 98%;
-    --foreground: 215 30% 10%;
+    --background: 220 18% 96%;
+    --foreground: 220 18% 9%;
     
     --card: 0 0% 100%;
     --card-foreground: 215 30% 10%;
@@ -20,14 +20,14 @@
     --primary: 215 28% 17%;
     --primary-foreground: 0 0% 100%;
     
-    --secondary: 220 14% 96%;
+    --secondary: 220 16% 92%;
     --secondary-foreground: 215 28% 20%;
     
     --muted: 220 14% 94%;
     --muted-foreground: 220 9% 46%;
     
-    --accent: 0 0% 100%;
-    --accent-foreground: 215 30% 10%;
+    --accent: 220 12% 16%;
+    --accent-foreground: 0 0% 98%;
     
     --success: 142 71% 45%;
     --success-foreground: 0 0% 100%;
@@ -38,7 +38,7 @@
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
     
-    --border: 220 13% 91%;
+    --border: 220 12% 82%;
     --input: 220 13% 91%;
     --ring: 215 28% 17%;
     
@@ -48,7 +48,8 @@
     --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
     --shadow-card: 0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0,0,0,0.04);
     --shadow-elevated: 0 12px 40px -12px rgba(0, 0, 0, 0.15);
-    --shadow-glow: 0 0 40px -12px rgba(255,255,255,0.15);
+    --shadow-glow: 0 24px 70px -24px hsl(220 12% 16% / 0.45);
+    --shadow-button: 0 14px 35px -18px hsl(220 18% 9% / 0.65), 0 1px 0 hsl(0 0% 100% / 0.45) inset;
     
     --sidebar-background: 220 20% 97%;
     --sidebar-foreground: 215 30% 10%;
@@ -109,7 +110,8 @@
     
     --shadow-card: 0 4px 16px -2px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.04) inset;
     --shadow-elevated: 0 16px 48px -12px rgba(0, 0, 0, 0.7);
-    --shadow-glow: 0 0 60px -15px rgba(255,255,255,0.1);
+    --shadow-glow: 0 30px 90px -30px hsl(0 0% 100% / 0.22);
+    --shadow-button: 0 18px 45px -20px hsl(0 0% 100% / 0.55), 0 1px 0 hsl(0 0% 100% / 0.35) inset;
     
     --sidebar-background: 214 33% 5%;
     --sidebar-foreground: 0 0% 98%;
@@ -178,7 +180,7 @@
   }
   
   html {
-    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -188,17 +190,17 @@
     @apply bg-background text-foreground;
     font-size: 15px;
     font-weight: 400;
-    letter-spacing: -0.005em;
+    letter-spacing: 0;
     line-height: 1.55;
   }
   
   h1, h2, h3, h4, .font-display {
-    font-family: 'Space Grotesk', 'Outfit', system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    font-family: 'Space Grotesk', 'Manrope', system-ui, sans-serif;
+    letter-spacing: 0;
   }
   
   .section-label {
-    font-family: 'Outfit', system-ui, sans-serif;
+    font-family: 'Manrope', system-ui, sans-serif;
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -232,11 +234,15 @@
       linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
     background-size: 40px 40px;
   }
-  .border-hairline { border: 1px solid rgba(255,255,255,0.06); }
-  .border-hairline-strong { border: 1px solid rgba(255,255,255,0.1); }
-  .bg-surface-token { background-color: hsl(215 28% 10%); }
-  .bg-elevated-token { background-color: hsl(214 26% 13%); }
-  .bg-void-token { background-color: hsl(214 33% 5%); }
+  .border-hairline { border: 1px solid hsl(var(--border) / 0.45); }
+  .border-hairline-strong { border: 1px solid hsl(var(--border) / 0.7); }
+  .bg-surface-token { background-color: hsl(var(--card)); }
+  .bg-elevated-token { background-color: hsl(var(--secondary)); }
+  .bg-void-token { background-color: hsl(var(--background)); }
+  .premium-panel { border: 1px solid hsl(var(--border) / 0.55); background: hsl(var(--card) / 0.86); box-shadow: var(--shadow-card); backdrop-filter: blur(24px); }
+  .balance-gradient { background: radial-gradient(circle at 18% 0%, hsl(var(--foreground) / 0.14), transparent 34%), radial-gradient(circle at 92% 28%, hsl(var(--muted-foreground) / 0.18), transparent 42%), linear-gradient(135deg, hsl(var(--card)), hsl(var(--secondary) / 0.72) 52%, hsl(var(--card))); }
+  .shadow-button { box-shadow: var(--shadow-button); }
+  .beta-badge { display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:9999px;border:1px solid hsl(var(--border) / .6);background:hsl(var(--secondary) / .75);color:hsl(var(--muted-foreground));font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:0; }
   
   .chip {
     display: inline-flex; align-items: center; gap: 4px;
@@ -486,14 +492,15 @@
   
   /* ========== CHAT ========== */
   .chat-bubble-user {
-    @apply rounded-2xl rounded-br-sm;
-    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.85));
+    @apply rounded-2xl rounded-br-sm shadow-button;
+    background: linear-gradient(135deg, hsl(var(--foreground)), hsl(var(--muted-foreground)));
     color: hsl(var(--primary-foreground));
   }
   
   .chat-bubble-ai {
     @apply rounded-2xl rounded-bl-sm;
-    background: hsl(var(--secondary));
+    background: linear-gradient(135deg, hsl(var(--card)), hsl(var(--secondary) / 0.8));
+    border: 1px solid hsl(var(--border) / 0.45);
     color: hsl(var(--foreground));
   }
   
