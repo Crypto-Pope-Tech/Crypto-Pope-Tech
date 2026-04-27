@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { cn } from '@/lib/utils';
-import { TOKEN_IDS, getCachedTokenLogo, cacheTokenLogo } from '@/lib/marketData';
+import { getCachedTokenLogo, cacheTokenLogo } from '@/lib/marketData';
 
 interface CryptoIconProps {
   symbol: string;
@@ -14,6 +14,13 @@ const brandColors: Record<string, string> = {
   XRP: '23292F', ADA: '0033AD', DOGE: 'C2A633', DOT: 'E6007A', AVAX: 'E84142', MATIC: '8247E5',
   LINK: '2A5ADA', UNI: 'FF007A', LTC: '345D9D', ATOM: '2E3148', NEAR: '00C08B', APT: '111111',
   ARB: '28A0F0', OP: 'FF0420', SHIB: 'FFA409', TRX: 'EF0027', XLM: '7D00FF', FIL: '0090FF',
+};
+
+const simpleIconSlugs: Record<string, string> = {
+  BTC: 'bitcoin', ETH: 'ethereum', USDT: 'tether', USDC: 'circle', BNB: 'binance', SOL: 'solana',
+  XRP: 'ripple', ADA: 'cardano', DOGE: 'dogecoin', DOT: 'polkadot', AVAX: 'avalanche', MATIC: 'polygon',
+  LINK: 'chainlink', UNI: 'uniswap', LTC: 'litecoin', ATOM: 'cosmos', NEAR: 'near', APT: 'aptos',
+  ARB: 'arbitrum', OP: 'optimism', SHIB: 'shibainu', TRX: 'tron', XLM: 'stellar', FIL: 'filecoin',
 };
 
 const sizeMap = {
@@ -31,10 +38,9 @@ export function CryptoIcon({ symbol, imageUrl, size = 'md', className }: CryptoI
 
   const urls = useMemo(() => {
     const cached = getCachedTokenLogo(key);
-    const id = TOKEN_IDS[key];
-    const png = id ? `https://assets.coingecko.com/coins/images/${id}/large/${id}.png` : '';
-    const simple = `https://cdn.simpleicons.org/${key.toLowerCase()}/${brandColors[key] || 'A1A1AA'}`;
-    return [imageUrl || cached || png, simple].filter(Boolean);
+    const coincap = `https://assets.coincap.io/assets/icons/${key.toLowerCase()}@2x.png`;
+    const simple = `https://cdn.simpleicons.org/${simpleIconSlugs[key] || key.toLowerCase()}/${brandColors[key] || 'A1A1AA'}`;
+    return [imageUrl, cached, coincap, simple].filter(Boolean);
   }, [imageUrl, key]);
 
   const currentUrl = urls[stage];
