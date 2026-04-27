@@ -6,6 +6,7 @@ import { TradePage } from '@/pages/TradePage';
 import { WalletPage } from '@/pages/WalletPage';
 import { FeedPage } from '@/pages/FeedPage';
 import { ProfilePage } from '@/pages/ProfilePage';
+import { EarnPage } from '@/pages/EarnPage';
 
 interface IndexProps {
   onNavigateGlobal?: (page: string) => void;
@@ -27,7 +28,7 @@ const Index = ({ onNavigateGlobal }: IndexProps) => {
 
   const handleNavigate = useCallback((tab: string, data?: any) => {
     // Check for global navigation
-    if (['assistant', 'withdraw', 'transactions', 'support', 'earn'].includes(tab)) {
+    if (['assistant', 'withdraw', 'transactions', 'support'].includes(tab)) {
       onNavigateGlobal?.(tab);
       return;
     }
@@ -44,6 +45,8 @@ const Index = ({ onNavigateGlobal }: IndexProps) => {
         return <HomePage onNavigate={handleNavigate} onToast={showToast} />;
       case 'trade':
         return <TradePage onToast={showToast} />;
+      case 'earn':
+        return <EarnPage onToast={showToast} />;
       case 'wallet':
         return <WalletPage initialTokenId={walletTokenId} onToast={showToast} />;
       case 'feed':
@@ -57,7 +60,7 @@ const Index = ({ onNavigateGlobal }: IndexProps) => {
 
   return (
     <div className="min-h-dvh bg-background flex flex-col">
-      <main className="flex-1 mb-nav overflow-y-auto">
+      <main className="flex-1 overflow-y-auto pb-nav">
         {renderPage()}
       </main>
       <BottomNav activeTab={activeTab} onTabChange={setActiveTab} />
