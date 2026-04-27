@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Check, Loader2, Search } from 'lucide-react';
 import { TopBar } from '@/components/ui/TopBar';
 import { MarketTokenRow } from '@/components/TokenRow';
-import { TokenIcon } from '@/components/ui/TokenIcon';
+import { CryptoIcon } from '@/components/CryptoIcon';
 import { TokenRowSkeleton } from '@/components/VaultSkeleton';
 import { Sparkline } from '@/components/Sparkline';
 import { Button } from '@/components/ui/button';
@@ -180,17 +180,12 @@ export function TradePage({ onToast }: TradePageProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 100 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-2xl p-6 pb-safe"
+              className="fixed bottom-0 left-0 right-0 z-50 premium-panel rounded-t-[28px] p-6 pb-safe"
             >
               {/* Header */}
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <TokenIcon 
-                    symbol={selectedToken.symbol} 
-                    icon={selectedToken.icon} 
-                    color={selectedToken.color} 
-                    size="lg"
-                  />
+                  <CryptoIcon symbol={selectedToken.symbol} size="lg" />
                   <div>
                     <h2 className="text-xl font-bold">{selectedToken.symbol}</h2>
                     <div className="flex items-center gap-2">
