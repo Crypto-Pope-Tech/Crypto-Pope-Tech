@@ -6,7 +6,7 @@ import { TopBar } from '@/components/ui/TopBar';
 import { SecondaryNav } from '@/components/ui/SecondaryNav';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { TokenIcon } from '@/components/ui/TokenIcon';
+import { CryptoIcon } from '@/components/CryptoIcon';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -253,7 +253,7 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
               >
                 {selectedToken && (
                   <div className="flex items-center gap-3">
-                    <TokenIcon symbol={selectedToken.symbol} icon={selectedToken.icon} color={selectedToken.color} />
+                    <CryptoIcon symbol={selectedToken.symbol} />
                     <div className="text-left">
                       <p className="font-semibold">{selectedToken.symbol}</p>
                       <p className="text-sm text-muted-foreground">
@@ -383,7 +383,7 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
               initial={{ opacity: 0, y: 100 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 100 }}
-              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-2xl p-4 pb-safe max-h-[70vh] overflow-y-auto"
+              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-2xl p-4 pb-nav max-h-[70vh] overflow-y-auto"
             >
               <h3 className="font-semibold text-lg mb-4">Select Token</h3>
               <div className="space-y-2">
@@ -397,7 +397,7 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
                     className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-secondary transition-colors"
                   >
                     <div className="flex items-center gap-3">
-                      <TokenIcon symbol={token.symbol} icon={token.icon} color={token.color} />
+                      <CryptoIcon symbol={token.symbol} />
                       <div className="text-left">
                         <p className="font-medium">{token.name}</p>
                         <p className="text-sm text-muted-foreground">{token.symbol}</p>
