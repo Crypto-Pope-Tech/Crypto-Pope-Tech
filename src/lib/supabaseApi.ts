@@ -5,6 +5,7 @@
  */
 
 import { supabase } from '@/integrations/supabase/client';
+import { fetchMarketAssets } from '@/lib/marketData';
 
 // Types matching database schema
 export interface Token {
@@ -105,7 +106,41 @@ const STATIC_TOKENS: Token[] = [
   { id: 'shiba-inu', symbol: 'SHIB', name: 'Shiba Inu', icon: 'S', color: '#FFA409', price: 0.0000092, change24h: 1.78, sparkline: [0.0000089, 0.000009, 0.0000088, 0.0000091, 0.000009, 0.0000091, 0.0000092] },
 ];
 
-// Fetch tokens with live prices from price_cache
+// Fetch tokens with live prices from CoinGecko first, then Supabase price_cache fallback
+export const fetchTokens = async (): Promise<Token[]> => {
+  try {
+    const liveAssets = await fetchMarketAssets(STATIC_TOKENS.map((token) => token.symbol));
+    if (liveAssets.length > 0) {
+      return STATIC_TOKENS.map((token) => {
+        const live = liveAssets.find((asset) => asset.symbol.toUpperCase() === token.symbol.toUpperCase());
+        return live ? {
+          ...token,
+          id: live.id,
+          name: live.name || token.name,
+          price: live.price,
+          change24h: live.change24h,
+          sparkline: live.sparkline.length ? live.sparkline : token.sparkline,
+        } : token;
+      });
+    }
+
+    const { data: priceData } = await supabase
+      .from('price_cache')
+      .select('*');
+
+    if (priceData && priceData.length > 0) {
+      return STATIC_TOKENS.map(token => {
+        const price = priceData.find(p => p.token.toUpperCase() === token.symbol.toUpperCase());
+        return price ? { ...token, price: Number(price.price_usd), change24h: Number(price.change_24h) || token.change24h } : token;
+      });
+    }
+    return STATIC_TOKENS;
+  } catch (error) {
+    console.error('Error fetching tokens:', error);
+    return STATIC_TOKENS;
+  }
+};
+
 export const fetchTokens = async (): Promise<Token[]> => {
   try {
     const { data: priceData } = await supabase
