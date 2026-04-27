@@ -141,35 +141,6 @@ export const fetchTokens = async (): Promise<Token[]> => {
   }
 };
 
-export const fetchTokens = async (): Promise<Token[]> => {
-  try {
-    const { data: priceData } = await supabase
-      .from('price_cache')
-      .select('*');
-    
-    if (priceData && priceData.length > 0) {
-      return STATIC_TOKENS.map(token => {
-        // Case-insensitive match for token symbol
-        const price = priceData.find(p => 
-          p.token.toUpperCase() === token.symbol.toUpperCase()
-        );
-        if (price) {
-          return {
-            ...token,
-            price: Number(price.price_usd),
-            change24h: Number(price.change_24h) || token.change24h,
-          };
-        }
-        return token;
-      });
-    }
-    return STATIC_TOKENS;
-  } catch (error) {
-    console.error('Error fetching tokens:', error);
-    return STATIC_TOKENS;
-  }
-};
-
 export const fetchToken = async (tokenId: string): Promise<Token | null> => {
   const tokens = await fetchTokens();
   return tokens.find(t => t.id === tokenId) || null;
