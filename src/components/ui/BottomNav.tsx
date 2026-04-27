@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Home, ArrowUpDown, Wallet, MessageCircle, User, Gift } from 'lucide-react';
+import { Home, Wallet, MessageCircle, User, Gift } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface BottomNavProps {
@@ -26,8 +26,8 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
         className="mx-auto max-w-lg px-3"
         style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom, 0px))' }}
       >
-        <div className="rounded-[28px] border border-border/60 bg-card/88 shadow-elevated backdrop-blur-2xl">
-          <div className="flex items-center justify-around px-1.5 py-2">
+        <div className="rounded-[24px] border border-border/70 bg-background/95 shadow-elevated backdrop-blur-2xl">
+          <div className="grid grid-cols-5 gap-1 px-2 py-2.5">
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id;
               const Icon = tab.icon;
@@ -38,31 +38,25 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
                   onClick={() => onTabChange(tab.id)}
                   whileTap={{ scale: 0.9 }}
                   className={cn(
-                    "relative flex min-w-[58px] flex-col items-center justify-center rounded-2xl px-2 py-1.5 transition-colors",
+                    "relative flex min-h-[58px] flex-col items-center justify-center rounded-[18px] px-2 transition-colors",
                     "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    isActive ? "text-background" : "text-muted-foreground hover:text-foreground"
+                    isActive ? "bg-secondary text-foreground shadow-card" : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
                   )}
                   aria-label={tab.label}
                   aria-current={isActive ? 'page' : undefined}
                 >
-                  {isActive && (
-                    <motion.div
-                      layoutId="nav-indicator"
-                      className="absolute inset-1 rounded-2xl bg-foreground shadow-button"
-                      transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-                    />
-                  )}
+                  {isActive && <motion.div layoutId="nav-dot" className="absolute top-1.5 h-1 w-5 rounded-full bg-foreground" transition={{ type: 'spring', stiffness: 500, damping: 36 }} />}
                   
                   <Icon
                     className={cn(
-                      "relative z-10 h-[21px] w-[21px] transition-transform",
-                      isActive && "scale-105"
+                      "relative z-10 h-6 w-6 transition-transform",
+                      isActive && "translate-y-0.5 scale-105"
                     )}
-                    strokeWidth={isActive ? 2.2 : 1.8}
+                    strokeWidth={isActive ? 2.35 : 1.9}
                   />
                   <span
                     className={cn(
-                      "relative z-10 mt-0.5 text-[10px] font-semibold leading-none",
+                      "relative z-10 mt-1 text-[10.5px] font-semibold leading-none",
                       isActive && "font-semibold"
                     )}
                   >
