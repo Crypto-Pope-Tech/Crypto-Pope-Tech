@@ -4,7 +4,7 @@ import { ArrowDownUp, Loader2, Check, ChevronDown } from 'lucide-react';
 import { TopBar } from '@/components/ui/TopBar';
 import { SecondaryNav } from '@/components/ui/SecondaryNav';
 import { Button } from '@/components/ui/button';
-import { TokenIcon } from '@/components/ui/TokenIcon';
+import { CryptoIcon } from '@/components/CryptoIcon';
 import { useAuth } from '@/hooks/useAuth';
 import { fetchTokens, fetchUserWallet, fetchWalletHoldings, type Token, type WalletHolding } from '@/lib/supabaseApi';
 import { supabase } from '@/integrations/supabase/client';
@@ -125,7 +125,7 @@ export function SwapPage({ onToast }: SwapPageProps) {
             className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50" onClick={onClose} />
           <motion.div
             initial={{ opacity: 0, y: 100 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 100 }}
-            className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-3xl p-6 pb-safe max-w-lg mx-auto max-h-[60vh] overflow-y-auto"
+            className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-3xl p-6 pb-nav max-w-lg mx-auto max-h-[60vh] overflow-y-auto"
           >
             <h3 className="font-semibold text-lg mb-4">Select Token</h3>
             <div className="space-y-2">
@@ -135,7 +135,7 @@ export function SwapPage({ onToast }: SwapPageProps) {
                   onClick={() => { onSelect(token); onClose(); }}
                   className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-secondary transition-colors"
                 >
-                  <TokenIcon symbol={token.symbol} icon={token.icon} color={token.color} size="md" />
+                  <CryptoIcon symbol={token.symbol} size="md" />
                   <div className="text-left flex-1">
                     <p className="font-semibold">{token.name}</p>
                     <p className="text-xs text-muted-foreground">{token.symbol}</p>
@@ -182,7 +182,7 @@ export function SwapPage({ onToast }: SwapPageProps) {
               <div className="flex items-center gap-3">
                 <button onClick={() => setShowFromPicker(true)}
                   className="flex items-center gap-2 bg-secondary rounded-xl px-3 py-2">
-                  {fromToken && <TokenIcon symbol={fromToken.symbol} icon={fromToken.icon} color={fromToken.color} size="sm" />}
+                  {fromToken && <CryptoIcon symbol={fromToken.symbol} size="sm" />}
                   <span className="font-semibold">{fromToken?.symbol || 'Select'}</span>
                   <ChevronDown className="w-4 h-4 text-muted-foreground" />
                 </button>
@@ -215,7 +215,7 @@ export function SwapPage({ onToast }: SwapPageProps) {
               <div className="flex items-center gap-3">
                 <button onClick={() => setShowToPicker(true)}
                   className="flex items-center gap-2 bg-secondary rounded-xl px-3 py-2">
-                  {toToken && <TokenIcon symbol={toToken.symbol} icon={toToken.icon} color={toToken.color} size="sm" />}
+                  {toToken && <CryptoIcon symbol={toToken.symbol} size="sm" />}
                   <span className="font-semibold">{toToken?.symbol || 'Select'}</span>
                   <ChevronDown className="w-4 h-4 text-muted-foreground" />
                 </button>
