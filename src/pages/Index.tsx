@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { lazy, Suspense, useState, useCallback } from 'react';
 import { BottomNav } from '@/components/ui/BottomNav';
 import { ToastContainer, type ToastType } from '@/components/Toast';
 import { HomePage } from '@/pages/HomePage';
@@ -6,7 +6,8 @@ import { TradePage } from '@/pages/TradePage';
 import { WalletPage } from '@/pages/WalletPage';
 import { FeedPage } from '@/pages/FeedPage';
 import { ProfilePage } from '@/pages/ProfilePage';
-import { EarnPage } from '@/pages/EarnPage';
+
+const EarnPage = lazy(() => import('@/pages/EarnPage').then(m => ({ default: m.EarnPage })));
 
 interface IndexProps {
   onNavigateGlobal?: (page: string) => void;
@@ -46,7 +47,7 @@ const Index = ({ onNavigateGlobal }: IndexProps) => {
       case 'trade':
         return <TradePage onToast={showToast} />;
       case 'earn':
-        return <EarnPage onToast={showToast} />;
+        return <Suspense fallback={<div className="flex min-h-[50vh] items-center justify-center text-muted-foreground">Loading Earn…</div>}><EarnPage onToast={showToast} /></Suspense>;
       case 'wallet':
         return <WalletPage initialTokenId={walletTokenId} onToast={showToast} />;
       case 'feed':
