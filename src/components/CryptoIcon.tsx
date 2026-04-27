@@ -38,9 +38,9 @@ export function CryptoIcon({ symbol, imageUrl, size = 'md', className }: CryptoI
 
   const urls = useMemo(() => {
     const cached = getCachedTokenLogo(key);
-    const coincap = `https://assets.coincap.io/assets/icons/${key.toLowerCase()}@2x.png`;
+    const cryptoIcons = `https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/color/${key.toLowerCase()}.png`;
     const simple = `https://cdn.simpleicons.org/${simpleIconSlugs[key] || key.toLowerCase()}/${brandColors[key] || 'A1A1AA'}`;
-    return [imageUrl, cached, coincap, simple].filter(Boolean);
+    return [imageUrl, cached, cryptoIcons, simple].filter(Boolean);
   }, [imageUrl, key]);
 
   const currentUrl = urls[stage];
