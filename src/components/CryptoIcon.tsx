@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { getCachedTokenLogo, cacheTokenLogo } from '@/lib/marketData';
 
@@ -34,7 +34,7 @@ const sizeMap = {
 export function CryptoIcon({ symbol, imageUrl, size = 'md', className }: CryptoIconProps) {
   const key = symbol.toUpperCase();
   const dims = sizeMap[size];
-  const [stage, setStage] = useState<0 | 1 | 2>(0);
+  const [stage, setStage] = useState(0);
 
   const urls = useMemo(() => {
     const cached = getCachedTokenLogo(key);
@@ -46,6 +46,8 @@ export function CryptoIcon({ symbol, imageUrl, size = 'md', className }: CryptoI
   const currentUrl = urls[stage];
   const color = brandColors[key] || 'A1A1AA';
 
+  useEffect(() => { setStage(0); }, [key, imageUrl]);
+
   return (
     <div
       className={cn(
@@ -56,7 +58,7 @@ export function CryptoIcon({ symbol, imageUrl, size = 'md', className }: CryptoI
       role="img"
       aria-label={`${symbol} icon`}
     >
-      {currentUrl && stage < 2 ? (
+      {currentUrl ? (
         <img
           src={currentUrl}
           alt={symbol}
@@ -64,7 +66,7 @@ export function CryptoIcon({ symbol, imageUrl, size = 'md', className }: CryptoI
           decoding="async"
           referrerPolicy="no-referrer"
           onLoad={() => currentUrl && cacheTokenLogo(key, currentUrl)}
-          onError={() => setStage((s) => (s === 0 ? 1 : 2))}
+          onError={() => setStage((s) => s + 1)}
           className={cn('object-contain rounded-full', dims.img)}
         />
       ) : (
