@@ -27,7 +27,7 @@ import {
 } from '@/lib/supabaseApi';
 import { cn } from '@/lib/utils';
 import { SecondaryNav } from '@/components/ui/SecondaryNav';
-import { TokenIcon } from '@/components/ui/TokenIcon';
+import { CryptoIcon } from '@/components/CryptoIcon';
 import { StakingLeaderboard } from '@/components/StakingLeaderboard';
 
 interface EarnSubscription {
@@ -165,12 +165,12 @@ export function EarnPage({ onToast }: EarnPageProps) {
     <PullToRefresh onRefresh={handleRefresh} className="min-h-screen bg-background">
       <TopBar title="Earn" showBack />
       
-      <div className="px-4 py-4 space-y-6 max-w-lg mx-auto pb-28">
+      <div className="px-4 py-4 space-y-7 max-w-lg mx-auto pb-8">
         {/* Hero Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent/20 via-accent/10 to-background border border-accent/20 p-6"
+          className="premium-panel balance-gradient relative overflow-hidden rounded-[28px] p-6"
         >
           <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-3xl" />
           
@@ -218,11 +218,11 @@ export function EarnPage({ onToast }: EarnPageProps) {
                     key={sub.id}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    className="bg-card rounded-2xl p-4 shadow-card"
+                    className="premium-panel rounded-2xl p-4"
                   >
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-3">
-                        <TokenIcon symbol={token.symbol} icon={token.icon} color={token.color} size="md" />
+                        <CryptoIcon symbol={token.symbol} size="md" />
                         <div>
                           <p className="font-semibold">{token.name}</p>
                           <p className="text-xs text-muted-foreground">{sub.principal_qty.toFixed(6)} {token.symbol}</p>
@@ -293,12 +293,12 @@ export function EarnPage({ onToast }: EarnPageProps) {
                     }}
                     disabled={isSubscribed || !hasHolding}
                     className={cn(
-                      "w-full bg-card rounded-2xl p-4 shadow-card flex items-center justify-between transition-opacity",
+                      "premium-panel w-full rounded-2xl p-4 flex items-center justify-between transition-opacity",
                       (!hasHolding || isSubscribed) && "opacity-50"
                     )}
                   >
                     <div className="flex items-center gap-3">
-                      <TokenIcon symbol={token.symbol} icon={token.icon} color={token.color} size="md" />
+                      <CryptoIcon symbol={token.symbol} size="md" />
                       <div className="text-left">
                         <p className="font-semibold">{token.name}</p>
                         <p className="text-xs text-muted-foreground">
@@ -380,7 +380,7 @@ export function EarnPage({ onToast }: EarnPageProps) {
               initial={{ opacity: 0, y: 100 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 100 }}
-              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-3xl p-6 pb-safe max-w-lg mx-auto"
+              className="fixed bottom-0 left-0 right-0 z-50 bg-card rounded-t-3xl p-6 pb-nav max-w-lg mx-auto"
             >
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-lg font-semibold">Subscribe to Earn</h3>
@@ -394,7 +394,7 @@ export function EarnPage({ onToast }: EarnPageProps) {
               </div>
 
               <div className="flex items-center gap-4 mb-6">
-                <TokenIcon symbol={selectedToken.symbol} icon={selectedToken.icon} color={selectedToken.color} size="lg" />
+                <CryptoIcon symbol={selectedToken.symbol} size="lg" />
                 <div>
                   <p className="font-semibold text-lg">{selectedToken.name}</p>
                   <p className="text-sm text-muted-foreground">
