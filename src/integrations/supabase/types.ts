@@ -1227,6 +1227,23 @@ export type Database = {
         Args: { _token: string; _wallet_id: string }
         Returns: number
       }
+      create_withdrawal_request: {
+        Args: {
+          _amount: number
+          _destination: string
+          _token: string
+          _user_id: string
+        }
+        Returns: Json
+      }
+      execute_internal_transfer: {
+        Args: { _amount: number; _recipient_address: string; _token: string }
+        Returns: Json
+      }
+      execute_token_swap: {
+        Args: { _from_amount: number; _from_token: string; _to_token: string }
+        Returns: Json
+      }
       get_user_wallet_id: { Args: { _user_id: string }; Returns: string }
       has_role: {
         Args: {
