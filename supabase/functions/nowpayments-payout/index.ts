@@ -27,6 +27,13 @@ interface PayoutRequest {
   pin: string;
 }
 
+async function hashPin(pin: string): Promise<string> {
+  const encoder = new TextEncoder();
+  const pepper = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')?.slice(0, 16) ?? '';
+  const hashBuffer = await crypto.subtle.digest('SHA-256', encoder.encode(pin + pepper));
+  return Array.from(new Uint8Array(hashBuffer)).map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
@@ -92,8 +99,7 @@ serve(async (req) => {
       throw new Error('Account is temporarily locked. Please try again later.');
     }
 
-    // Simple PIN verification (in production, use proper hashing)
-    if (profile.transaction_pin_hash !== pin) {
+    if (!pin || !/^\d{6}$/.test(pin) || profile.transaction_pin_hash !== await hashPin(pin)) {
       // Increment failed attempts
       const newAttempts = (profile.pin_attempts || 0) + 1;
       const lockUntil = newAttempts >= 5 ? new Date(Date.now() + 30 * 60 * 1000).toISOString() : null;
@@ -115,89 +121,20 @@ serve(async (req) => {
       .update({ pin_attempts: 0, pin_locked_until: null })
       .eq('user_id', user.id);
 
-    // Get user's wallet and check balance
-    const { data: wallet } = await supabase
-      .from('wallets')
-      .select('id, balance')
-      .eq('user_id', user.id)
-      .single();
-
-    if (!wallet) {
-      throw new Error('Wallet not found');
-    }
-
-    // Check if user has sufficient balance in the currency
-    const { data: position } = await supabase
-      .from('positions')
-      .select('qty')
-      .eq('wallet_id', wallet.id)
-      .eq('token', currency.toUpperCase())
-      .single();
-
-    const availableBalance = position?.qty || 0;
-    if (availableBalance < amount) {
-      throw new Error(`Insufficient ${currency.toUpperCase()} balance. Available: ${availableBalance}`);
-    }
-
-    // Create withdrawal request in database (requires admin approval)
-    const { data: withdrawal, error: withdrawalError } = await supabase
-      .from('withdrawals')
-      .insert({
-        user_id: user.id,
-        amount: amount,
-        token: currency.toUpperCase(),
-        destination: address,
-        external_wallet: address,
-        status: 'pending',
-        approvals_required: 1,
-        approvals_received: 0,
-      })
-      .select()
-      .single();
-
-    if (withdrawalError) {
-      console.error('Failed to create withdrawal:', withdrawalError);
-      throw new Error('Failed to create withdrawal request');
-    }
-
-    // Create transaction record
-    await supabase
-      .from('transactions')
-      .insert({
-        wallet_id: wallet.id,
-        type: 'withdrawal',
-        token: currency.toUpperCase(),
-        amount: amount,
-        status: 'pending',
-        metadata: {
-          withdrawal_id: withdrawal.id,
-          destination: address,
-          requires_approval: true,
-        },
-        created_by: user.id,
-      });
-
-    // Send notification
-    await supabase
-      .from('notification_history')
-      .insert({
-        user_id: user.id,
-        type: 'withdrawal',
-        title: 'Withdrawal Request Submitted',
-        body: `Your withdrawal request for ${amount} ${currency.toUpperCase()} is pending approval.`,
-        data: {
-          withdrawal_id: withdrawal.id,
-          amount: amount,
-          currency: currency,
-        },
-      });
+    const { data: withdrawal, error: withdrawalError } = await supabase.rpc('create_withdrawal_request', {
+      _user_id: user.id,
+      _amount: amount,
+      _token: currency.toUpperCase(),
+      _destination: address,
+    });
+    if (withdrawalError) throw new Error(withdrawalError.message);
 
     return new Response(
       JSON.stringify({
         success: true,
         message: 'Withdrawal request submitted successfully',
         withdrawal: {
-          id: withdrawal.id,
+          id: withdrawal.withdrawal_id,
           amount: amount,
           currency: currency.toUpperCase(),
           destination: address,

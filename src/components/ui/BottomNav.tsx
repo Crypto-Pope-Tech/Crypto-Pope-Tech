@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
-import { Home, Wallet, MessageCircle, User, Gift } from 'lucide-react';
+import { Home, Wallet, MessageCircle, Grid2X2, Gift } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { haptic } from '@/lib/mobile';
 
 interface BottomNavProps {
   activeTab: string;
@@ -12,7 +13,7 @@ const tabs = [
   { id: 'earn', label: 'Earn', icon: Gift },
   { id: 'wallet', label: 'Wallet', icon: Wallet },
   { id: 'feed', label: 'Feed', icon: MessageCircle },
-  { id: 'profile', label: 'Profile', icon: User },
+  { id: 'more', label: 'More', icon: Grid2X2 },
 ];
 
 export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
@@ -35,21 +36,21 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
               return (
                 <motion.button
                   key={tab.id}
-                  onClick={() => onTabChange(tab.id)}
+                   onClick={() => { haptic(); onTabChange(tab.id); }}
                   whileTap={{ scale: 0.9 }}
                   className={cn(
                     "relative flex min-h-[58px] flex-col items-center justify-center rounded-[18px] px-2 transition-colors",
                     "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    isActive ? "bg-secondary text-foreground shadow-card" : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+                    isActive ? "bg-foreground text-background shadow-button" : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
                   )}
                   aria-label={tab.label}
                   aria-current={isActive ? 'page' : undefined}
                 >
-                  {isActive && <motion.div layoutId="nav-dot" className="absolute top-1.5 h-1 w-5 rounded-full bg-foreground" transition={{ type: 'spring', stiffness: 500, damping: 36 }} />}
+                  {isActive && <motion.div layoutId="nav-dot" className="absolute top-1.5 h-1 w-5 rounded-full bg-background" transition={{ type: 'spring', stiffness: 500, damping: 36 }} />}
                   
                   <Icon
                     className={cn(
-                      "relative z-10 h-6 w-6 transition-transform",
+                      "relative z-10 h-[22px] w-[22px] transition-transform",
                       isActive && "translate-y-0.5 scale-105"
                     )}
                     strokeWidth={isActive ? 2.35 : 1.9}
