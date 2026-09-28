@@ -1237,11 +1237,21 @@ export type Database = {
         Returns: Json
       }
       execute_internal_transfer: {
-        Args: { _amount: number; _recipient_address: string; _token: string }
+        Args: {
+          _amount: number
+          _recipient_address: string
+          _token: string
+          _user_id: string
+        }
         Returns: Json
       }
       execute_token_swap: {
-        Args: { _from_amount: number; _from_token: string; _to_token: string }
+        Args: {
+          _from_amount: number
+          _from_token: string
+          _to_token: string
+          _user_id: string
+        }
         Returns: Json
       }
       get_user_wallet_id: { Args: { _user_id: string }; Returns: string }
