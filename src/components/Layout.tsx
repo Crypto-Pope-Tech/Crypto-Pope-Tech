@@ -18,7 +18,7 @@ export const Layout = ({ children }: LayoutProps) => {
             className="fixed bottom-6 right-6 z-50 w-16 h-16 bg-[#25D366] hover:bg-[#20BA5A] rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 group"
           >
             <a
-              href="https://wa.me/2348166687167?text=Hi,%20I'm%20interested%20in%20Soundzy%20World%20Global%20services.%20Can%20you%20help%20me?"
+              href="https://wa.me/2348166687167?text=Hi,%20I'm%20interested%20in%20Pope%20Technologies%20services.%20Can%20you%20help%20me?"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full h-full flex items-center justify-center"
@@ -41,11 +41,11 @@ export const Layout = ({ children }: LayoutProps) => {
               <div className="flex items-center gap-3 mb-6">
                 <img 
                   src="/lovable-uploads/522535fe-b8e2-4598-aaa4-fe680d012385.png" 
-                  alt="Soundzy World Global Logo" 
+                  alt="Pope Technologies Logo" 
                   className="h-12 w-auto"
                 />
                 <span className="font-bold text-lg bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                  SWG
+                  PT
                 </span>
               </div>
               <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
@@ -74,7 +74,7 @@ export const Layout = ({ children }: LayoutProps) => {
             <div>
               <h3 className="font-semibold mb-6 text-lg">Quick Links</h3>
               <ul className="space-y-3 text-sm text-muted-foreground">
-                <li><a href="/" className="hover:text-primary transition-colors">Soundzy Global</a></li>
+                <li><a href="/" className="hover:text-primary transition-colors">Pope Technologies</a></li>
                 <li><a href="/dj" className="hover:text-primary transition-colors">Soundzy Entertainment</a></li>
                 <li><a href="/creative" className="hover:text-primary transition-colors">Creative Services</a></li>
                 <li><a href="/shop" className="hover:text-primary transition-colors">Equipment Shop</a></li>
@@ -189,7 +189,7 @@ export const Layout = ({ children }: LayoutProps) => {
           </div>
           
           <div className="border-t mt-12 pt-8 text-center text-sm text-muted-foreground">
-            <p>&copy; 2024 Soundzy World Global. All rights reserved.</p>
+            <p>&copy; 2026 Pope Technologies. All rights reserved.</p>
           </div>
         </div>
       </footer>

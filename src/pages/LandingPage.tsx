@@ -124,7 +124,7 @@ export function LandingPage() {
       </main>
 
       <footer className="border-t border-border/50 px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-sm text-muted-foreground sm:flex-row"><span>© 2026 Crypto Pope.</span><span>Soundzy World Global crypto platform.</span></div>
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-sm text-muted-foreground sm:flex-row"><span>© 2026 Crypto Pope.</span><span>Built by Pope Technologies.</span></div>
       </footer>
     </div>
   );

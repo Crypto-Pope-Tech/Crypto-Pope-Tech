@@ -1,5 +1,5 @@
 {
-  "name": "vite_react_shadcn_ts",
+  "name": "crypto-pope",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,6 +9,9 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview"
+    ,"cap:sync": "cap sync android"
+    ,"cap:open": "cap open android"
+    ,"android": "bun run build && cap sync android && cap open android"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.2",

@@ -104,7 +104,7 @@ export function useChatService() {
     
     // Default response
     return {
-      content: "Thanks for reaching out! I'm here to help with all things Soundzy World Global.\n\nI can help you with:\n• Booking DJ Soundzy for events\n• Shopping for audio equipment\n• Learning about our creative services\n• Playing our latest mixes\n\nWhat interests you most?",
+      content: "Thanks for reaching out! I'm here to help with Pope Technologies services. What do you need today?",
       quickReplies: ['Book DJ', 'Shop Equipment', 'Creative Services', 'Play Music'],
       intent: 'general_inquiry',
       confidence: 0.6
