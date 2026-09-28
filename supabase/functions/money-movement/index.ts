@@ -27,12 +27,14 @@ serve(async (req) => {
 
     if (action === "transfer") {
       result = await serviceClient.rpc("execute_internal_transfer", {
+        _user_id: user.id,
         _recipient_address: String(body.recipient_address ?? ""),
         _token: String(body.token ?? ""),
         _amount: Number(body.amount),
       });
     } else if (action === "swap") {
       result = await serviceClient.rpc("execute_token_swap", {
+        _user_id: user.id,
         _from_token: String(body.from_token ?? ""),
         _to_token: String(body.to_token ?? ""),
         _from_amount: Number(body.from_amount),

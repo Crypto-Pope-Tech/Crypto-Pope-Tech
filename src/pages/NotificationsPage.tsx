@@ -48,6 +48,19 @@ export function NotificationsPage() {
     if (user) {
       loadNotifications();
     }
+    if (!user) return;
+    const channel = supabase.channel(`notification-page:${user.id}`).on('postgres_changes', {
+      event: '*', schema: 'public', table: 'notification_history', filter: `user_id=eq.${user.id}`,
+    }, (payload) => {
+      if (payload.eventType === 'INSERT') {
+        const item = payload.new as Notification;
+        setNotifications((current) => [item, ...current.filter((existing) => existing.id !== item.id)]);
+      } else if (payload.eventType === 'UPDATE') {
+        const item = payload.new as Notification;
+        setNotifications((current) => current.map((existing) => existing.id === item.id ? item : existing));
+      }
+    }).subscribe();
+    return () => { supabase.removeChannel(channel); };
   }, [user]);
 
   const loadNotifications = async () => {
@@ -106,11 +119,6 @@ export function NotificationsPage() {
     } catch (error) {
       console.error('Error marking all as read:', error);
     }
-  };
-
-  const deleteNotification = async (id: string) => {
-    // Note: We might want to keep history, so just remove from UI
-    setNotifications(prev => prev.filter(n => n.id !== id));
   };
 
   const formatTime = (dateString: string) => {
@@ -251,15 +259,6 @@ export function NotificationsPage() {
                       </p>
                     </div>
 
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        deleteNotification(notification.id);
-                      }}
-                      className="p-1.5 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
                   </motion.div>
                 );
               })

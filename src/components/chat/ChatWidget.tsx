@@ -20,7 +20,7 @@ export function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      content: "Hey there! Welcome to Soundzy World Global — how can I light up your day today?\n\nNeed ideas? Just tap: Book DJ, Shop Gear, or Watch Showreels.",
+      content: "Hey there! Welcome to Pope Technologies — how can I help today?",
       isBot: true,
       timestamp: new Date(),
       quickReplies: ['Book DJ', 'Shop Gear', 'Watch Showreel']
@@ -114,7 +114,7 @@ export function ChatWidget() {
             <Card className="h-[500px] flex flex-col shadow-hero border-0">
               {/* Header */}
               <div className="bg-gradient-to-r from-primary to-primary/80 text-primary-foreground p-4 rounded-t-lg">
-                <h3 className="font-semibold">SWG Assistant</h3>
+                <h3 className="font-semibold">Pope Assistant</h3>
                 <p className="text-xs opacity-90">Usually replies instantly</p>
               </div>
 

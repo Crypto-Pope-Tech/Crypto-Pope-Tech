@@ -118,7 +118,7 @@ export default function Auth() {
       <Card className="w-full max-w-md shadow-hero">
         <CardHeader className="text-center space-y-2">
           <CardTitle className="text-2xl font-bold">
-            Welcome to Soundzy World Global
+            Welcome to Pope Technologies
           </CardTitle>
           <p className="text-muted-foreground">
             Sign in to your account or create a new one

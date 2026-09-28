@@ -113,7 +113,7 @@ export default function Community() {
       <div className="max-w-4xl mx-auto px-4">
         {/* Community Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold mb-4">Soundzy Community</h1>
+          <h1 className="text-4xl font-bold mb-4">Pope Community</h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Connect with fellow music lovers, share your experiences, and discover new sounds together.
           </p>

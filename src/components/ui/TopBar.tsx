@@ -1,6 +1,7 @@
 import { Bell, ChevronLeft } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
+import { useLiveNotifications } from '@/hooks/useLiveNotifications';
 
 interface TopBarProps {
   title?: string;
@@ -20,6 +21,7 @@ export function TopBar({
   rightContent,
 }: TopBarProps) {
   const navigate = useNavigate();
+  const unreadCount = useLiveNotifications();
   
   return (
     <header 
@@ -61,8 +63,7 @@ export function TopBar({
               aria-label="Notifications"
             >
               <Bell className="w-5 h-5" />
-              {/* Notification badge */}
-              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-accent" />
+              {unreadCount > 0 && <span className="absolute right-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[9px] font-bold text-destructive-foreground">{unreadCount > 9 ? '9+' : unreadCount}</span>}
             </Link>
           )}
         </div>

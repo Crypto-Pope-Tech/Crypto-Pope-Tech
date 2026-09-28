@@ -79,7 +79,7 @@ export default function AdminDashboard() {
         <div className="flex h-16 items-center px-6">
           <div className="flex items-center gap-4">
             <Shield className="h-6 w-6 text-primary" />
-            <h1 className="text-xl font-bold">SWG Admin Console</h1>
+            <h1 className="text-xl font-bold">Pope Technologies Admin</h1>
             <Badge variant="secondary">{userRole}</Badge>
           </div>
           
