@@ -15,6 +15,8 @@ import { QRCodeSVG } from 'qrcode.react';
 import { ArrowUpRight, ArrowDownLeft, Copy, Check, Wallet, X, Shield, AlertTriangle } from 'lucide-react';
 import { fetchTokens, type Token } from '@/lib/supabaseApi';
 import { cn } from '@/lib/utils';
+import { CryptoIcon } from '@/components/CryptoIcon';
+import { haptic, isValidCryptoAddress } from '@/lib/mobile';
 
 interface TransferPageProps {
   onToast?: (message: string, type?: 'success' | 'error') => void;
@@ -39,6 +41,7 @@ export function TransferPage({ onToast }: TransferPageProps) {
   const [showPinSetup, setShowPinSetup] = useState(false);
   const [pinError, setPinError] = useState<string>();
   const [isVerifyingPin, setIsVerifyingPin] = useState(false);
+  const [pendingPin, setPendingPin] = useState('');
 
   useEffect(() => {
     loadWalletAddress();
@@ -94,8 +97,7 @@ export function TransferPage({ onToast }: TransferPageProps) {
   };
 
   const validateAddress = (address: string): boolean => {
-    // Basic Ethereum address validation
-    return /^0x[a-fA-F0-9]{40}$/.test(address);
+    return isValidCryptoAddress(address, selectedToken?.symbol);
   };
 
   const initiateTransfer = () => {
@@ -118,16 +120,9 @@ export function TransferPage({ onToast }: TransferPageProps) {
       return;
     }
 
-    // Check if PIN is required (for transfers > $100 worth)
-    if (numAmount > 100) {
-      if (!hasPin) {
-        setShowPinSetup(true);
-        return;
-      }
-      setShowPinVerify(true);
-    } else {
-      executeTransfer();
-    }
+    if (!navigator.onLine) { toast({ title: 'Offline', description: 'Transfers need an internet connection', variant: 'destructive' }); return; }
+    if (!hasPin) { setShowPinSetup(true); return; }
+    setShowPinVerify(true);
   };
 
   const handlePinVerify = async (pin: string) => {
@@ -150,7 +145,9 @@ export function TransferPage({ onToast }: TransferPageProps) {
 
       if (response.data?.verified) {
         setShowPinVerify(false);
-        executeTransfer();
+        setPendingPin(pin);
+        haptic([10, 30, 10]);
+        executeTransfer(pin);
       }
     } catch (error) {
       setPinError('Verification failed');
@@ -159,7 +156,7 @@ export function TransferPage({ onToast }: TransferPageProps) {
     }
   };
 
-  const executeTransfer = async () => {
+  const executeTransfer = async (pin = pendingPin) => {
     if (!user || !selectedToken || !recipientAddress || !amount) return;
     
     setIsProcessing(true);
@@ -172,7 +169,7 @@ export function TransferPage({ onToast }: TransferPageProps) {
       
       if (!wallet) throw new Error('Wallet not found');
 
-      // Check balance before sending
+      // Client balance check is for quick feedback; protected server operations remain authoritative.
       const { data: holding } = await supabase
         .from('wallet_token_holding')
         .select('total_qty')
@@ -201,56 +198,10 @@ export function TransferPage({ onToast }: TransferPageProps) {
         .single();
 
       if (recipientWallet) {
-        // Internal transfer: debit sender, credit receiver
-        // Debit sender position
-        await supabase.from('transactions').insert({
-          wallet_id: wallet.id,
-          type: 'send',
-          token: selectedToken.symbol,
-          amount: sendAmount,
-          status: 'completed',
-          metadata: { recipient: recipientAddress, internal: true },
-          created_by: user.id,
-        });
-
-        // Credit receiver
-        await supabase.from('transactions').insert({
-          wallet_id: recipientWallet.id,
-          type: 'receive',
-          token: selectedToken.symbol,
-          amount: sendAmount,
-          status: 'completed',
-          metadata: { sender: wallet.id, internal: true },
-          created_by: user.id,
-        });
-
-        // Create position for receiver
-        await supabase.from('positions').insert({
-          wallet_id: recipientWallet.id,
-          token: selectedToken.symbol,
-          qty: sendAmount,
-          lot_reference: `transfer-${Date.now()}`,
-        });
-
-        // Deduct from sender positions (reduce qty)
-        const { data: senderPositions } = await supabase
-          .from('positions')
-          .select('id, qty')
-          .eq('wallet_id', wallet.id)
-          .eq('token', selectedToken.symbol)
-          .order('acquired_at', { ascending: true });
-
-        let remaining = sendAmount;
-        for (const pos of (senderPositions || [])) {
-          if (remaining <= 0) break;
-          if (pos.qty <= remaining) {
-            await supabase.from('positions').delete().eq('id', pos.id);
-            remaining -= pos.qty;
-          } else {
-            await supabase.from('positions').update({ qty: pos.qty - remaining }).eq('id', pos.id);
-            remaining = 0;
-          }
-        }
+        if (recipientWallet.user_id === user.id) throw new Error('You cannot transfer to your own wallet');
+        const { data, error } = await supabase.functions.invoke('money-movement', { body: { action: 'transfer', recipient_address: recipientAddress, token: selectedToken.symbol, amount: sendAmount } });
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
 
         toast({ 
           title: 'Transfer Successful', 
@@ -263,6 +214,7 @@ export function TransferPage({ onToast }: TransferPageProps) {
             amount: sendAmount,
             currency: selectedToken.symbol.toLowerCase(),
             address: recipientAddress,
+            pin,
           },
         });
 
@@ -277,6 +229,7 @@ export function TransferPage({ onToast }: TransferPageProps) {
 
       setAmount('');
       setRecipientAddress('');
+      setPendingPin('');
     } catch (error) {
       toast({ 
         title: 'Transfer Failed', 
@@ -397,7 +350,7 @@ export function TransferPage({ onToast }: TransferPageProps) {
                   {selectedToken && (
                     <>
                       <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center">
-                        <span className="text-lg">{selectedToken.icon}</span>
+                        <CryptoIcon symbol={selectedToken.symbol} size="sm" />
                       </div>
                       <div className="text-left">
                         <p className="font-medium">{selectedToken.symbol}</p>
@@ -418,7 +371,7 @@ export function TransferPage({ onToast }: TransferPageProps) {
                 value={recipientAddress}
                 onChange={(e) => setRecipientAddress(e.target.value)}
                 className="h-12"
-                placeholder="0x..."
+                placeholder={`Enter ${selectedToken?.symbol ?? 'crypto'} address`}
               />
               {recipientAddress && !validateAddress(recipientAddress) && (
                 <p className="text-xs text-destructive mt-1">Invalid wallet address format</p>
@@ -435,10 +388,10 @@ export function TransferPage({ onToast }: TransferPageProps) {
                 className="h-12"
                 placeholder="0.00"
               />
-              {parseFloat(amount) > 100 && hasPin && (
+              {amount && hasPin && (
                 <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
                   <Shield className="w-3 h-3" />
-                  PIN verification required for this amount
+                  PIN verification required
                 </p>
               )}
             </div>
@@ -493,7 +446,7 @@ export function TransferPage({ onToast }: TransferPageProps) {
                         : "hover:bg-secondary"
                     )}
                   >
-                    <span className="text-2xl">{token.icon}</span>
+                    <CryptoIcon symbol={token.symbol} size="sm" />
                     <div className="text-left">
                       <p className="font-medium">{token.symbol}</p>
                       <p className="text-sm text-muted-foreground">{token.name}</p>

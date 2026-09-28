@@ -20,6 +20,8 @@ import { BugReportButton } from "@/components/BugReportButton";
 import { ThemeProvider } from "@/hooks/useTheme";
 import { usePriceRefresh } from "@/hooks/usePriceRefresh";
 import { CurrencyProvider } from "@/hooks/useCurrency";
+import { OfflineBanner } from "@/components/OfflineBanner";
+import { IOSInstallSheet } from "@/components/IOSInstallSheet";
 
 // Lazy-load secondary pages for code splitting
 const OnboardingPage = lazy(() => import("./pages/OnboardingPage").then(m => ({ default: m.OnboardingPage })));
@@ -93,6 +95,11 @@ function AppIndexRoute({ showToast }: { showToast: (m: string, t?: ToastType) =>
         settings: "/app/settings",
         "price-alerts": "/app/price-alerts",
         notifications: "/app/notifications",
+        swap: "/app/swap",
+        "trading-bot": "/app/trading-bot",
+        referrals: "/app/referrals",
+        kyc: "/app/kyc",
+        profile: "/app/account",
       };
       navigate(map[page] ?? "/app");
     },
@@ -194,6 +201,8 @@ const App = () => {
             <CurrencyProvider>
             <Toaster />
             <Sonner />
+            <OfflineBanner />
+            <IOSInstallSheet />
 
             <BrowserRouter>
               <Suspense fallback={<PageLoader />}>

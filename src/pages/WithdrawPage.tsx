@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, AlertCircle, CheckCircle, Loader2, Wallet, Bitcoin, Coins } from 'lucide-react';
+import { ChevronDown, AlertCircle, CheckCircle, Loader2, Wallet, Shield } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { TopBar } from '@/components/ui/TopBar';
 import { SecondaryNav } from '@/components/ui/SecondaryNav';
@@ -10,6 +10,10 @@ import { CryptoIcon } from '@/components/CryptoIcon';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { PinInput } from '@/components/PinInput';
+import { PinSetupModal } from '@/components/PinSetupModal';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { isValidCryptoAddress } from '@/lib/mobile';
 
 interface WithdrawPageProps {
   onToast: (message: string, type?: 'success' | 'error') => void;
@@ -52,9 +56,14 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
   const [isProcessing, setIsProcessing] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [hasPin, setHasPin] = useState(false);
+  const [showPin, setShowPin] = useState(false);
+  const [showPinSetup, setShowPinSetup] = useState(false);
+  const [pinError, setPinError] = useState<string>();
   
   useEffect(() => {
     loadBalances();
+    checkPinStatus();
   }, [user]);
 
   const loadBalances = async () => {
@@ -110,6 +119,12 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
       setIsLoading(false);
     }
   };
+
+  const checkPinStatus = async () => {
+    if (!user) return;
+    const { data } = await supabase.functions.invoke('verify-transaction-pin', { body: { action: 'check' } });
+    setHasPin(Boolean(data?.hasPin));
+  };
   
   const getMaxAmount = () => {
     if (!selectedToken) return 0;
@@ -135,12 +150,21 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
       onToast('Please enter your wallet address', 'error');
       return;
     }
+    if (!isValidCryptoAddress(externalWallet, selectedToken.symbol)) { onToast(`Enter a valid ${selectedToken.symbol} address`, 'error'); return; }
+    if (!navigator.onLine) { onToast('Withdrawals are unavailable offline', 'error'); return; }
 
     if (usdAmount > getMaxAmount()) {
       onToast('Insufficient balance', 'error');
       return;
     }
 
+    if (!hasPin) { setShowPinSetup(true); return; }
+    setShowPin(true);
+  };
+
+  const submitWithdrawal = async (pin: string) => {
+    if (!selectedToken) return;
+    const usdAmount = parseFloat(amount);
     setIsProcessing(true);
 
     try {
@@ -150,6 +174,7 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
           amount: usdAmount,
           currency: selectedToken.symbol.toLowerCase(),
           address: externalWallet,
+          pin,
         },
       });
 
@@ -166,6 +191,7 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
       onToast(err instanceof Error ? err.message : 'Withdrawal failed', 'error');
     } finally {
       setIsProcessing(false);
+      setShowPin(false);
     }
   };
   
@@ -418,6 +444,10 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
       </AnimatePresence>
 
       <SecondaryNav />
+      <PinSetupModal open={showPinSetup} onOpenChange={setShowPinSetup} onSuccess={() => { setHasPin(true); setShowPinSetup(false); setShowPin(true); }} />
+      <Dialog open={showPin} onOpenChange={setShowPin}>
+        <DialogContent className="sm:max-w-md"><DialogHeader><DialogTitle className="flex items-center gap-2"><Shield className="h-5 w-5" />Confirm withdrawal</DialogTitle></DialogHeader><PinInput onComplete={submitWithdrawal} onCancel={() => setShowPin(false)} title="Enter PIN" subtitle={`Confirm ${amount} USD in ${selectedToken?.symbol ?? 'crypto'}`} error={pinError} isLoading={isProcessing} /></DialogContent>
+      </Dialog>
     </div>
   );
 }

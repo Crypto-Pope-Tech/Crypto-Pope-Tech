@@ -77,29 +77,18 @@ export function SwapPage({ onToast }: SwapPageProps) {
 
     setIsSwapping(true);
     try {
-      // Use trade edge function for swap
-      const { data, error } = await supabase.functions.invoke('create-trade-order', {
+      if (!navigator.onLine) throw new Error('Swaps are unavailable offline');
+      if (!fromHolding || num > fromHolding.total_qty) throw new Error(`Insufficient ${fromToken.symbol} balance`);
+      const { data, error } = await supabase.functions.invoke('money-movement', {
         body: {
-          token: fromToken.symbol,
-          side: 'sell',
-          fiat_amount: num * fromToken.price,
-          price: fromToken.price,
+          action: 'swap',
+          from_token: fromToken.symbol,
+          to_token: toToken.symbol,
+          from_amount: num,
         },
       });
-
       if (error) throw error;
-
-      // Buy the target token
-      const { error: err2 } = await supabase.functions.invoke('create-trade-order', {
-        body: {
-          token: toToken.symbol,
-          side: 'buy',
-          fiat_amount: num * fromToken.price,
-          price: toToken.price,
-        },
-      });
-
-      if (err2) throw err2;
+      if (data?.error) throw new Error(data.error);
 
       setIsSuccess(true);
       setTimeout(() => {
@@ -108,8 +97,8 @@ export function SwapPage({ onToast }: SwapPageProps) {
         onToast(`Swapped ${fromAmount} ${fromToken.symbol} → ${toAmount} ${toToken.symbol}`, 'success');
         loadData();
       }, 1500);
-    } catch (e: any) {
-      onToast(e.message || 'Swap failed', 'error');
+    } catch (e: unknown) {
+      onToast(e instanceof Error ? e.message : 'Swap failed', 'error');
     } finally {
       setIsSwapping(false);
     }
@@ -241,7 +230,7 @@ export function SwapPage({ onToast }: SwapPageProps) {
 
             <Button
               onClick={handleSwap}
-              disabled={!fromAmount || parseFloat(fromAmount) <= 0 || isSwapping || !fromToken || !toToken}
+              disabled={!navigator.onLine || !fromAmount || parseFloat(fromAmount) <= 0 || isSwapping || !fromToken || !toToken || Boolean(fromHolding && parseFloat(fromAmount) > fromHolding.total_qty)}
               className="w-full h-14 rounded-2xl btn-accent text-base font-semibold"
             >
               {isSwapping ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Swap'}
