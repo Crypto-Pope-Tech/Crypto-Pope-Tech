@@ -22,7 +22,7 @@ export default function Home() {
         <div className="relative z-10 text-center text-white max-w-6xl mx-auto px-4">
           <div className="space-y-8">
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-white">
-              Soundzy World Global
+              Pope Technologies
             </h1>
             
             <p className="text-lg md:text-xl text-white/90 max-w-4xl mx-auto leading-relaxed">
@@ -106,7 +106,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* About SWG Section - With Professional Image */}
+      {/* About PT Section - With Professional Image */}
       <section className="py-20 px-4 bg-muted/30">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -117,7 +117,7 @@ export default function Home() {
                 <div className="relative overflow-hidden rounded-2xl shadow-2xl">
                   <img 
                     src="/images/studio-interior.jpg" 
-                    alt="Soundzy World Global Professional Studio"
+                    alt="Pope Technologies Professional Studio"
                     className="w-full h-80 object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
@@ -132,11 +132,11 @@ export default function Home() {
               </Badge>
               
               <h2 className="text-3xl md:text-5xl font-bold mb-6">
-                About Soundzy World Global
+                About Pope Technologies
               </h2>
               
               <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-                Soundzy World Global is officially registered with the Corporate Affairs Commission (CAC) 
+                Pope Technologies is officially registered with the Corporate Affairs Commission (CAC) 
                 and holds all necessary permits for professional entertainment services in Nigeria.
               </p>
               

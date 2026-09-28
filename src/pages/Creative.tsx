@@ -146,7 +146,7 @@ export default function Creative() {
             <div className="flex justify-center">
               <img 
                 src="/lovable-uploads/3931db77-5e3e-47bc-aebb-1b0fb9113a3f.png" 
-                alt="Soundzy World Global Services"
+                alt="Pope Technologies Services"
                 className="max-w-full h-auto rounded-lg shadow-lg"
               />
             </div>
