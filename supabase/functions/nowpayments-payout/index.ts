@@ -1,10 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
-};
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { z } from "npm:zod@3.25.76";
 
 const NOWPAYMENTS_API_URL = 'https://api.nowpayments.io/v1';
 
@@ -26,6 +23,13 @@ interface PayoutRequest {
   address: string;
   pin: string;
 }
+
+const PayoutSchema = z.object({
+  amount: z.number().positive().finite(),
+  currency: z.string().min(1).max(20),
+  address: z.string().min(1).max(255),
+  pin: z.string().regex(/^\d{6}$/),
+});
 
 async function hashPin(pin: string): Promise<string> {
   const encoder = new TextEncoder();
@@ -63,7 +67,9 @@ serve(async (req) => {
       throw new Error('Unauthorized');
     }
 
-    const { amount, currency, address, pin } = await req.json() as PayoutRequest;
+    const parsed = PayoutSchema.safeParse(await req.json());
+    if (!parsed.success) return new Response(JSON.stringify({ success: false, error: 'Invalid withdrawal details' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    const { amount, currency, address, pin } = parsed.data as PayoutRequest;
 
     // Validate input
     if (!amount || amount <= 0) {
