@@ -86,7 +86,7 @@ export function useChatService() {
     
     if (lowerMessage.includes('showreel') || lowerMessage.includes('video') || lowerMessage.includes('tape')) {
       return {
-        content: "Sure thing! Here are some of DJ Soundzy's iconic mixes:\n\n🎵 Flashback Mix (2024) — 10 minutes\n🎵 Weekend Vibes (2025) — 8 minutes\n🎵 Festival Energy (2024) — 12 minutes\n\nWant me to stream one right here for you? Just tap the one you're curious about.",
+        content: "Sure thing! Here are some of DJ Pope's iconic mixes:\n\n🎵 Flashback Mix (2024) — 10 minutes\n🎵 Weekend Vibes (2025) — 8 minutes\n🎵 Festival Energy (2024) — 12 minutes\n\nWant me to stream one right here for you? Just tap the one you're curious about.",
         quickReplies: ['Play Flashback Mix', 'Weekend Vibes', 'Festival Energy', 'All Showreels'],
         intent: 'media_request',
         confidence: 0.95

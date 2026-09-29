@@ -38,7 +38,8 @@ export function usePushNotifications() {
         // Check if already subscribed
         if (user) {
           try {
-            const registration = await navigator.serviceWorker.ready;
+            const registration = await navigator.serviceWorker.getRegistration('/notifications/');
+            if (!registration) throw new Error('Notification service is unavailable');
             const pm = (registration as any).pushManager;
             if (pm) {
               const subscription = await pm.getSubscription();
@@ -78,7 +79,8 @@ export function usePushNotifications() {
       if (!permissionGranted) return false;
 
       // Register service worker if not already registered
-      const registration = await navigator.serviceWorker.ready;
+      const registration = await navigator.serviceWorker.getRegistration('/notifications/');
+      if (!registration) return false;
       const pm = (registration as any).pushManager;
       if (!pm) return false;
 
@@ -119,7 +121,8 @@ export function usePushNotifications() {
     if (!isSupported || !user) return false;
 
     try {
-      const registration = await navigator.serviceWorker.ready;
+      const registration = await navigator.serviceWorker.getRegistration('/notifications/');
+      if (!registration) return false;
       const pm = (registration as any).pushManager;
       const subscription = pm ? await pm.getSubscription() : null;
 

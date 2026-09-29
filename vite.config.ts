@@ -26,12 +26,12 @@ export default defineConfig(({ mode }) => ({
         globPatterns: ["**/*.{js,css,html,png,ico,svg,woff2}"],
         runtimeCaching: [
           {
-            urlPattern: ({ request, url }) => request.mode === "navigate" && url.origin === self.location.origin && !url.pathname.startsWith("/~oauth"),
+            urlPattern: ({ request, sameOrigin, url }) => request.mode === "navigate" && sameOrigin && !url.pathname.startsWith("/~oauth"),
             handler: "NetworkFirst",
             options: { cacheName: "cryptopope-pages", networkTimeoutSeconds: 4 },
           },
           {
-            urlPattern: ({ url }) => url.origin === self.location.origin && /\/assets\/.*\.[a-f0-9]+\.(js|css)$/.test(url.pathname),
+            urlPattern: ({ sameOrigin, url }) => sameOrigin && /\/assets\/.*\.[a-f0-9]+\.(js|css)$/.test(url.pathname),
             handler: "CacheFirst",
             options: { cacheName: "cryptopope-assets" },
           },

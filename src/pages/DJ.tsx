@@ -48,7 +48,7 @@ export default function DJ() {
               DJ Entertainment
             </Badge>
             <h1 className="text-5xl md:text-6xl font-bold mb-4 leading-tight">
-              DJ Soundzy
+              DJ Pope
             </h1>
             <p className="text-2xl md:text-3xl mb-2 text-accent font-semibold">
               aka Odogwu Na Vibes
@@ -65,7 +65,7 @@ export default function DJ() {
                   target="_blank" 
                   rel="noopener noreferrer"
                 >
-                  Book DJ Soundzy
+                  Book DJ Pope
                 </a>
               </Button>
               <Button variant="outline" size="xl" className="bg-white/10 border-white/30 text-white hover:bg-white/20">
@@ -77,7 +77,7 @@ export default function DJ() {
           <div className="flex justify-center">
             <img 
               src="/lovable-uploads/908ec127-5e76-4301-84c0-34eddfc15eb2.png" 
-              alt="DJ Soundzy Logo"
+              alt="DJ Pope Logo"
               className="max-w-full h-auto max-h-96 object-contain"
             />
           </div>
@@ -88,9 +88,9 @@ export default function DJ() {
       <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Meet DJ Soundzy</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">Meet DJ Pope</h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              With over 7 years of experience in the entertainment industry, DJ Soundzy 
+              With over 7 years of experience in the entertainment industry, DJ Pope 
               (aka Odogwu Na Vibes) has become one of the most sought-after DJs in the region. 
               Known for reading the crowd and creating unforgettable musical experiences, 
               he brings energy and professionalism to every event.
@@ -168,7 +168,7 @@ export default function DJ() {
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">Recent Gigs & Showreels</h2>
             <p className="text-lg text-muted-foreground">
-              Experience the energy of DJ Soundzy's performances
+              Experience the energy of DJ Pope's performances
             </p>
           </div>
           
@@ -180,7 +180,7 @@ export default function DJ() {
                 </div>
                 <h3 className="font-semibold mb-2">Latest Performance Highlights</h3>
                 <p className="text-sm text-muted-foreground">
-                  Watch DJ Soundzy in action at recent events and club performances
+                  Watch DJ Pope in action at recent events and club performances
                 </p>
               </CardContent>
             </Card>
@@ -205,7 +205,7 @@ export default function DJ() {
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">Press & Nollywood Work</h2>
           <p className="text-lg text-muted-foreground mb-8">
-            DJ Soundzy is officially licensed to work in Nollywood productions and 
+            DJ Pope is officially licensed to work in Nollywood productions and 
             is a certified member of professional entertainment associations.
           </p>
           
@@ -248,9 +248,9 @@ export default function DJ() {
       {/* Booking CTA */}
       <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Book DJ Soundzy</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">Book DJ Pope</h2>
           <p className="text-lg text-muted-foreground mb-8">
-            Ready to make your event unforgettable? Contact DJ Soundzy for professional 
+            Ready to make your event unforgettable? Contact DJ Pope for professional 
             entertainment that will keep your guests talking.
           </p>
           
@@ -265,7 +265,7 @@ export default function DJ() {
               </a>
             </Button>
             <Button variant="outline" size="xl" asChild>
-              <a href="mailto:soundzybeatz@gmail.com">
+              <a href="https://wa.me/2348166687167">
                 Email Inquiry
               </a>
             </Button>

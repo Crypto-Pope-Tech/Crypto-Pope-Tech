@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const WATCHLIST_KEY = 'swg_token_watchlist_v1';
+const WATCHLIST_KEY = 'cryptopope_token_watchlist_v1';
 const DEFAULT_WATCHLIST = ['BTC', 'ETH', 'SOL'];
 
 export function useWatchlist() {

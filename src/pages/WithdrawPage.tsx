@@ -131,8 +131,6 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
     return selectedToken.balance * selectedToken.price;
   };
   
-  const fee = parseFloat(amount) * 0.01 || 0;
-  const netAmount = (parseFloat(amount) || 0) - fee;
   const cryptoAmount = selectedToken && selectedToken.price > 0 
     ? (parseFloat(amount) || 0) / selectedToken.price 
     : 0;
@@ -165,13 +163,14 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
   const submitWithdrawal = async (pin: string) => {
     if (!selectedToken) return;
     const usdAmount = parseFloat(amount);
+    const tokenAmount = selectedToken.price > 0 ? usdAmount / selectedToken.price : 0;
     setIsProcessing(true);
 
     try {
       // Create withdrawal request via edge function
       const { data, error } = await supabase.functions.invoke('nowpayments-payout', {
         body: {
-          amount: usdAmount,
+          amount: tokenAmount,
           currency: selectedToken.symbol.toLowerCase(),
           address: externalWallet,
           pin,
@@ -345,19 +344,16 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
                   <span className="text-muted-foreground">Amount</span>
                   <span className="font-medium">${parseFloat(amount).toFixed(2)}</span>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Network Fee (1%)</span>
-                  <span className="font-medium text-destructive">-${fee.toFixed(2)}</span>
-                </div>
                 <div className="border-t border-border pt-3 flex items-center justify-between">
-                  <span className="font-semibold">You'll receive</span>
+                  <span className="font-semibold">Requested amount</span>
                   <div className="text-right">
-                    <p className="font-bold text-lg">${netAmount.toFixed(2)}</p>
+                    <p className="font-bold text-lg">${parseFloat(amount).toFixed(2)}</p>
                     <p className="text-sm text-accent">
-                      ≈ {(cryptoAmount * 0.99).toFixed(6)} {selectedToken?.symbol}
+                      ≈ {cryptoAmount.toFixed(6)} {selectedToken?.symbol}
                     </p>
                   </div>
                 </div>
+                <p className="text-xs text-muted-foreground">The final network fee is confirmed during approval.</p>
               </motion.div>
             )}
             

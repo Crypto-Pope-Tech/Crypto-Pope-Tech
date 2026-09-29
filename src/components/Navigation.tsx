@@ -72,7 +72,7 @@ export const Navigation = () => {
         asChild
       >
         <a 
-          href="mailto:soundzybeatz@gmail.com"
+          href="https://wa.me/2348166687167"
           className="flex items-center gap-2"
         >
           <Phone className="h-4 w-4" />
