@@ -131,8 +131,6 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
     return selectedToken.balance * selectedToken.price;
   };
   
-  const fee = parseFloat(amount) * 0.01 || 0;
-  const netAmount = (parseFloat(amount) || 0) - fee;
   const cryptoAmount = selectedToken && selectedToken.price > 0 
     ? (parseFloat(amount) || 0) / selectedToken.price 
     : 0;
@@ -141,7 +139,6 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
     if (!user || !session || !selectedToken) return;
     
     const usdAmount = parseFloat(amount);
-    const tokenAmount = selectedToken.price > 0 ? usdAmount / selectedToken.price : 0;
     if (isNaN(usdAmount) || usdAmount <= 0) {
       onToast('Please enter a valid amount', 'error');
       return;
@@ -166,6 +163,7 @@ export function WithdrawPage({ onToast }: WithdrawPageProps) {
   const submitWithdrawal = async (pin: string) => {
     if (!selectedToken) return;
     const usdAmount = parseFloat(amount);
+    const tokenAmount = selectedToken.price > 0 ? usdAmount / selectedToken.price : 0;
     setIsProcessing(true);
 
     try {
