@@ -34,7 +34,7 @@ export default function Home() {
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
               <Button variant="whatsapp" size="xl" asChild className="group">
-                <a href="https://wa.me/2348166687167?text=Hi,%20I'm%20interested%20in%20Soundzy%20World%20Global%20services.%20Can%20you%20help%20me?" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
+                <a href="https://wa.me/2348166687167?text=Hi,%20I'm%20interested%20in%20Pope%20Technologies%20services.%20Can%20you%20help%20me?" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
                   <img src="/lovable-uploads/129af1b2-fe79-4aaf-8b75-413d18cea6ab.png" alt="WhatsApp" className="w-5 h-5" />
                   Book on WhatsApp
                 </a>
@@ -231,7 +231,7 @@ export default function Home() {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button variant="whatsapp" size="xl" asChild className="group">
-              <a href="https://wa.me/2348166687167?text=Hi,%20I'm%20interested%20in%20Soundzy%20World%20Global%20services.%20Can%20you%20help%20me?" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
+              <a href="https://wa.me/2348166687167?text=Hi,%20I'm%20interested%20in%20Pope%20Technologies%20services.%20Can%20you%20help%20me?" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
                 <img src="/lovable-uploads/129af1b2-fe79-4aaf-8b75-413d18cea6ab.png" alt="WhatsApp" className="w-5 h-5" />
                 WhatsApp +234 816 668 7167
               </a>
