@@ -57,7 +57,7 @@ export const HeroSection = ({
               className="bg-white/10 border-white/30 text-white hover:bg-white/20"
             >
               <a 
-                href="mailto:soundzybeatz@gmail.com"
+                href="https://wa.me/2348166687167"
                 className="flex items-center gap-3"
               >
                 <Phone className="h-5 w-5" />

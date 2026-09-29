@@ -271,7 +271,7 @@ export default function Creative() {
               </a>
             </Button>
             <Button variant="outline" size="xl" asChild>
-              <a href="mailto:soundzybeatz@gmail.com">
+              <a href="https://wa.me/2348166687167">
                 Email Project Brief
               </a>
             </Button>

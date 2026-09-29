@@ -238,9 +238,9 @@ export default function Home() {
             </Button>
             
             <Button variant="premium" size="xl" asChild className="group">
-              <a href="mailto:soundzybeatz@gmail.com" className="flex items-center gap-3">
+              <a href="https://wa.me/2348166687167" className="flex items-center gap-3">
                 <Mail className="h-5 w-5" />
-                soundzybeatz@gmail.com
+                +234 816 668 7167
               </a>
             </Button>
           </div>

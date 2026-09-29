@@ -1,6 +1,6 @@
 const COINGECKO_API = 'https://api.coingecko.com/api/v3';
-const MARKET_CACHE_KEY = 'swg_market_assets_v2';
-const CHART_CACHE_PREFIX = 'swg_market_chart_v2_';
+const MARKET_CACHE_KEY = 'cryptopope_market_assets_v2';
+const CHART_CACHE_PREFIX = 'cryptopope_market_chart_v2_';
 const CACHE_TTL = 120_000;
 const CHART_CACHE_TTL = 300_000;
 
@@ -50,7 +50,7 @@ const writeCache = (key: string, data: unknown) => {
   try { localStorage.setItem(key, JSON.stringify({ timestamp: Date.now(), data })); } catch { /* ignore */ }
 };
 
-export const logoCacheKey = (symbol: string) => `swg_logo_${symbol.toUpperCase()}`;
+export const logoCacheKey = (symbol: string) => `cryptopope_logo_${symbol.toUpperCase()}`;
 export const cacheTokenLogo = (symbol: string, url: string) => writeCache(logoCacheKey(symbol), url);
 export const getCachedTokenLogo = (symbol: string) => readCache<string>(logoCacheKey(symbol), 7 * 24 * 60 * 60 * 1000);
 

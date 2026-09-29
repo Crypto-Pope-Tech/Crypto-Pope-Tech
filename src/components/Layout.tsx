@@ -75,7 +75,7 @@ export const Layout = ({ children }: LayoutProps) => {
               <h3 className="font-semibold mb-6 text-lg">Quick Links</h3>
               <ul className="space-y-3 text-sm text-muted-foreground">
                 <li><a href="/" className="hover:text-primary transition-colors">Pope Technologies</a></li>
-                <li><a href="/dj" className="hover:text-primary transition-colors">Soundzy Entertainment</a></li>
+                <li><a href="/dj" className="hover:text-primary transition-colors">Pope Entertainment</a></li>
                 <li><a href="/creative" className="hover:text-primary transition-colors">Creative Services</a></li>
                 <li><a href="/shop" className="hover:text-primary transition-colors">Equipment Shop</a></li>
               </ul>
@@ -97,7 +97,7 @@ export const Layout = ({ children }: LayoutProps) => {
                 </div>
                 <div>
                   <p className="font-medium text-foreground">Email</p>
-                  <p>soundzybeatz@gmail.com</p>
+                  <p>+234 816 668 7167</p>
                 </div>
               </div>
               
@@ -106,7 +106,7 @@ export const Layout = ({ children }: LayoutProps) => {
                 <h4 className="font-semibold mb-4 text-sm">Follow Us</h4>
                 <div className="flex items-center gap-4">
                   <a 
-                    href="https://www.youtube.com/@soundzyofficial6917?si=pYlzXM16pSDNONWZ"
+                    href="https://wa.me/2348166687167"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-8 h-8 hover:scale-110 transition-transform"
@@ -118,7 +118,7 @@ export const Layout = ({ children }: LayoutProps) => {
                     />
                   </a>
                   <a 
-                    href="https://www.tiktok.com/@soundzyofficial?_t=ZS-8zOWgJ6vZS4&_r=1"
+                    href="https://wa.me/2348166687167"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-8 h-8 hover:scale-110 transition-transform"
