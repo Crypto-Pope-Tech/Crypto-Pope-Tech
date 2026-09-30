@@ -63,6 +63,13 @@ jobs:
             -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
 
+      - name: Rename app bundle files
+        run: |
+          for f in android/app/build/outputs/bundle/*/*.aab; do
+            [ -e "$f" ] || continue
+            mv "$f" "$(dirname "$f")/Crypto-Pope-$(basename "$(dirname "$f")").aab"
+          done
+
       - name: Upload app files
         uses: actions/upload-artifact@v4
         with:
@@ -70,3 +77,4 @@ jobs:
           path: |
             android/app/build/outputs/apk/**/*.apk
             android/app/build/outputs/bundle/**/*.aab
+
