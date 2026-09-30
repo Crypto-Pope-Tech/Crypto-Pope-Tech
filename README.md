@@ -1,73 +1,24 @@
-# Welcome to your Lovable project
+# Crypto Pope By Pope Technologies
 
-## Project info
+JSON Prompt (paste into Lovable) { "project_name": "Soundzy World Global (SWG) - Official Website", "description": "A professional, image-rich 4-page website for Soundzy World Global. Use Supabase for auth, database, storage, and admin dashboard. Include live chat and an admin CMS. Clean modern international design. Use the uploaded images exactly as instructed and add high-quality stock hero images where requested.", "platform": "Lovable", "notes_for_builder": "Follow Lovable best practices for Supabase integration. Connect Supabase during setup so auth, storage, and RLS can be configured. Use responsive layouts, accessible HTML, and semantic sections. Use the brand's logo (uploaded_image_1) for header and favicon. Make CTAs WhatsApp and Email first choice.", "design_style": { "visual_direction": "Professional. Modern. Minimalist with bold imagery and strong contrast. 'Foreign' polished feel for international clients. Large hero with full-bleed photo. Generous white space. Clear visual hierarchy.", "typography": "No preferred fonts provided. Use a neutral sans for headings and a readable sans for body. Provide font pairing suggestions.", "colors": "Use brand colors from uploaded assets if provided. Provide a neutral accent palette for calls to action.", "tone": "Confident. Warm. Business-class. Energetic for DJ sections." }, "auth_and_backend": { "supabase": { "use_supabase": true, "auth": { "enable_email_login": true, "enable_oauth_providers": ["google"], "magic_link": false, "session_management": true, "user_profiles_table": "users", "profile_fields": ["full_name", "role", "phone", "whatsapp_number", "bio", "avatar_url"] }, "storage": { "media_bucket": "site_media", "public_media_rules": "images for pages", "private_media_rules": "admin uploads and client docs" }, "database_requirements": { "products_table": "products (id,name,sku,price,stock,images[],description,category)", "orders_table": "orders (id,user_id,items[],total,status,created_at)", "blog_table": "posts (id,title,slug,body,author_id,featured_image,tags,published_at)", "events_table": "events (id,title,date,location,description,images[])", "messages_table": "chat_messages (id,from_user,to_admin,body,timestamp,metadata)", "roles_table": "roles (admin,editor,shop_manager,dj_manager)", "rls": "Apply Row Level Security for orders and admin-only tables" }, "edge_functions": "optional serverless functions for payment webhooks and sync" }, "admin_dashboard": { "enabled": true, "roles": ["super_admin","content_editor","shop_manager"], "features": ["product CRUD","order management","blog editor with rich text","media library","user management","site settings","view chat transcripts"], "auth_required": true, "dashboard_path": "/admin" } }, "live_chat_bot": { "goal": "Provide real-time support and capture leads. Save transcripts to Supabase messages_table.", "implementation_options": ["Lovable chat widget that stores to Supabase","or integrate Tawk.to / Crisp / Intercom and mirror transcripts to Supabase"], "bot_features": ["greet by name if email/whatsapp known","collect name, phone, email, enquiry type","fast connect to WhatsApp channel","auto-create lead record in Supabase"], "privacy": "Store chat transcripts securely. Show opt-in checkbox if collecting personal data." }, "pages": [ { "name": "Home", "path": "/", "purpose": "Main overview of general services and brand trust. Primary WhatsApp CTA. Fast load hero.", "hero": { "type": "full-bleed image", "image": "use_stock_hero_high_quality. Also include shortcode to fetch Unsplash image for entertainment/production hero", "headline": "Soundzy World Global. Redefining entertainment and general services worldwide.", "subheadline": "Event production. Music production. Equipment deals. Media and branding solutions.", "primary_cta": {"label":"Send WhatsApp","action":"whatsapp:+2348166687167"}, "secondary_cta": {"label":"Email Us","action":"mailto:soundzybeatz@gmail.com"} }, "sections": [ {"id":"about","title":"About SWG","content_source":"use provided About copy. Include founding year 2017. Display CAC RC 7304047 badge."}, {"id":"services_preview","title":"Key Services","layout":"icon-grid","items":["DJ Services","Sound Engineering","Event Production","Music Production","Stage Lights & Equipment","Sound Installation","Film Making & Video Editing","Online Promotion","Web & Graphic Design","Printing & Press"]}, {"id":"featured_credentials","title":"Credentials","content":["CAC registration image: uploaded_image_4","Nollywood work permit images (uploaded)","AMPSOMI membership image if provided"], "layout":"carousel"}, {"id":"testimonials","title":"Client Reviews","layout":"carousel","note":"Allow admin to add reviews"}, {"id":"soundzy_tv_block","title":"Soundzy World TV","note":"Embed YouTube/FB/TikTok channels placeholder. Show 'Coming soon' until links are live."}, {"id":"footer_cta","title":"Book a Service","cta":"Open booking modal or lead form capturing name, phone, service_type, preferred_date"} ] }, { "name": "DJ & Entertainment", "path": "/dj", "purpose": "Showcase DJ Soundzy as a separate brand. Use DJ assets and vibe imagery. Include event booking flow and samples.", "hero": {"image":"uploaded_image_2","headline":"DJ Soundzy aka Odogwu Na Vibes","subheadline":"High energy DJ sets. Hype man. MC. Event-ready."}, "sections": [ {"id":"bio","title":"DJ Bio","content":"Use short bio for DJ Soundzy. Include WhatsApp contact and booking instructions."}, {"id":"gigs","title":"Recent Gigs & Showreels","content_source":"video embeds and short clips. Admin can upload videos to Supabase storage."}, {"id":"services","title":"DJ Services","list":["Wedding DJ","Club Nights","Corporate Events","MC / Hype Man","Live Sound Engineering"]}, {"id":"press_and_credentials","title":"Press & Nollywood Work","images":["uploaded_image_4"],"notes":"Link to Nollywood certificates and membership"} ] }, { "name":"Studio & Creative Services", "path":"/creative", "purpose":"Web design, Graphics, Printing & Online Promotion and blog hub.", "hero":{"image":"uploaded_image_3","headline":"Design, Promotion, Print and Web","subheadline":"Full creative stack for brands and artists."}, "sections":[ {"id":"services_list","title":"Services","list":["Web Design","Graphic Design","Music Promotion","Video Editing","Printing & Press","Online Promotion Packages"]}, {"id":"portfolio","title":"Portfolio","layout":"masonry","note":"Use many high-quality images pulled from site library plus uploaded_image_5 and uploaded_image_6 in portfolio items as directed."}, {"id":"blog","title":"Blog","layout":"list","features":"category tags, author, read time, social share"} ] }, { "name":"Shop & Equipment", "path":"/shop", "purpose":"Ecommerce for musical equipment and stage gear. Product pages and checkout.", "features":["product listing with variants","cart and checkout","order confirmation emails","admin product CRUD via dashboard","payment methods placeholder for Paystack and Flutterwave integration if needed"], "hero":{"image":"use_site_image_bank_or_stock_for_shop","headline":"Buy Pro Audio and Stage Gear","subheadline":"Speakers. Mixers. Lights. Full installs available."} } ], "special_sections": { "cac_registration": { "title":"Official Registration & Credentials", "purpose":"Display business registration and permits.", "images":[ "uploaded_image_4" ], "content":"Show CAC registration number RC 7304047. Include short verification text and scan-to-download button." }, "soundzy_world_tv_space": { "title":"Soundzy World TV", "purpose":"Channel hub. Placeholder pages for YouTube, Facebook, TikTok links. Admin can paste channel URLs later." } }, "image_usage_and_mapping": { "uploaded_image_1":"Use as primary company logo across header, footer, and favicon", "uploaded_image_2":"Use as the DJ hero and DJ page banner", "uploaded_image_3":"Use as a hero or background on Studio & Creative Services page", "uploaded_image_4":"Use in CAC Registration and credentials section. Display as verified document image", "uploaded_image_5":"Use in portfolio/gallery items anywhere appropriate", "uploaded_image_6":"Use in portfolio/gallery items anywhere appropriate", "stock_images":"Add lots of high-quality stock images from site library or Unsplash for hero and section art. Do not replace or alter the uploaded images. Use them only where instructed." }, "seo_and_meta": { "meta_title":"Soundzy World Global | Entertainment. Production. Equipment.", "meta_description":"Soundzy World Global (SWG) offers event production, music production, DJ services, equipment sales, web and graphic design. Contact via WhatsApp +2348166687167.", "og_image":"generate_site_og_image using logo and hero", "schema_org":"LocalBusiness with openingHours and sameAs social links" }, "accessibility_and_performance": { "accessibility":"Images must have alt text. Use semantic headings. Keyboard navigable menus.", "performance":"Optimize hero images. Lazy load below the fold. Use CDN when deploying exported site." }, "deployment_and_export": { "export_to_github":"enable GitHub sync if you want to own code", "custom_domain":"Pro plan feature. Configure once domain is ready", "pricing_hint":"Lovable has free and paid tiers. If you need custom domain or private projects, select Pro or Business plans." }, "admin_todo_after_generation": [ "Connect Supabase and complete env variables as prompted by Lovable.", "Upload final brand assets (SVG logo, PNGs, fonts if any).", "Paste Soundzy World TV channel links when ready. Admin will replace the placeholders.", "Add product inventory and pricing in admin dashboard.", "Set up payment provider (Paystack or Flutterwave) and test checkout flows.", "Configure chatbot provider and map transcripts to Supabase." ], "contact_and_cta": { "primary_contact":"WhatsApp +2348166687167", "email":"soundzybeatz@gmail.com", "admin_notes":"Show permission to publish contact when rendering contact cards." }, "extra_instructions_for_lovable_agent": "When building, produce a professional hero image option and three alternate hero crops. Build an admin CMS for blog, products, and media. Keep DJ and Company brands clearly separated. Where copy is required, generate sample copy but mark it as draft for admin to approve." }
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+This project was built with [Lovable](https://lovable.dev).
 
-## How can I edit this code?
+## Build with Lovable
 
-There are several ways of editing your application.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/e5a285f9-7126-4436-89dc-a1915d691b70).
 
-**Use Lovable**
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Development
 
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
+git clone <this-repository-url>
+cd <repository-name>
 npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
