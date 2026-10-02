@@ -22,8 +22,6 @@ interface BotStrategy {
   name: string;
   description: string;
   riskLevel: 'low' | 'medium' | 'high';
-  dailyReturn: string;
-  winRate: string;
   isActive: boolean;
   icon: any;
   pair: string;
@@ -31,14 +29,12 @@ interface BotStrategy {
   stopLoss: string;
 }
 
-const defaultStrategies: BotStrategy[] = [
+const availableStrategies: BotStrategy[] = [
   {
     id: 'dca',
     name: 'DCA Bot',
     description: 'Dollar-cost averaging — automatically buy at regular intervals to reduce timing risk.',
     riskLevel: 'low',
-    dailyReturn: '0.5-2%',
-    winRate: '78%',
     isActive: false,
     icon: Repeat,
     pair: 'BTCUSDT',
@@ -50,8 +46,6 @@ const defaultStrategies: BotStrategy[] = [
     name: 'Grid Trading',
     description: 'Place buy/sell grid orders to profit from market volatility within a price range.',
     riskLevel: 'medium',
-    dailyReturn: '1-5%',
-    winRate: '72%',
     isActive: false,
     icon: Grid3X3,
     pair: 'ETHUSDT',
@@ -63,8 +57,6 @@ const defaultStrategies: BotStrategy[] = [
     name: 'Momentum Bot',
     description: 'Follow strong market trends using RSI and MACD indicators from Binance data.',
     riskLevel: 'medium',
-    dailyReturn: '2-8%',
-    winRate: '65%',
     isActive: false,
     icon: TrendingUp,
     pair: 'SOLUSDT',
@@ -76,8 +68,6 @@ const defaultStrategies: BotStrategy[] = [
     name: 'Arbitrage Bot',
     description: 'Exploit price differences across trading pairs on Binance for low-risk profit.',
     riskLevel: 'low',
-    dailyReturn: '0.3-1%',
-    winRate: '92%',
     isActive: false,
     icon: ArrowUpDown,
     pair: 'BNBUSDT',
@@ -89,8 +79,6 @@ const defaultStrategies: BotStrategy[] = [
     name: 'Scalping Bot',
     description: 'High-frequency trades on small price movements using Binance WebSocket feeds.',
     riskLevel: 'high',
-    dailyReturn: '3-15%',
-    winRate: '58%',
     isActive: false,
     icon: Zap,
     pair: 'BTCUSDT',
@@ -101,7 +89,7 @@ const defaultStrategies: BotStrategy[] = [
 
 export function TradingBotPage({ onToast }: TradingBotPageProps) {
   const { user } = useAuth();
-  const [bots, setBots] = useState<BotStrategy[]>(defaultStrategies);
+  const [bots, setBots] = useState<BotStrategy[]>(availableStrategies);
   const [selectedBot, setSelectedBot] = useState<string | null>(null);
   const [recentTrades, setRecentTrades] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -331,15 +319,8 @@ export function TradingBotPage({ onToast }: TradingBotPageProps) {
                   </p>
 
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="text-center">
-                        <p className="text-xs text-muted-foreground">Daily Return</p>
-                        <p className="text-sm font-medium text-accent">{bot.dailyReturn}</p>
-                      </div>
-                      <div className="text-center">
-                        <p className="text-xs text-muted-foreground">Win Rate</p>
-                        <p className="text-sm font-medium">{bot.winRate}</p>
-                      </div>
+                    <div className="text-xs text-muted-foreground">
+                      Live performance appears after real trades are recorded.
                     </div>
                     <Button
                       variant="ghost"
