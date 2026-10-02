@@ -6,8 +6,8 @@
 
 export const CONFIG = {
   // Feature toggles
-  ENABLE_ADMIN_MOCK: true,
-  USE_REAL_API: false,
+  ENABLE_ADMIN_MOCK: false,
+  USE_REAL_API: true,
   
   // API Configuration
   API_BASE_URL: import.meta.env.VITE_API_BASE_URL || 'https://api.cryptopope.app',
