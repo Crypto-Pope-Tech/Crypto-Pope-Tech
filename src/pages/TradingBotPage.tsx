@@ -89,7 +89,7 @@ const availableStrategies: BotStrategy[] = [
 
 export function TradingBotPage({ onToast }: TradingBotPageProps) {
   const { user } = useAuth();
-  const [bots, setBots] = useState<BotStrategy[]>(defaultStrategies);
+  const [bots, setBots] = useState<BotStrategy[]>(availableStrategies);
   const [selectedBot, setSelectedBot] = useState<string | null>(null);
   const [recentTrades, setRecentTrades] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -319,15 +319,8 @@ export function TradingBotPage({ onToast }: TradingBotPageProps) {
                   </p>
 
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="text-center">
-                        <p className="text-xs text-muted-foreground">Daily Return</p>
-                        <p className="text-sm font-medium text-accent">{bot.dailyReturn}</p>
-                      </div>
-                      <div className="text-center">
-                        <p className="text-xs text-muted-foreground">Win Rate</p>
-                        <p className="text-sm font-medium">{bot.winRate}</p>
-                      </div>
+                    <div className="text-xs text-muted-foreground">
+                      Live performance appears after real trades are recorded.
                     </div>
                     <Button
                       variant="ghost"
