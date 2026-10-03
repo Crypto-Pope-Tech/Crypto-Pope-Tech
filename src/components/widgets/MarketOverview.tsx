@@ -1,42 +1,28 @@
 import { motion } from 'framer-motion';
 import { Globe, DollarSign, BarChart3, Activity } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useEffect, useState } from 'react';
+import { fetchMarketAssets, type MarketAsset } from '@/lib/marketData';
 
 interface MarketOverviewProps {
   className?: string;
 }
 
 export function MarketOverview({ className }: MarketOverviewProps) {
-  // Simulated market data - in production this would come from an API
+  const [assets, setAssets] = useState<MarketAsset[]>([]);
+
+  useEffect(() => {
+    fetchMarketAssets(['BTC', 'ETH', 'USDT']).then(setAssets).catch(() => setAssets([]));
+  }, []);
+
+  const marketCap = assets.reduce((sum, asset) => sum + (asset.marketCap || 0), 0);
+  const volume = assets.reduce((sum, asset) => sum + (asset.volume24h || 0), 0);
+  const btc = assets.find((asset) => asset.symbol === 'BTC');
   const stats = [
-    {
-      label: 'Total Market Cap',
-      value: '$2.45T',
-      change: '+2.34%',
-      isPositive: true,
-      icon: Globe,
-    },
-    {
-      label: '24h Volume',
-      value: '$98.7B',
-      change: '+5.67%',
-      isPositive: true,
-      icon: BarChart3,
-    },
-    {
-      label: 'BTC Dominance',
-      value: '52.3%',
-      change: '-0.42%',
-      isPositive: false,
-      icon: DollarSign,
-    },
-    {
-      label: 'Active Coins',
-      value: '12,847',
-      change: '+24',
-      isPositive: true,
-      icon: Activity,
-    },
+    { label: 'Tracked market cap', value: marketCap ? `$${(marketCap / 1e9).toFixed(2)}B` : 'Unavailable', change: btc ? `${btc.change24h >= 0 ? '+' : ''}${btc.change24h.toFixed(2)}%` : '—', isPositive: (btc?.change24h || 0) >= 0, icon: Globe },
+    { label: '24h volume', value: volume ? `$${(volume / 1e9).toFixed(2)}B` : 'Unavailable', change: 'Live', isPositive: true, icon: BarChart3 },
+    { label: 'BTC price', value: btc ? `$${btc.price.toLocaleString()}` : 'Unavailable', change: btc ? `${btc.change24h >= 0 ? '+' : ''}${btc.change24h.toFixed(2)}%` : '—', isPositive: (btc?.change24h || 0) >= 0, icon: DollarSign },
+    { label: 'Tracked assets', value: assets.length ? assets.length.toString() : 'Unavailable', change: 'Live', isPositive: true, icon: Activity },
   ];
 
   return (

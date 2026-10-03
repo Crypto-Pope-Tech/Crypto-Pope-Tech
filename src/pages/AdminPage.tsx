@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Shield, Check, X, Clock, AlertTriangle, ArrowDownToLine, ArrowUpFromLine } from 'lucide-react';
+import { Shield, Check, X, Clock, ArrowDownToLine, ArrowUpFromLine } from 'lucide-react';
 import { TopBar } from '@/components/ui/TopBar';
 import { VaultBadge } from '@/components/VaultBadge';
 import { Button } from '@/components/ui/button';
-import { fetchPendingApprovals, approveTransaction, rejectTransaction } from '@/lib/mockApi';
+import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
 
 interface AdminPageProps {
@@ -29,8 +29,20 @@ export function AdminPage({ onToast }: AdminPageProps) {
   useEffect(() => {
     const loadApprovals = async () => {
       try {
-        const data = await fetchPendingApprovals();
-        setApprovals(data as Approval[]);
+        const { data, error } = await supabase
+          .from('withdrawals')
+          .select('id, user_id, amount, status, created_at')
+          .eq('status', 'pending')
+          .order('created_at', { ascending: false });
+        if (error) throw error;
+        setApprovals((data || []).map((row) => ({
+          id: row.id,
+          type: 'withdraw',
+          userId: row.user_id,
+          amount: Number(row.amount),
+          status: 'pending',
+          createdAt: row.created_at,
+        })));
       } catch (error) {
         console.error('Failed to load approvals:', error);
       } finally {
@@ -43,7 +55,12 @@ export function AdminPage({ onToast }: AdminPageProps) {
   const handleApprove = async (id: string) => {
     setProcessingId(id);
     try {
-      await approveTransaction(id);
+      const { error } = await supabase
+        .from('withdrawals')
+        .update({ status: 'processing' })
+        .eq('id', id)
+        .eq('status', 'pending');
+      if (error) throw error;
       setApprovals(prev => prev.map(a => a.id === id ? { ...a, status: 'approved' as const } : a));
       setAuditLog(prev => [...prev, { 
         action: `Approved transaction ${id}`, 
@@ -60,7 +77,12 @@ export function AdminPage({ onToast }: AdminPageProps) {
   const handleReject = async (id: string) => {
     setProcessingId(id);
     try {
-      await rejectTransaction(id);
+      const { error } = await supabase
+        .from('withdrawals')
+        .update({ status: 'cancelled' })
+        .eq('id', id)
+        .eq('status', 'pending');
+      if (error) throw error;
       setApprovals(prev => prev.map(a => a.id === id ? { ...a, status: 'rejected' as const } : a));
       setAuditLog(prev => [...prev, { 
         action: `Rejected transaction ${id}`, 
@@ -79,21 +101,6 @@ export function AdminPage({ onToast }: AdminPageProps) {
       <TopBar title="Admin Panel" />
       
       <div className="px-4 py-6 space-y-6 max-w-lg mx-auto">
-        {/* Warning Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-amber-500/10 border border-amber-500/20 rounded-2xl p-4 flex items-start gap-3"
-        >
-          <AlertTriangle className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
-          <div>
-            <p className="font-medium text-amber-600">Mock Admin Panel</p>
-            <p className="text-sm text-muted-foreground">
-              This is a UI-only demo. No real transactions are processed.
-            </p>
-          </div>
-        </motion.div>
-        
         {/* Pending Approvals */}
         <section>
           <h3 className="font-semibold mb-3 flex items-center gap-2">
