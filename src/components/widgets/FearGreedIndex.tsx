@@ -1,15 +1,27 @@
 import { motion } from 'framer-motion';
-import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useEffect, useState } from 'react';
 
 interface FearGreedIndexProps {
   className?: string;
 }
 
 export function FearGreedIndex({ className }: FearGreedIndexProps) {
-  // Simulated Fear & Greed value (0-100)
-  // In production, this would come from an API like alternative.me
-  const value = 65; // Greed territory
+  const [value, setValue] = useState<number | null>(null);
+  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch('https://api.alternative.me/fng/?limit=1')
+      .then((response) => response.json())
+      .then((data) => {
+        const item = data?.data?.[0];
+        if (item) {
+          setValue(Number(item.value));
+          setUpdatedAt(new Date(Number(item.timestamp) * 1000).toLocaleString());
+        }
+      })
+      .catch(() => setValue(null));
+  }, []);
   
   const getLabel = (v: number) => {
     if (v <= 25) return 'Extreme Fear';
@@ -27,9 +39,9 @@ export function FearGreedIndex({ className }: FearGreedIndexProps) {
     return 'hsl(142, 70%, 45%)';
   };
   
-  const label = getLabel(value);
+  const label = value === null ? 'Unavailable' : getLabel(value);
   const color = getColor(value);
-  const rotation = (value / 100) * 180 - 90; // -90 to 90 degrees
+  const rotation = value === null ? -90 : (value / 100) * 180 - 90;
 
   return (
     <motion.div
@@ -39,7 +51,7 @@ export function FearGreedIndex({ className }: FearGreedIndexProps) {
     >
       <div className="flex items-center justify-between mb-3">
         <h4 className="text-sm font-medium text-muted-foreground">Fear & Greed Index</h4>
-        <span className="text-xs text-muted-foreground/70">Updated 1h ago</span>
+        <span className="text-xs text-muted-foreground/70">{updatedAt ? `Updated ${updatedAt}` : 'Live feed'}</span>
       </div>
       
       {/* Gauge */}
@@ -69,7 +81,7 @@ export function FearGreedIndex({ className }: FearGreedIndexProps) {
             stroke="url(#gaugeGradient)"
             strokeWidth="8"
             strokeLinecap="round"
-            strokeDasharray={`${(value / 100) * 157} 157`}
+            strokeDasharray={`${((value || 0) / 100) * 157} 157`}
           />
           {/* Needle */}
           <motion.g
@@ -93,7 +105,7 @@ export function FearGreedIndex({ className }: FearGreedIndexProps) {
       </div>
       
       <div className="text-center">
-        <p className="text-2xl font-bold tabular-nums" style={{ color }}>{value}</p>
+        <p className="text-2xl font-bold tabular-nums" style={{ color }}>{value ?? '—'}</p>
         <p className="text-sm font-medium" style={{ color }}>{label}</p>
       </div>
     </motion.div>
