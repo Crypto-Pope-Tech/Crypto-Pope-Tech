@@ -7,27 +7,13 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-// Mock custody provider - replace with real implementation
 async function executeCustodyWithdrawal(
   destination: string,
   amount: number,
   token: string,
-  mockMode: boolean
+  _mockMode: boolean
 ): Promise<{ success: boolean; txid: string; error?: string }> {
-  if (mockMode) {
-    // Simulate processing delay
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    const mockTxid = `mock_tx_${Date.now()}_${Math.random().toString(36).substring(7)}`;
-    console.log(`[MOCK] Executed withdrawal: ${amount} ${token} to ${destination}, txid: ${mockTxid}`);
-    return { success: true, txid: mockTxid };
-  }
-
-  // TODO: Implement real custody provider integration
-  // - BitGo: Use BITGO_API_KEY
-  // - Fireblocks: Use FIREBLOCKS_API_KEY
-  // - Direct on-chain: Use private key (HSM recommended)
-  
-  throw new Error('Real custody provider not configured. Set CUSTODY_MOCK_MODE=false and configure provider.');
+  throw new Error(`On-chain ${token} withdrawals are not configured. Configure a custody provider before executing ${amount} to ${destination}.`);
 }
 
 serve(async (req) => {
@@ -38,7 +24,7 @@ serve(async (req) => {
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const mockMode = Deno.env.get('CUSTODY_MOCK_MODE') !== 'false';
+    const mockMode = false;
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 

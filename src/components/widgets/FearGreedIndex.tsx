@@ -31,7 +31,8 @@ export function FearGreedIndex({ className }: FearGreedIndexProps) {
     return 'Extreme Greed';
   };
   
-  const getColor = (v: number) => {
+  const getColor = (v: number | null) => {
+    if (v === null) return 'hsl(var(--muted-foreground))';
     if (v <= 25) return 'hsl(0, 70%, 50%)';
     if (v <= 40) return 'hsl(30, 80%, 50%)';
     if (v <= 60) return 'hsl(45, 100%, 50%)';

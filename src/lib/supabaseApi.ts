@@ -90,7 +90,9 @@ export interface Wallet {
 export const fetchTokens = async (): Promise<Token[]> => {
   try {
     const liveAssets = await fetchMarketAssets();
-    return liveAssets.map((asset) => ({ id: asset.id, symbol: asset.symbol, name: asset.name, icon: asset.image, color: 'text-foreground', price: asset.price, change24h: asset.change24h, sparkline: asset.sparkline }));
+    if (liveAssets.length > 0) {
+      return liveAssets.map((asset) => ({ id: asset.id, symbol: asset.symbol, name: asset.name, icon: asset.image, color: 'text-foreground', price: asset.price, change24h: asset.change24h, sparkline: asset.sparkline }));
+    }
 
     const { data: priceData } = await supabase
       .from('price_cache')
