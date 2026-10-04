@@ -54,7 +54,7 @@ serve(async (req) => {
     }
 
     if (!method || !['bank_transfer', 'card'].includes(method)) {
-      return new Response(JSON.stringify({ error: 'Invalid deposit method' }), {
+      return new Response(JSON.stringify({ error: 'Fiat deposits are not configured' }), {
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
@@ -74,83 +74,8 @@ serve(async (req) => {
       });
     }
 
-    // Simulate processing fee
-    const feeRate = method === 'card' ? 0.029 : 0.01; // 2.9% for card, 1% for bank
-    const fee = amount * feeRate;
-    const netAmount = amount - fee;
-
-    console.log(`Processing ${method} deposit: $${amount}, fee: $${fee.toFixed(2)}, net: $${netAmount.toFixed(2)}`);
-
-    // Create transaction record
-    const { data: transaction, error: txError } = await serviceClient
-      .from('transactions')
-      .insert({
-        wallet_id: wallet.id,
-        type: 'deposit',
-        token: currency,
-        amount: netAmount,
-        fee,
-        status: 'processing',
-        created_by: user.id,
-        provider: method === 'card' ? 'simulated_card' : 'simulated_bank',
-        metadata: {
-          deposit_method: method,
-          original_amount: amount,
-          currency,
-          fee_rate: feeRate,
-        },
-      })
-      .select()
-      .single();
-
-    if (txError) {
-      console.error('Error creating transaction:', txError);
-      throw txError;
-    }
-
-    // Simulate processing delay (in real app, this would be async)
-    // For demo, we'll complete immediately
-    
-    // Update wallet balance
-    await serviceClient
-      .from('wallets')
-      .update({ balance: wallet.balance + netAmount })
-      .eq('id', wallet.id);
-
-    // Mark transaction as completed
-    await serviceClient
-      .from('transactions')
-      .update({ status: 'completed' })
-      .eq('id', transaction.id);
-
-    // Write audit log
-    await serviceClient
-      .from('audit_logs')
-      .insert({
-        actor_id: user.id,
-        action: 'deposit_completed',
-        target_type: 'transaction',
-        target_id: transaction.id,
-        details: {
-          method,
-          amount,
-          fee,
-          net_amount: netAmount,
-          currency,
-        },
-      });
-
-    console.log(`Deposit completed: ${transaction.id}`);
-
-    return new Response(JSON.stringify({
-      success: true,
-      transaction_id: transaction.id,
-      amount,
-      fee,
-      net_amount: netAmount,
-      new_balance: wallet.balance + netAmount,
-      method,
-    }), {
+    return new Response(JSON.stringify({ error: 'Fiat deposits are not configured. Use a supported cryptocurrency deposit.' }), {
+      status: 409,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
 
