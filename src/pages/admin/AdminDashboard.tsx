@@ -869,13 +869,13 @@ export function AdminDashboard() {
                        { name: 'Binance API Key', status: 'Not configured' },
                        { name: 'Binance Secret Key', status: 'Not configured' },
                       { name: 'NowPayments API', status: 'Configured' },
-                      { name: 'CoinGecko API', status: 'Optional' },
+                       { name: 'CoinGecko API', status: 'Live public feed' },
                     ].map((key) => (
                       <div key={key.name} className="flex items-center justify-between py-2 border-b border-border/50 last:border-0">
                         <span className="text-sm">{key.name}</span>
                         <span className={cn(
                           "text-xs px-2 py-1 rounded-full",
-                          key.status === 'Configured' ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning'
+                           key.status.includes('Configured') || key.status.includes('Live') ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning'
                         )}>
                           {key.status}
                         </span>
