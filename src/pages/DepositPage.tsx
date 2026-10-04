@@ -134,31 +134,8 @@ export function DepositPage({ onToast }: DepositPageProps) {
   };
 
   const handleFiatDeposit = async () => {
-    if (!user || !method || selectedAmount <= 0) return;
-    
-    setStep('processing');
-    setIsProcessing(true);
-
-    try {
-      const { data, error } = await supabase.functions.invoke('process-deposit', {
-        body: {
-          amount: selectedAmount,
-          method,
-          currency: 'USD',
-        },
-      });
-
-      if (error) throw error;
-
-      setStep('success');
-      onToast?.(`Deposited $${data.net_amount.toFixed(2)} successfully!`, 'success');
-    } catch (err) {
-      console.error('Deposit error:', err);
-      onToast?.('Deposit failed. Please try again.', 'error');
-      setStep('amount');
-    } finally {
-      setIsProcessing(false);
-    }
+    onToast?.('Fiat deposits are not enabled yet. Use cryptocurrency or contact support for a manual transfer.', 'error');
+    setStep('method');
   };
 
   return (
@@ -182,7 +159,8 @@ export function DepositPage({ onToast }: DepositPageProps) {
               </div>
 
               <div className="space-y-3">
-                <button
+                 <button
+                  disabled
                   onClick={() => {
                     setMethod('crypto');
                     setStep('amount');
@@ -209,12 +187,13 @@ export function DepositPage({ onToast }: DepositPageProps) {
                     <CreditCard className="w-6 h-6 text-foreground" />
                   </div>
                   <div className="flex-1 text-left">
-                    <p className="font-medium">Credit/Debit Card</p>
-                    <p className="text-sm text-muted-foreground">Visa, Mastercard • 2.9% fee</p>
+                  <p className="font-medium">Credit/Debit Card</p>
+                  <p className="text-sm text-muted-foreground">Unavailable until card payments are connected</p>
                   </div>
                 </button>
 
-                <button
+                 <button
+                  disabled
                   onClick={() => {
                     setMethod('bank');
                     setStep('amount');
@@ -225,8 +204,8 @@ export function DepositPage({ onToast }: DepositPageProps) {
                     <Building2 className="w-6 h-6 text-foreground" />
                   </div>
                   <div className="flex-1 text-left">
-                    <p className="font-medium">Bank Transfer</p>
-                    <p className="text-sm text-muted-foreground">1-3 days • 1% fee</p>
+                  <p className="font-medium">Bank Transfer</p>
+                  <p className="text-sm text-muted-foreground">Unavailable until bank payments are connected</p>
                   </div>
                 </button>
               </div>

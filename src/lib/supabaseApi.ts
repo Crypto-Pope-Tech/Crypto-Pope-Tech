@@ -86,58 +86,22 @@ export interface Wallet {
   wallet_address: string | null;
 }
 
-// Static token data (until we have a tokens table)
-const STATIC_TOKENS: Token[] = [
-  { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin', icon: '₿', color: '#F7931A', price: 43250, change24h: 2.34, sparkline: [42100, 42300, 41800, 42500, 43000, 42800, 43250] },
-  { id: 'ethereum', symbol: 'ETH', name: 'Ethereum', icon: 'Ξ', color: '#627EEA', price: 2280.5, change24h: -1.12, sparkline: [2350, 2320, 2290, 2310, 2270, 2295, 2280] },
-  { id: 'tether', symbol: 'USDT', name: 'Tether', icon: '₮', color: '#26A17B', price: 1.00, change24h: 0.01, sparkline: [1, 1, 1, 1, 1, 1, 1] },
-  { id: 'usdc', symbol: 'USDC', name: 'USD Coin', icon: '$', color: '#2775CA', price: 1.00, change24h: 0.01, sparkline: [1, 1, 1, 1, 1, 1, 1] },
-  { id: 'binancecoin', symbol: 'BNB', name: 'BNB', icon: 'B', color: '#F3BA2F', price: 312.50, change24h: 1.85, sparkline: [305, 308, 306, 310, 311, 309, 312.5] },
-  { id: 'ripple', symbol: 'XRP', name: 'XRP', icon: 'X', color: '#23292F', price: 0.62, change24h: 3.45, sparkline: [0.59, 0.60, 0.58, 0.61, 0.60, 0.61, 0.62] },
-  { id: 'solana', symbol: 'SOL', name: 'Solana', icon: '◎', color: '#9945FF', price: 98.75, change24h: 5.67, sparkline: [92, 94, 93, 96, 97, 95, 98.75] },
-  { id: 'cardano', symbol: 'ADA', name: 'Cardano', icon: '₳', color: '#0033AD', price: 0.52, change24h: -0.45, sparkline: [0.54, 0.53, 0.52, 0.53, 0.51, 0.52, 0.52] },
-  { id: 'dogecoin', symbol: 'DOGE', name: 'Dogecoin', icon: 'Ð', color: '#C2A633', price: 0.085, change24h: 2.10, sparkline: [0.082, 0.083, 0.081, 0.084, 0.083, 0.084, 0.085] },
-  { id: 'avalanche', symbol: 'AVAX', name: 'Avalanche', icon: 'A', color: '#E84142', price: 35.20, change24h: 3.21, sparkline: [33, 34, 33.5, 34.5, 35, 34.8, 35.2] },
-  { id: 'polkadot', symbol: 'DOT', name: 'Polkadot', icon: '●', color: '#E6007A', price: 7.25, change24h: -0.88, sparkline: [7.4, 7.3, 7.2, 7.35, 7.28, 7.3, 7.25] },
-  { id: 'polygon', symbol: 'MATIC', name: 'Polygon', icon: 'M', color: '#8247E5', price: 0.92, change24h: 1.55, sparkline: [0.89, 0.90, 0.88, 0.91, 0.90, 0.91, 0.92] },
-  { id: 'chainlink', symbol: 'LINK', name: 'Chainlink', icon: '⬡', color: '#2A5ADA', price: 14.80, change24h: 4.12, sparkline: [14.0, 14.2, 14.1, 14.5, 14.6, 14.7, 14.8] },
-  { id: 'litecoin', symbol: 'LTC', name: 'Litecoin', icon: 'Ł', color: '#BFBBBB', price: 72.30, change24h: 0.95, sparkline: [71, 71.5, 71.2, 72, 71.8, 72.1, 72.3] },
-  { id: 'uniswap', symbol: 'UNI', name: 'Uniswap', icon: '🦄', color: '#FF007A', price: 6.15, change24h: -1.30, sparkline: [6.3, 6.25, 6.2, 6.28, 6.18, 6.2, 6.15] },
-  { id: 'shiba-inu', symbol: 'SHIB', name: 'Shiba Inu', icon: 'S', color: '#FFA409', price: 0.0000092, change24h: 1.78, sparkline: [0.0000089, 0.000009, 0.0000088, 0.0000091, 0.000009, 0.0000091, 0.0000092] },
-];
-
-// Fetch tokens with live prices from CoinGecko first, then Supabase price_cache fallback
+// Fetch token metadata and live prices; unavailable assets are not fabricated.
 export const fetchTokens = async (): Promise<Token[]> => {
   try {
-    const liveAssets = await fetchMarketAssets(STATIC_TOKENS.map((token) => token.symbol));
+    const liveAssets = await fetchMarketAssets();
     if (liveAssets.length > 0) {
-      return STATIC_TOKENS.map((token) => {
-        const live = liveAssets.find((asset) => asset.symbol.toUpperCase() === token.symbol.toUpperCase());
-        return live ? {
-          ...token,
-          id: live.id,
-          name: live.name || token.name,
-          price: live.price,
-          change24h: live.change24h,
-          sparkline: live.sparkline.length ? live.sparkline : token.sparkline,
-        } : token;
-      });
+      return liveAssets.map((asset) => ({ id: asset.id, symbol: asset.symbol, name: asset.name, icon: asset.image, color: 'text-foreground', price: asset.price, change24h: asset.change24h, sparkline: asset.sparkline }));
     }
 
     const { data: priceData } = await supabase
       .from('price_cache')
       .select('*');
 
-    if (priceData && priceData.length > 0) {
-      return STATIC_TOKENS.map(token => {
-        const price = priceData.find(p => p.token.toUpperCase() === token.symbol.toUpperCase());
-        return price ? { ...token, price: Number(price.price_usd), change24h: Number(price.change_24h) || token.change24h } : token;
-      });
-    }
-    return STATIC_TOKENS;
+    return (priceData || []).map((price) => ({ id: price.token.toLowerCase(), symbol: price.token.toUpperCase(), name: price.token.toUpperCase(), icon: '', color: 'text-foreground', price: Number(price.price_usd), change24h: Number(price.change_24h) || 0, sparkline: [] }));
   } catch (error) {
     console.error('Error fetching tokens:', error);
-    return STATIC_TOKENS;
+    return [];
   }
 };
 

@@ -3,8 +3,6 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, BarChart3, Bot, Check, Download, Gift, Lock, Menu, Shield, Smartphone, Users, Wallet, X, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { CryptoIcon } from '@/components/CryptoIcon';
-import { PriceChart } from '@/components/PriceChart';
 
 const features = [
   { icon: Wallet, title: 'Secure Wallet', description: 'Deposit, withdraw, transfer, and track assets from one mobile-first dashboard.' },
@@ -21,8 +19,6 @@ const stats = [
   { value: 'KYC', label: 'Withdrawal checks' },
   { value: 'Live', label: 'Token pricing' },
 ];
-
-const sampleSeries = [70320, 70110, 70680, 70490, 71240, 71030, 71880, 71620, 72140, 71990, 72460, 72840];
 
 export function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -85,15 +81,14 @@ export function LandingPage() {
                 <div className="rounded-[28px] border border-border/50 bg-background p-4">
                   <div className="mb-5 flex items-center justify-between">
                     <div>
-                      <p className="section-label">Total Portfolio</p>
-                      <p className="mt-1 font-display text-4xl font-semibold tabular-nums">$70,064.00</p>
+                      <p className="section-label">Your live portfolio</p>
+                      <p className="mt-1 font-display text-2xl font-semibold">Sign in to view</p>
                     </div>
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary"><Lock className="h-5 w-5" /></div>
                   </div>
-                  <div className="mb-4 grid grid-cols-4 gap-2">
-                    {['BTC', 'ETH', 'SOL', 'USDT'].map((symbol) => <div key={symbol} className="rounded-2xl border border-border/45 bg-secondary/55 p-2 text-center"><CryptoIcon symbol={symbol} size="sm" className="mx-auto" /><p className="mt-1 text-[10px] font-semibold">{symbol}</p></div>)}
+                  <div className="flex min-h-40 items-center justify-center rounded-2xl border border-dashed border-border/60 bg-secondary/30 p-6 text-center">
+                    <p className="max-w-xs text-sm leading-6 text-muted-foreground">Live balances and market values appear after you sign in.</p>
                   </div>
-                  <PriceChart symbol="BTC" name="Bitcoin" price={70064} change24h={1.82} data={sampleSeries} />
                 </div>
               </div>
             </motion.div>

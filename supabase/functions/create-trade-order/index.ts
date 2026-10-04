@@ -170,7 +170,7 @@ serve(async (req) => {
       throw txError;
     }
 
-    // Execute trade immediately (simulated)
+    // Execute against the user's internal custodial ledger.
     if (type === 'buy') {
       // Deduct fiat balance
       await serviceClient

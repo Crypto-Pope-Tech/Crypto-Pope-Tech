@@ -831,7 +831,7 @@ export function AdminDashboard() {
                   { label: 'API Server', icon: Server, status: 'Operational', color: 'text-success', bg: 'bg-success/10' },
                   { label: 'Database', icon: Database, status: 'Operational', color: 'text-success', bg: 'bg-success/10' },
                   { label: 'Edge Functions', icon: Cpu, status: 'Operational', color: 'text-success', bg: 'bg-success/10' },
-                  { label: 'Binance API', icon: Globe, status: 'Connected', color: 'text-accent', bg: 'bg-accent/10' },
+                   { label: 'Binance API', icon: Globe, status: 'Not configured', color: 'text-warning', bg: 'bg-warning/10' },
                 ].map((service, i) => (
                   <motion.div
                     key={i}
@@ -853,7 +853,7 @@ export function AdminDashboard() {
                 <div className="bg-card rounded-2xl p-5 border border-border">
                   <h3 className="font-semibold mb-4">Edge Function Status</h3>
                   <div className="space-y-2">
-                    {['price-feed-scheduler', 'nowpayments-create-payment', 'binance-market-data', 'binance-trading-bot', 'ai-assistant', 'process-deposit'].map((fn) => (
+                    {['price-feed-scheduler', 'nowpayments-create-payment', 'binance-market-data', 'binance-trading-bot', 'ai-assistant'].map((fn) => (
                       <div key={fn} className="flex items-center justify-between py-2 border-b border-border/50 last:border-0">
                         <span className="text-sm font-mono">{fn}</span>
                         <span className="text-xs px-2 py-1 rounded-full bg-success/10 text-success">Active</span>
@@ -866,16 +866,16 @@ export function AdminDashboard() {
                   <h3 className="font-semibold mb-4">Integration Keys</h3>
                   <div className="space-y-2">
                     {[
-                      { name: 'Binance API Key', status: 'Configured' },
-                      { name: 'Binance Secret Key', status: 'Configured' },
+                       { name: 'Binance API Key', status: 'Not configured' },
+                       { name: 'Binance Secret Key', status: 'Not configured' },
                       { name: 'NowPayments API', status: 'Configured' },
-                      { name: 'CoinGecko API', status: 'Optional' },
+                       { name: 'CoinGecko API', status: 'Live public feed' },
                     ].map((key) => (
                       <div key={key.name} className="flex items-center justify-between py-2 border-b border-border/50 last:border-0">
                         <span className="text-sm">{key.name}</span>
                         <span className={cn(
                           "text-xs px-2 py-1 rounded-full",
-                          key.status === 'Configured' ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning'
+                           key.status.includes('Configured') || key.status.includes('Live') ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning'
                         )}>
                           {key.status}
                         </span>
