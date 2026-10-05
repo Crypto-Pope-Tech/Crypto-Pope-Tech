@@ -10,8 +10,7 @@ const corsHeaders = {
 async function executeCustodyWithdrawal(
   destination: string,
   amount: number,
-  token: string,
-  _mockMode: boolean
+  token: string
 ): Promise<{ success: boolean; txid: string; error?: string }> {
   throw new Error(`On-chain ${token} withdrawals are not configured. Configure a custody provider before executing ${amount} to ${destination}.`);
 }
@@ -24,8 +23,6 @@ serve(async (req) => {
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const mockMode = false;
-
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // This function should only be called internally or by approved systems
@@ -76,8 +73,7 @@ serve(async (req) => {
     const result = await executeCustodyWithdrawal(
       withdrawal.destination,
       withdrawal.amount,
-      withdrawal.token,
-      mockMode
+      withdrawal.token
     );
 
     if (!result.success) {
@@ -170,7 +166,6 @@ serve(async (req) => {
           token: withdrawal.token,
           destination: withdrawal.destination,
           txid: result.txid,
-          mock_mode: mockMode,
         },
       });
 
@@ -179,7 +174,6 @@ serve(async (req) => {
     return new Response(JSON.stringify({ 
       success: true, 
       txid: result.txid,
-      mock_mode: mockMode,
     }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
