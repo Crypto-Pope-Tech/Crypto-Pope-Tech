@@ -34,19 +34,17 @@ const sizeMap = {
 export function CryptoIcon({ symbol, imageUrl, size = 'md', className }: CryptoIconProps) {
   const key = symbol.toUpperCase();
   const dims = sizeMap[size];
-  const [stage, setStage] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
 
-  const urls = useMemo(() => {
+  const image = useMemo(() => {
     const cached = getCachedTokenLogo(key);
-    const cryptoIcons = `https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/128/color/${key.toLowerCase()}.png`;
-    const simple = `https://cdn.simpleicons.org/${simpleIconSlugs[key] || key.toLowerCase()}/${brandColors[key] || 'A1A1AA'}`;
-    return [imageUrl, cached, cryptoIcons, simple].filter(Boolean);
+    return imageUrl || cached;
   }, [imageUrl, key]);
 
-  const currentUrl = urls[stage];
   const color = brandColors[key] || 'A1A1AA';
 
-  useEffect(() => { setStage(0); }, [key, imageUrl]);
+  useEffect(() => { setLoaded(false); setImageFailed(false); }, [key, image]);
 
   return (
     <div
@@ -58,18 +56,19 @@ export function CryptoIcon({ symbol, imageUrl, size = 'md', className }: CryptoI
       role="img"
       aria-label={`${symbol} icon`}
     >
-      {currentUrl ? (
+      {image && !imageFailed ? (
         <img
-          src={currentUrl}
+          src={image}
           alt={symbol}
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
-          onLoad={() => currentUrl && cacheTokenLogo(key, currentUrl)}
-          onError={() => setStage((s) => s + 1)}
-          className={cn('object-contain rounded-full', dims.img)}
+          onLoad={() => { setLoaded(true); cacheTokenLogo(key, image); }}
+          onError={() => setImageFailed(true)}
+          className={cn('object-contain rounded-full transition-opacity', dims.img, loaded ? 'opacity-100' : 'absolute opacity-0')}
         />
-      ) : (
+      ) : null}
+      {!loaded && (
         <span className={cn('font-display font-bold tracking-normal', dims.text)} style={{ color: `#${color}` }}>
           {key.slice(0, 3)}
         </span>
