@@ -57,7 +57,7 @@ export function SecondaryNav() {
                     {content}
                   </motion.button>
                 ) : (
-                  <Link key={item.path} to={item.path} onClick={haptic} className={className} aria-label={item.label} aria-current={isActive ? 'page' : undefined}>
+                  <Link key={item.path} to={item.path} onClick={() => haptic()} className={className} aria-label={item.label} aria-current={isActive ? 'page' : undefined}>
                     {content}
                   </Link>
                 );
