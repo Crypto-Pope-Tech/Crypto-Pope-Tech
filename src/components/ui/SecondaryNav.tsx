@@ -1,71 +1,72 @@
 import { motion } from 'framer-motion';
-import { Home, Gift, Users, ArrowLeftRight, HelpCircle } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { useState } from 'react';
+import { Home, Gift, Users, ArrowLeftRight, Grid2X2 } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
+import { haptic } from '@/lib/mobile';
+import { MoreDrawer } from '@/components/MoreDrawer';
 
 const navItems = [
   { path: '/app', label: 'Home', icon: Home },
   { path: '/app/earn', label: 'Earn', icon: Gift },
   { path: '/app/copy-trading', label: 'Copy', icon: Users },
   { path: '/app/transfer', label: 'Transfer', icon: ArrowLeftRight },
-  { path: '/app/support', label: 'Support', icon: HelpCircle },
+  { path: 'more', label: 'More', icon: Grid2X2 },
 ];
 
 export function SecondaryNav() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const [moreOpen, setMoreOpen] = useState(false);
+  const navigateMore = (page: string) => {
+    const destinations: Record<string, string> = {
+      home: '/app', earn: '/app/earn', 'copy-trading': '/app/copy-trading', transfer: '/app/transfer',
+      wallet: '/app/wallet', feed: '/app/feed', trade: '/app/trade', profile: '/app/account',
+      assistant: '/app/assistant', withdraw: '/app/withdraw', deposit: '/app/deposit',
+      transactions: '/app/transactions', support: '/app/support', settings: '/app/settings',
+      'price-alerts': '/app/price-alerts', notifications: '/app/notifications', swap: '/app/swap',
+      'trading-bot': '/app/trading-bot', referrals: '/app/referrals', kyc: '/app/kyc',
+    };
+    navigate(destinations[page] ?? '/app');
+  };
   
   return (
-    <nav
-      className="fixed bottom-0 left-0 right-0 z-50 pb-safe"
-      role="navigation"
-      aria-label="Secondary navigation"
-    >
-      <div className="mx-auto max-w-lg px-3 pb-1">
-        <div className="bg-card/95 backdrop-blur-xl rounded-2xl border border-border/30 shadow-lg">
-          <div className="flex items-center justify-around py-2 px-1">
-            {navItems.map((item) => {
-              const isActive = location.pathname === item.path;
-              const Icon = item.icon;
+    <>
+      <nav className="fixed inset-x-0 bottom-0 z-50 pb-safe" role="navigation" aria-label="Main navigation">
+        <div className="mx-auto max-w-lg px-3 pb-1">
+          <div className="rounded-[24px] border border-border/70 bg-background/95 shadow-elevated backdrop-blur-2xl">
+            <div className="grid grid-cols-5 gap-1 px-2 py-2.5">
+              {navItems.map((item) => {
+                const isMore = item.path === 'more';
+                const isActive = !isMore && (item.path === '/app' ? location.pathname === '/app' : location.pathname.startsWith(item.path));
+                const Icon = item.icon;
+                const content = (
+                  <>
+                    {isActive && <motion.div layoutId="app-nav-dot" className="absolute top-1.5 h-1 w-5 rounded-full bg-background" transition={{ type: 'spring', stiffness: 500, damping: 36 }} />}
+                    <Icon className={cn('relative z-10 h-[22px] w-[22px] transition-transform', isActive && 'translate-y-0.5 scale-105')} strokeWidth={isActive ? 2.35 : 1.9} />
+                    <span className="relative z-10 mt-1 text-[10.5px] font-semibold leading-none">{item.label}</span>
+                  </>
+                );
+                const className = cn(
+                  'relative flex min-h-[58px] w-full flex-col items-center justify-center rounded-[18px] px-1 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  isActive ? 'bg-foreground text-background shadow-button' : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
+                );
 
-              return (
-                <Link key={item.path} to={item.path}>
-                  <motion.div
-                    whileTap={{ scale: 0.9 }}
-                    className={cn(
-                      "relative flex flex-col items-center justify-center py-1.5 px-3 rounded-xl transition-colors",
-                      isActive ? "text-accent" : "text-muted-foreground"
-                    )}
-                  >
-                    {isActive && (
-                      <motion.div
-                        layoutId="secondary-nav-indicator"
-                        className="absolute inset-0 bg-accent/10 rounded-xl"
-                        transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-                      />
-                    )}
-                    
-                    <Icon
-                      className={cn(
-                        "w-5 h-5 relative z-10 transition-transform",
-                        isActive && "scale-110"
-                      )}
-                      strokeWidth={isActive ? 2.5 : 2}
-                    />
-                    <span
-                      className={cn(
-                        "text-[10px] font-medium mt-0.5 relative z-10",
-                        isActive && "font-semibold"
-                      )}
-                    >
-                      {item.label}
-                    </span>
-                  </motion.div>
-                </Link>
-              );
-            })}
+                return isMore ? (
+                  <motion.button key={item.path} type="button" onClick={() => { haptic(); setMoreOpen(true); }} whileTap={{ scale: 0.94 }} className={className} aria-label="More" aria-haspopup="dialog">
+                    {content}
+                  </motion.button>
+                ) : (
+                  <Link key={item.path} to={item.path} onClick={haptic} className={className} aria-label={item.label} aria-current={isActive ? 'page' : undefined}>
+                    {content}
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+      <MoreDrawer open={moreOpen} onOpenChange={setMoreOpen} onNavigate={navigateMore} />
+    </>
   );
 }

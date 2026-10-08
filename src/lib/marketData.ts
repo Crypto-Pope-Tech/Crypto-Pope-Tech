@@ -1,5 +1,5 @@
 const COINGECKO_API = 'https://api.coingecko.com/api/v3';
-const MARKET_CACHE_KEY = 'cryptopope_market_assets_v2';
+const MARKET_CACHE_PREFIX = 'cryptopope_market_assets_v3_';
 const CHART_CACHE_PREFIX = 'cryptopope_market_chart_v2_';
 const CACHE_TTL = 120_000;
 const CHART_CACHE_TTL = 300_000;
@@ -33,7 +33,7 @@ export interface MarketAsset {
   rank?: number;
 }
 
-let marketRequest: Promise<MarketAsset[]> | null = null;
+const marketRequests = new Map<string, Promise<MarketAsset[]>>();
 const readCache = <T,>(key: string, ttl: number): T | null => {
   if (typeof window === 'undefined') return null;
   try {
@@ -55,12 +55,15 @@ export const cacheTokenLogo = (symbol: string, url: string) => writeCache(logoCa
 export const getCachedTokenLogo = (symbol: string) => readCache<string>(logoCacheKey(symbol), 7 * 24 * 60 * 60 * 1000);
 
 export async function fetchMarketAssets(symbols = Object.keys(TOKEN_IDS)): Promise<MarketAsset[]> {
-  const cached = readCache<MarketAsset[]>(MARKET_CACHE_KEY, CACHE_TTL);
+  const normalizedSymbols = [...new Set(symbols.map((symbol) => symbol.toUpperCase()).filter((symbol) => TOKEN_IDS[symbol]))].sort();
+  const cacheKey = `${MARKET_CACHE_PREFIX}${normalizedSymbols.join('_')}`;
+  const cached = readCache<MarketAsset[]>(cacheKey, CACHE_TTL);
   if (cached?.length) return cached;
-  if (marketRequest) return marketRequest;
+  const pendingRequest = marketRequests.get(cacheKey);
+  if (pendingRequest) return pendingRequest;
 
-  marketRequest = (async () => {
-    const ids = symbols.map((s) => TOKEN_IDS[s.toUpperCase()]).filter(Boolean).join(',');
+  const request = (async () => {
+    const ids = normalizedSymbols.map((symbol) => TOKEN_IDS[symbol]).join(',');
     const url = `${COINGECKO_API}/coins/markets?vs_currency=usd&ids=${ids}&order=market_cap_desc&per_page=80&page=1&sparkline=true&price_change_percentage=24h`;
     const response = await fetch(url, { headers: { accept: 'application/json' } });
     if (!response.ok) throw new Error('Market data unavailable');
@@ -83,11 +86,12 @@ export async function fetchMarketAssets(symbols = Object.keys(TOKEN_IDS)): Promi
         rank: Number(row.market_cap_rank) || undefined,
       };
     });
-    writeCache(MARKET_CACHE_KEY, assets);
+    writeCache(cacheKey, assets);
     return assets;
-  })().finally(() => { marketRequest = null; });
+  })().finally(() => { marketRequests.delete(cacheKey); });
 
-  return marketRequest;
+  marketRequests.set(cacheKey, request);
+  return request;
 }
 
 export async function fetchTokenHistory(symbol: string, days = 7): Promise<number[]> {
