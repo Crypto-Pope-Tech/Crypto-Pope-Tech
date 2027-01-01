@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.1"
   }
   public: {
     Tables: {
@@ -26,6 +26,7 @@ export type Database = {
           title: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -60,6 +61,7 @@ export type Database = {
           target_id: string | null
           target_type: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -89,6 +91,7 @@ export type Database = {
           usd_value: number | null
           wallet_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           id?: string
@@ -133,6 +136,7 @@ export type Database = {
           public_key: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           counter?: number
           created_at?: string
@@ -167,6 +171,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           browser_info?: Json | null
           created_at?: string
@@ -199,6 +204,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -235,6 +241,7 @@ export type Database = {
           trader_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           copy_amount?: number
           copy_ratio?: number
@@ -280,6 +287,7 @@ export type Database = {
           user_id: string
           win_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -321,6 +329,7 @@ export type Database = {
           user_yield_rate: number
           wallet_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -378,6 +387,7 @@ export type Database = {
           wallet_id: string
           yield_date: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -417,6 +427,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           follower_id: string
@@ -438,6 +449,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -471,6 +483,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string | null
@@ -510,6 +523,7 @@ export type Database = {
           raw_payload: Json | null
           signature_valid: boolean | null
         }
+        ComputedFields: never
         Insert: {
           actually_paid?: number | null
           created_at?: string
@@ -555,6 +569,7 @@ export type Database = {
           token: string
           wallet_id: string
         }
+        ComputedFields: never
         Insert: {
           acquired_at?: string
           created_at?: string
@@ -604,6 +619,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attachments?: Json | null
           comments_count?: number | null
@@ -639,6 +655,7 @@ export type Database = {
           triggered_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           condition: string
           created_at?: string | null
@@ -669,6 +686,7 @@ export type Database = {
           price_usd: number
           token: string
         }
+        ComputedFields: never
         Insert: {
           change_24h?: number | null
           id?: string
@@ -703,6 +721,7 @@ export type Database = {
           user_id: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -748,6 +767,7 @@ export type Database = {
           p256dh_key: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auth_key: string
           created_at?: string | null
@@ -774,6 +794,7 @@ export type Database = {
           user_id: string
           window_start: string | null
         }
+        ComputedFields: never
         Insert: {
           endpoint: string
           id?: string
@@ -801,6 +822,7 @@ export type Database = {
           referrer_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           bonus_earned?: number
           completed_at?: string | null
@@ -833,6 +855,7 @@ export type Database = {
           network: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           created_at?: string | null
@@ -871,6 +894,7 @@ export type Database = {
           updated_at: string
           wallet_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -929,6 +953,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -951,6 +976,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -976,6 +1002,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           enabled_widgets?: string[] | null
@@ -1005,6 +1032,7 @@ export type Database = {
           user_id: string
           wallet_address: string | null
         }
+        ComputedFields: never
         Insert: {
           balance?: number | null
           created_at?: string
@@ -1034,6 +1062,7 @@ export type Database = {
           token: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1057,6 +1086,7 @@ export type Database = {
           note: string | null
           withdrawal_id: string
         }
+        ComputedFields: never
         Insert: {
           approved: boolean
           approver_id: string
@@ -1105,6 +1135,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           amount: number
@@ -1153,6 +1184,7 @@ export type Database = {
           user_yield_rate: number | null
           wallet_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "earn_subscriptions_wallet_id_fkey"
@@ -1184,6 +1216,7 @@ export type Database = {
           token: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       portfolio_summary: {
@@ -1194,6 +1227,7 @@ export type Database = {
           user_id: string | null
           wallet_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       wallet_token_holding: {
@@ -1204,6 +1238,7 @@ export type Database = {
           total_qty: number | null
           wallet_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "positions_wallet_id_fkey"
